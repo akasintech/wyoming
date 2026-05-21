@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KYC Verification</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #101510, #09091f);
+            color: #fff;
+            font-family: Poppins, sans-serif;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .app {
+            max-width: 900px;
+            margin: 0 auto;
+            padding-bottom: 100px;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            padding: 0 10px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .header h3 {
+            flex-grow: 1;
+            text-align: center;
+            font-size: 20px;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        /* Section Container */
+        .section {
+            background: #2a2a3a;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid #3a3a4a;
+        }
+
+        .section-title {
+            font-size: 14px;
+            color: #aaa;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        /* Form Inputs */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            color: #aaa;
+            margin-bottom: 8px;
+        }
+
+        .form-input,
+        .form-select {
+            width: 100%;
+            background-color: #1a1a2a;
+            border: 1px solid #3a3a4a;
+            color: #fff;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-family: inherit;
+        }
+
+        .form-input::placeholder,
+        .form-select {
+            color: #666;
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: #4750EA;
+            background-color: #232339;
+        }
+
+        .form-select {
+            cursor: pointer;
+            appearance: none;
+            padding-right: 30px;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3e%3cpath d='m6 9 6 6 6-6'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-size: 20px;
+            padding-right: 35px;
+        }
+
+        /* Document Type Buttons */
+        .document-type-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .doc-type-btn {
+            background: #1a1a2a;
+            border: 2px solid #3a3a4a;
+            color: #aaa;
+            padding: 10px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .doc-type-btn::before {
+            content: '●';
+            font-size: 12px;
+        }
+
+        .doc-type-btn.active {
+            background: #0066ff;
+            border-color: #0066ff;
+            color: #fff;
+        }
+
+        .doc-type-btn:hover:not(.active) {
+            border-color: #0066ff;
+        }
+
+        /* File Upload */
+        .file-upload {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .file-upload input[type="file"] {
+            display: none;
+        }
+
+        .file-upload-label {
+            display: block;
+            background: #fff;
+            color: #333;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+
+        .file-upload-label:hover {
+            background: #f0f0f0;
+        }
+
+        .file-upload input[type="file"]:checked + .file-upload-label {
+            background: #e8e8e8;
+        }
+
+        /* Two Column Layout for File Uploads */
+        .file-upload-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .file-upload-row {
+                grid-template-columns: 1fr;
+            }
+
+            .document-type-group {
+                flex-wrap: wrap;
+            }
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            background-color: #4750EA;
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            opacity: 0.9;
+        }
+
+        .submit-btn:active {
+            opacity: 0.8;
+        }
+
+        /* Navigation */
+        nav {
+            width: 100%;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 10px;
+            background-color: #1a1a1a;
+            border-top: 1px solid #2a2a2a;
+        }
+
+        nav > div {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            max-width: 1100px;
+            align-items: center;
+        }
+
+        nav .navlink {
+            font-size: 0.65rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        nav .navlink:hover,
+        nav .navlink.active {
+            color: #4750EA;
+        }
+
+        .icon-md {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon-md svg {
+            width: 24px;
+            height: 24px;
+            stroke: currentColor;
+        }
+
+        /* Alert Styles */
+        .alert-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+            z-index: 9999;
+        }
+
+        .alert-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .alert-box {
+            position: relative;
+            background: #ffffff;
+            width: 90%;
+            max-width: 380px;
+            border-radius: 14px;
+            padding: 48px 24px 24px;
+            text-align: center;
+            transform: scale(0.9);
+            transition: transform 0.25s ease;
+        }
+
+        .alert-overlay.show .alert-box {
+            transform: scale(1);
+        }
+
+        .alert-icon {
+            position: absolute;
+            top: -28px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 56px;
+            height: 56px;
+            background: #e63946;
+            color: #fff;
+            border-radius: 50%;
+            font-size: 28px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 20px rgba(230, 57, 70, 0.4);
+            border: 4px solid #fff;
+        }
+
+        .alert-box h2 {
+            margin: 0 0 10px;
+            font-size: 22px;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .alert-box p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .alert-btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            background: #e63946;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .alert-btn:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <a href="dashboard.html">
+                <button class="icon-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left">
+                        <path d="m15 18-6-6 6-6"/>
+                    </svg>
+                </button>
+            </a>
+            <h3>KYC Verification</h3>
+            <a href="dashboard.html">
+                <button class="icon-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house">
+                        <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/>
+                        <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    </svg>
+                </button>
+            </a>
+        </header>
+
+        <form id="kycForm">
+            <!-- Personal Details Section -->
+            <div class="section">
+                <div class="section-title">Personal Details</div>
+
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" name="fullName" class="form-input" placeholder="Full Name" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" name="emailAddress" class="form-input" placeholder="Email Address" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" name="phoneNumber" class="form-input" placeholder="Phone Number" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Date of Birth</label>
+                    <input type="date" name="dateOfBirth" class="form-input" placeholder="mm/dd/yyyy" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Source of Income</label>
+                    <input type="text" name="sourceOfIncome" class="form-input" placeholder="Source of Income" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Monthly Income (USD)</label>
+                    <input type="number" name="monthlyIncome" class="form-input" placeholder="Monthly Income (USD)" required>
+                </div>
+            </div>
+
+            <!-- Address Details Section -->
+            <div class="section">
+                <div class="section-title">Address Details</div>
+
+                <div class="form-group">
+                    <label class="form-label">Address</label>
+                    <input type="text" name="address" class="form-input" placeholder="Address" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Country</label>
+                    <select class="form-select" name="country" required>
+                        <option value="">Select Country</option>
+                        <option value="US">United States</option>
+                        <option value="UK">United Kingdom</option>
+                        <option value="CA">Canada</option>
+                        <option value="AU">Australia</option>
+                        <option value="DE">Germany</option>
+                        <option value="FR">France</option>
+                        <option value="JP">Japan</option>
+                        <option value="IN">India</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Document Upload Section -->
+            <div class="section">
+                <div class="section-title">Document Upload</div>
+
+                <label class="form-label">Document Type</label>
+                <input type="hidden" name="documentType" id="documentType" value="national-id">
+                <div class="document-type-group">
+                    <button type="button" class="doc-type-btn" onclick="selectDocType(this, 'passport')">Int'l Passport</button>
+                    <button type="button" class="doc-type-btn active" onclick="selectDocType(this, 'national-id')">National ID</button>
+                    <button type="button" class="doc-type-btn" onclick="selectDocType(this, 'drivers-license')">Drivers License</button>
+                </div>
+
+                <div class="file-upload-row">
+                    <div class="file-upload">
+                        <label class="form-label">Front ID*</label>
+                        <input type="file" id="frontId" name="frontId" accept="image/*,.pdf" required>
+                        <label for="frontId" class="file-upload-label">Choose File - No file chosen</label>
+                    </div>
+
+                    <div class="file-upload">
+                        <label class="form-label">Back ID*</label>
+                        <input type="file" id="backId" name="backId" accept="image/*,.pdf" required>
+                        <label for="backId" class="file-upload-label">Choose File - No file chosen</label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit KYC</button>
+        </form>
+    </div>
+
+    <!-- Custom Alert -->
+    <div class="alert-overlay" id="alertOverlay">
+        <div class="alert-box">
+            <div class="alert-icon">✕</div>
+            <h2 id="alertTitle">Error!</h2>
+            <p id="alertMessage">An error occurred. Please try again.</p>
+            <button class="alert-btn" onclick="closeAlert()">Ok</button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div>
+            <a href="dashboard.html" class="navlink">
+                <div class="icon-md">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house-icon lucide-house">
+                        <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/>
+                        <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    </svg>
+                </div>
+                <p>Home</p>
+            </a>
+            <a href="buy-crypto.html" class="navlink">
+                <div class="icon-md">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-cart-icon lucide-shopping-cart">
+                        <circle cx="8" cy="21" r="1"/>
+                        <circle cx="19" cy="21" r="1"/>
+                        <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+                    </svg>
+                </div>
+                <p>Buy Crypto</p>
+            </a>
+            <a href="earn.html" class="navlink">
+                <div class="icon-md">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trending-up-icon lucide-trending-up">
+                        <path d="M16 7h6v6"/>
+                        <path d="m22 7-8.5 8.5-5-5L2 17"/>
+                    </svg>
+                </div>
+                <p>Earn</p>
+            </a>
+            <a href="profile.html" class="navlink active">
+                <div class="icon-md">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-icon lucide-user">
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                </div>
+                <p>Profile</p>
+            </a>
+        </div>
+    </nav>
+
+    <script>
+        const alertOverlay = document.getElementById('alertOverlay');
+        const alertTitle = document.getElementById('alertTitle');
+        const alertMessage = document.getElementById('alertMessage');
+        const alertIcon = document.querySelector('.alert-icon');
+        const alertBtn = document.querySelector('.alert-btn');
+
+        function showAlert({ title = "Error!", message = "", type = "error" }) {
+            alertTitle.textContent = title;
+            alertMessage.textContent = message;
+
+            if (type === "success") {
+                alertIcon.textContent = "✓";
+                alertIcon.style.background = "#22c55e";
+                alertBtn.style.background = "#22c55e";
+            } else if (type === "warning") {
+                alertIcon.textContent = "!";
+                alertIcon.style.background = "#f59e0b";
+                alertBtn.style.background = "#f59e0b";
+            } else {
+                alertIcon.textContent = "✕";
+                alertIcon.style.background = "#e63946";
+                alertBtn.style.background = "#e63946";
+            }
+
+            alertOverlay.classList.add("show");
+        }
+
+        function closeAlert() {
+            alertOverlay.classList.remove("show");
+        }
+
+        function selectDocType(btn, type) {
+            // Remove active class from all buttons
+            document.querySelectorAll('.doc-type-btn').forEach(button => {
+                button.classList.remove('active');
+            });
+            // Add active class to clicked button
+            btn.classList.add('active');
+            // Update hidden input
+            document.getElementById('documentType').value = type;
+        }
+
+        // Handle file input changes
+        document.getElementById('frontId').addEventListener('change', function(e) {
+            const label = this.nextElementSibling;
+            const fileName = this.files[0] ? this.files[0].name : 'No file chosen';
+            label.textContent = 'Choose File - ' + fileName;
+        });
+
+        document.getElementById('backId').addEventListener('change', function(e) {
+            const label = this.nextElementSibling;
+            const fileName = this.files[0] ? this.files[0].name : 'No file chosen';
+            label.textContent = 'Choose File - ' + fileName;
+        });
+
+        // Handle form submission
+        document.getElementById('kycForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Submitting...';
+            submitBtn.disabled = true;
+
+            fetch('../backend/send_mail.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showAlert({
+                        title: "Success!",
+                        message: data.message || "KYC form submitted successfully!",
+                        type: "success"
+                    });
+                    document.getElementById('kycForm').reset();
+                    // Reset file labels
+                    document.querySelector('label[for="frontId"]').textContent = 'Choose File - No file chosen';
+                    document.querySelector('label[for="backId"]').textContent = 'Choose File - No file chosen';
+                } else {
+                    showAlert({
+                        title: "Error!",
+                        message: data.message || "Failed to submit KYC form.",
+                        type: "error"
+                    });
+                }
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showAlert({
+                    title: "Error!",
+                    message: "An error occurred. Please try again.",
+                    type: "error"
+                });
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            });
+        });
+    </script>
+</body>
+</html>

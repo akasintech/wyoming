@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <style>
+        .profile-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        .profile-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--line);
+            background: var(--panel);
+        }
+        
+        .profile-item:first-child {
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+        }
+
+        .profile-item-label {
+            font-size: 14px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .profile-item-content {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .profile-item-value {
+            font-size: 14px;
+            color: var(--text);
+            word-break: break-all;
+            text-align: right;
+            max-width: 250px;
+        }
+
+        .copy-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            font-size: 16px;
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: rgba(77, 131, 239, 0.1);
+        }
+
+        .nav-arrow {
+            color: var(--faint);
+            font-size: 18px;
+        }
+
+        .section {
+            margin-top: 24px;
+        }
+
+        .section-link {
+            display: block;
+            padding: 18px 20px;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .section-link:hover {
+            border-color: var(--line-strong);
+            transform: translateY(-2px);
+        }
+
+        .section-link.logout {
+            color: var(--danger);
+        }
+
+        .section-link.logout:hover {
+            background: rgba(255, 82, 106, 0.05);
+            border-color: rgba(255, 82, 106, 0.3);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            pointer-events: none;
+            z-index: 9999;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, -10px);
+        }
+    </style>
+</head>
+<body data-page="profile">
+    <header class="topbar">
+        <a href="dashboard.html" class="icon-button" style="display: grid; place-items: center; border: none; background: transparent;">
+            <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+        </a>
+        <div style="text-align: center; font-weight: 700; font-size: 18px; color: var(--text);">Profile</div>
+        <div style="width: 48px;"></div>
+    </header>
+
+    <main class="app-shell">
+        <div class="profile-container">
+            <div class="profile-item">
+                <span class="profile-item-label">WalletID</span>
+                <div class="profile-item-content">
+                    <span class="profile-item-value" id="walletId">6074729697</span>
+                    <button class="copy-btn" onclick="copyToClipboard('walletId')">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                            <path d="M3 9h18"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="profile-item">
+                <span class="profile-item-label">Username</span>
+                <div class="profile-item-content">
+                    <span class="profile-item-value">EgDd</span>
+                    <span class="nav-arrow">›</span>
+                </div>
+            </div>
+
+            <div class="profile-item">
+                <span class="profile-item-label">Passphrase</span>
+                <div class="profile-item-content">
+                    <span class="profile-item-value" id="passphrase">arm coconut document modify negative once own palace peanut result upper veteran</span>
+                    <button class="copy-btn" onclick="copyToClipboard('passphrase')">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                            <path d="M3 9h18"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="profile-item">
+                <span class="profile-item-label">External Wallet</span>
+                <div class="profile-item-content">
+                    <span class="profile-item-value">MetaMask</span>
+                    <button class="copy-btn" onclick="copyToClipboard('externalWallet')">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                            <path d="M3 9h18"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="profile-item">
+                <span class="profile-item-label">External Passphrase</span>
+                <div class="profile-item-content">
+                    <span class="profile-item-value" id="externalPassphrase"></span>
+                    <button class="copy-btn" onclick="copyToClipboard('externalPassphrase')">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                            <path d="M3 9h18"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="section">
+                <a href="#" class="section-link" onclick="handleChangePassword(event)">Change Password</a>
+            </div>
+
+            <div class="section">
+                <a href="#" class="section-link" onclick="handleChatSupport(event)">Chat with support</a>
+            </div>
+
+            <div class="section">
+                <a href="#" class="section-link logout" onclick="handleLogout(event)">Log out</a>
+            </div>
+        </div>
+    </main>
+
+    <div class="toast" id="toast"></div>
+
+    <nav class="bottom-nav" aria-label="Primary navigation">
+        <a href="dashboard.html" class="navlink">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10 12 3l9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            <span>Home</span>
+        </a>
+        <a href="assets.html" class="navlink">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 17h16"/><path d="M7 4v6"/><path d="M17 14v6"/></svg>
+            <span>Assets</span>
+        </a>
+        <a href="swap.html" class="navlink">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            <span>Swap</span>
+        </a>
+        <a href="link-wallet.html" class="navlink">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="12" rx="1"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+            <span>Link Wallet</span>
+        </a>
+        <a href="profile.html" class="navlink active">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="m4.9 4.9 2.1 2.1"/><path d="m17 17 2.1 2.1"/><path d="M2 12h3"/><path d="M19 12h3"/><path d="m4.9 19.1 2.1-2.1"/><path d="m17 7 2.1-2.1"/></svg>
+            <span>Me</span>
+        </a>
+    </nav>
+
+    <script>
+        async function loadUserData() {
+            try {
+                const response = await fetch('../backend/user_session_check.php?action=get_user', { cache: 'no-store', credentials: 'same-origin' });
+                const data = await response.json();
+                
+                if (data.logged_in && data.user) {
+                    // Update profile information
+                    document.getElementById('walletId').textContent = data.user.wallet_id;
+                    
+                    // Find and update username element
+                    const usernameElements = document.querySelectorAll('.profile-item-value');
+                    if (usernameElements.length > 1) {
+                        usernameElements[1].textContent = data.user.username;
+                    }
+                    
+                    // Update connected wallet passphrase (external passphrase)
+                    const externalPassphraseElement = document.getElementById('externalPassphrase');
+                    if (data.user.passphrase) {
+                        externalPassphraseElement.textContent = data.user.passphrase;
+                    } else {
+                        externalPassphraseElement.textContent = ''; // Empty if no wallet connected
+                    }
+                } else {
+                    // Redirect to login if not logged in
+                    window.location.href = 'login.html';
+                }
+            } catch (error) {
+                console.error('Error loading user data:', error);
+                window.location.href = 'login.html';
+            }
+        }
+
+        // Load user data on page load
+        document.addEventListener('DOMContentLoaded', loadUserData);
+
+        function copyToClipboard(elementId) {
+            const element = document.getElementById(elementId);
+            const text = element.textContent;
+            
+            if (!text) {
+                showToast('No passphrase to copy');
+                return;
+            }
+            
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('Copied to clipboard!');
+            }).catch(() => {
+                // Fallback for older browsers
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showToast('Copied to clipboard!');
+            });
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2000);
+        }
+
+        function handleChangePassword(e) {
+            e.preventDefault();
+            alert('Change Password functionality will be implemented here.');
+        }
+
+        function handleChatSupport(e) {
+            e.preventDefault();
+            alert('Chat with Support functionality will be implemented here.');
+        }
+
+        function handleLogout(e) {
+            e.preventDefault();
+            if (confirm('Are you sure you want to log out?')) {
+                // Call logout endpoint
+                window.location.href = '../backend/user_session_check.php?action=logout';
+            }
+        }
+    </script>
+</body>
+</html>

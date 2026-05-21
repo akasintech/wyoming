@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<meta http-equiv="content-type" content="text/html;charset=UTF-8" />
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virtual Office & Mail Services - Secure Wyoming LLC</title>
+<script src="https://cdn.tailwindcss.com/"></script>
+<script>
+tailwind.config = {
+theme: {
+extend: {
+colors: {
+'navy': '#1e3a8a',
+'orange': '#f97316'
+}
+}
+}
+}
+</script>
+<script src="unpkg.com/alpinejs%403.15.3/dist/cdn.min.html" defer></script>
+</head>
+<body class="bg-white">
+<!-- Top Header Bar -->
+<div class="bg-navy text-white py-3">
+<div class="container mx-auto px-4">
+<div class="flex flex-wrap justify-center items-center gap-4 md:gap-8 text-sm">
+<div class="flex items-center space-x-2">
+<div class="w-5 h-5 bg-orange rounded-sm flex items-center justify-center">
+<svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+</svg>
+</div>
+<span class="whitespace-nowrap">Same-Day Filing</span>
+</div>
+<div class="flex items-center space-x-2">
+<div class="w-5 h-5 bg-orange rounded-sm flex items-center justify-center">
+<svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+</svg>
+</div>
+<span class="whitespace-nowrap">Instant Bank Account</span>
+</div>
+<div class="flex items-center space-x-2">
+<div class="w-5 h-5 bg-orange rounded-sm flex items-center justify-center">
+<svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"/>
+</svg>
+</div>
+<span class="whitespace-nowrap">No Hidden Fees</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Header -->
+<header class="bg-white shadow-sm" x-data="{ mobileMenuOpen: false, businessMenuOpen: false, resourcesMenuOpen: false }">
+<div class="container mx-auto px-4">
+<nav class="flex items-center justify-between py-4">
+<!-- Logo -->
+<div class="flex items-center space-x-3">
+<img src="logo.webp" alt="Secure Wyoming LLC" class="h-12 w-auto" />
+</div>
+
+<!-- Desktop Navigation -->
+<div class="hidden lg:flex items-center space-x-8">
+<!-- Business Services Dropdown -->
+<div class="relative">
+<button @click="businessMenuOpen = !businessMenuOpen" @click.outside="businessMenuOpen = false" class="text-gray-700 hover:text-navy flex items-center py-2">
+Business Services
+<svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+</svg>
+</button>
+<!-- Dropdown Menu -->
+<div x-show="businessMenuOpen" 
+x-transition:enter="transition ease-out duration-200"
+x-transition:enter-start="opacity-0 scale-95"
+x-transition:enter-end="opacity-100 scale-100"
+x-transition:leave="transition ease-in duration-75"
+x-transition:leave-start="opacity-100 scale-100"
+x-transition:leave-end="opacity-0 scale-95"
+class="absolute top-full left-0 w-64 bg-white border border-gray-200 rounded-lg shadow-lg z-50 pt-2">
+<div class="py-2">
+<div class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wide">How to Start an LLC</div>
+<a href="wyoming-llc.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">Wyoming LLC</a>
+<a href="delaware-llc.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">Delaware LLC</a>
+<a href="new-mexico-llc.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">New Mexico LLC</a>
+<a href="florida-llc.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">Florida LLC</a>
+<a href="texas-llc.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">Texas LLC</a>
+<div class="border-t border-gray-200 mt-2 pt-2">
+<div class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wide">Registered Agent Services</div>
+<a href="wyoming-registered-agent.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">Wyoming Registered Agent</a>
+<a href="delaware-registered-agent.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">Delaware Registered Agent</a>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Resources Dropdown -->
+<div class="relative">
+<button @click="resourcesMenuOpen = !resourcesMenuOpen" @click.outside="resourcesMenuOpen = false" class="text-gray-700 hover:text-navy flex items-center py-2">
+Resources
+<svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+</svg>
+</button>
+<!-- Dropdown Menu -->
+<div x-show="resourcesMenuOpen" 
+x-transition:enter="transition ease-out duration-200"
+x-transition:enter-start="opacity-0 scale-95"
+x-transition:enter-end="opacity-100 scale-100"
+x-transition:leave="transition ease-in duration-75"
+x-transition:leave-start="opacity-100 scale-100"
+x-transition:leave-end="opacity-0 scale-95"
+class="absolute top-full left-0 w-64 bg-white border border-gray-200 rounded-lg shadow-lg z-50 pt-2">
+<div class="py-2">
+<div class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wide">Corporations</div>
+<a href="llc-vs-corporation.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">LLC vs. Corporation</a>
+<a href="virtual-office-mail.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">Virtual Office & Mail</a>
+<a href="annual-reports.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">Annual Reports</a>
+<a href="dba-trade-name.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">DBA/Trade Name</a>
+<div class="border-t border-gray-200 mt-2 pt-2">
+<div class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wide">LLC's For Non-US Residents</div>
+<a href="non-us-residents.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">Learn More</a>
+</div>
+</div>
+</div>
+</div>
+
+<a href="pricing.html" class="text-gray-700 hover:text-navy py-2">Pricing</a>
+<a href="about.html" class="text-gray-700 hover:text-navy py-2">About</a>
+<a href="contact.html" class="text-gray-700 hover:text-navy py-2">Contact</a>
+
+<!-- Phone Number -->
+<div class="flex items-center space-x-2 text-sm">
+<div class="w-6 h-6 bg-navy rounded-full flex items-center justify-center">
+<svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+</svg>
+</div>
+<div>
+<div class="text-xs text-gray-500">Have Questions?</div>
+<div class="font-semibold text-navy">Call us: +1-3**-***-****</div>
+</div>
+</div>
+
+<button onclick="window.location.href='start.html'" class="bg-gray-200 text-gray-700 px-6 py-2 rounded-full border hover:bg-gray-300 transition">Login</button>
+<button onclick="window.location.href='start.html'" class="bg-navy text-white px-6 py-2 rounded-full hover:bg-blue-800 transition">Start Your Business</button>
+</div>
+
+<!-- Mobile menu button -->
+<button @click="mobileMenuOpen = !mobileMenuOpen" class="lg:hidden p-2">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path x-show="!mobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+<path x-show="mobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+</svg>
+</button>
+</nav>
+
+<!-- Mobile Navigation Menu -->
+<div x-show="mobileMenuOpen" 
+x-transition:enter="transition ease-out duration-200"
+x-transition:enter-start="opacity-0 -translate-y-1"
+x-transition:enter-end="opacity-100 translate-y-0"
+x-transition:leave="transition ease-in duration-150"
+x-transition:leave-start="opacity-100 translate-y-0"
+x-transition:leave-end="opacity-0 -translate-y-1"
+class="lg:hidden border-t border-gray-200">
+<div class="px-4 py-6 space-y-6">
+<!-- Mobile Business Services -->
+<div x-data="{ open: false }">
+<button @click="open = !open" class="flex items-center justify-between w-full text-left text-gray-700 hover:text-navy">
+<span class="font-medium">Business Services</span>
+<svg class="w-4 h-4" :class="{'rotate-180': open}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+</svg>
+</button>
+<div x-show="open" class="mt-2 ml-4 space-y-2">
+<a href="wyoming-llc.html" class="block text-sm text-gray-600 hover:text-navy">Wyoming LLC</a>
+<a href="delaware-llc.html" class="block text-sm text-gray-600 hover:text-navy">Delaware LLC</a>
+<a href="new-mexico-llc.html" class="block text-sm text-gray-600 hover:text-navy">New Mexico LLC</a>
+<a href="florida-llc.html" class="block text-sm text-gray-600 hover:text-navy">Florida LLC</a>
+<a href="texas-llc.html" class="block text-sm text-gray-600 hover:text-navy">Texas LLC</a>
+</div>
+</div>
+
+<!-- Mobile Resources -->
+<div x-data="{ open: false }">
+<button @click="open = !open" class="flex items-center justify-between w-full text-left text-gray-700 hover:text-navy">
+<span class="font-medium">Resources</span>
+<svg class="w-4 h-4" :class="{'rotate-180': open}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+</svg>
+</button>
+<div x-show="open" class="mt-2 ml-4 space-y-2">
+<a href="llc-vs-corporation.html" class="block text-sm text-gray-600 hover:text-navy">LLC vs. Corporation</a>
+<a href="virtual-office-mail.html" class="block text-sm text-gray-600 hover:text-navy">Virtual Office & Mail</a>
+<a href="annual-reports.html" class="block text-sm text-gray-600 hover:text-navy">Annual Reports</a>
+<a href="dba-trade-name.html" class="block text-sm text-gray-600 hover:text-navy">DBA/Trade Name</a>
+</div>
+</div>
+
+<a href="pricing.html" class="block text-gray-700 hover:text-navy font-medium">Pricing</a>
+<a href="about.html" class="block text-gray-700 hover:text-navy font-medium">About</a>
+<a href="contact.html" class="block text-gray-700 hover:text-navy font-medium">Contact</a>
+
+<!-- Mobile CTA Buttons -->
+<div class="pt-4 space-y-3">
+<button onclick="window.location.href='start.html'" class="w-full bg-gray-200 text-gray-700 px-6 py-3 rounded-full border hover:bg-gray-300 transition">Login</button>
+<button onclick="window.location.href='start.html'" class="w-full bg-navy text-white px-6 py-3 rounded-full hover:bg-blue-800 transition">Start Your Business</button>
+</div>
+
+<!-- Mobile Phone -->
+<div class="pt-4 border-t border-gray-200">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 bg-navy rounded-full flex items-center justify-center">
+<svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+</svg>
+</div>
+<div>
+<div class="text-xs text-gray-500">Have Questions?</div>
+<div class="font-semibold text-navy">Call us: +1-3**-***-****</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Breadcrumb -->
+<div class="bg-gray-100 py-3">
+<div class="container mx-auto px-4">
+<div class="text-center text-lg text-gray-600">
+Get trusted, attorney-built systems without the law firm.
+</div>
+</div>
+</div>
+<!-- Breadcrumb Navigation -->
+<div class="bg-white py-3 border-b">
+<div class="container mx-auto px-4">
+<div class="flex items-center space-x-2 text-sm">
+<svg class="w-4 h-4 text-navy" fill="currentColor" viewBox="0 0 20 20">
+<path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/>
+</svg>
+<svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+</svg>
+<span class="text-orange font-medium">Virtual Office & Mail</span>
+</div>
+</div>
+</div>
+
+<!-- Page Content -->
+<section class="py-16 bg-white">
+<div class="container mx-auto px-4">
+<div class="max-w-4xl mx-auto">
+<h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6">Virtual Office & Mail Services</h1>
+<div class="w-24 h-1 bg-orange mb-8"></div>
+<p class="text-xl text-gray-600 mb-8 leading-relaxed">
+Our virtual office and mail forwarding services provide you with a professional business address and mail handling. Perfect for remote businesses, digital nomads, and anyone who needs a physical presence without the overhead of a traditional office.
+</p>
+
+<!-- Key Benefits -->
+<div class="bg-gradient-to-br from-blue-50 to-indigo-100 rounded-2xl p-8 mb-12">
+<h2 class="text-2xl font-bold text-gray-800 mb-6">What's Included?</h2>
+<div class="grid md:grid-cols-2 gap-4">
+<div class="flex items-start space-x-3">
+<div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+<svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+</svg>
+</div>
+<div>
+<h3 class="font-semibold text-gray-800">Business Address</h3>
+<p class="text-sm text-gray-600">Professional Wyoming business address</p>
+</div>
+</div>
+<div class="flex items-start space-x-3">
+<div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+<svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+</svg>
+</div>
+<div>
+<h3 class="font-semibold text-gray-800">Mail Scanning</h3>
+<p class="text-sm text-gray-600">5 free mail scans per month</p>
+</div>
+</div>
+<div class="flex items-start space-x-3">
+<div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+<svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+</svg>
+</div>
+<div>
+<h3 class="font-semibold text-gray-800">Mail Forwarding</h3>
+<p class="text-sm text-gray-600">Physical mail forwarding available</p>
+</div>
+</div>
+<div class="flex items-start space-x-3">
+<div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+<svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+</svg>
+</div>
+<div>
+<h3 class="font-semibold text-gray-800">Package Receipt</h3>
+<p class="text-sm text-gray-600">Accept packages on your behalf</p>
+</div>
+</div>
+<div class="flex items-start space-x-3">
+<div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+<svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+</svg>
+</div>
+<div>
+<h3 class="font-semibold text-gray-800">Digital Access</h3>
+<p class="text-sm text-gray-600">Online portal for mail management</p>
+</div>
+</div>
+<div class="flex items-start space-x-3">
+<div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+<svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+</svg>
+</div>
+<div>
+<h3 class="font-semibold text-gray-800">Secure Storage</h3>
+<p class="text-sm text-gray-600">30-day secure mail storage</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Pricing -->
+<div class="bg-white border border-gray-200 rounded-2xl p-8 mb-12 shadow-lg">
+<h2 class="text-2xl font-bold text-gray-800 mb-6">Virtual Office Pricing</h2>
+<div class="space-y-4">
+<div class="flex justify-between items-center py-3 border-b border-gray-100">
+<span class="text-gray-700">Monthly Service</span>
+<span class="font-semibold text-gray-800">$29/month</span>
+</div>
+<div class="flex justify-between items-center py-3 border-b border-gray-100">
+<span class="text-gray-700">Mail Scanning</span>
+<span class="font-semibold text-green-600">5 pieces included</span>
+</div>
+<div class="flex justify-between items-center py-3 border-b border-gray-100">
+<span class="text-gray-700">Additional Scans</span>
+<span class="font-semibold text-gray-800">$0.50 per piece</span>
+</div>
+<div class="flex justify-between items-center py-3">
+<span class="text-gray-700">Mail Forwarding</span>
+<span class="font-semibold text-gray-800">Shipping cost + $5 handling</span>
+</div>
+</div>
+</div>
+
+<!-- CTA -->
+<div class="text-center">
+<button onclick="window.location.href='start.html'" class="bg-navy hover:bg-blue-800 text-white px-12 py-4 rounded-full text-xl font-bold transition-all transform hover:scale-105 shadow-lg">
+Get Your Virtual Office Today
+</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-gray-800 text-white py-12">
+<div class="container mx-auto px-4">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<div>
+<h3 class="text-lg font-semibold mb-4">Contact Info</h3>
+<div class="space-y-2 text-gray-300">
+<p>secureWyomingLLC.com</p>
+<p>1309 Coffeen Ave</p>
+<p>Sheridan, WY 82801</p>
+<div class="flex items-center space-x-2">
+<svg class="w-4 h-4 text-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+</svg>
+<span>+1 3**-***-****</span>
+</div>
+</div>
+</div>
+<div>
+<h3 class="text-lg font-semibold mb-4">Services</h3>
+<ul class="space-y-2 text-gray-300">
+<li><a href="wyoming-llc.html" class="hover:text-white transition">Form a Wyoming LLC</a></li>
+<li><a href="wyoming-registered-agent.html" class="hover:text-white transition">Registered Agent</a></li>
+<li><a href="virtual-office-mail.html" class="hover:text-white transition">Virtual Office</a></li>
+<li><a href="start.html" class="hover:text-white transition">Incorporation</a></li>
+<li><a href="virtual-office-mail.html" class="hover:text-white transition">Mail Forwarding</a></li>
+<li><a href="start.html" class="hover:text-white transition">Asset Protection Trust</a></li>
+</ul>
+</div>
+<div>
+<h3 class="text-lg font-semibold mb-4">Resources</h3>
+<ul class="space-y-2 text-gray-300">
+<li><a href="start.html" class="hover:text-white transition">Series LLC</a></li>
+<li><a href="start.html" class="hover:text-white transition">Close LLC</a></li>
+<li><a href="start.html" class="hover:text-white transition">Holding Company Setup</a></li>
+<li><a href="llc-vs-corporation.html" class="hover:text-white transition">WY LLC vs. NV, DE & NM LLCs</a></li>
+<li><a href="start.html" class="hover:text-white transition">Real Estate Holding Company</a></li>
+<li><a href="start.html" class="hover:text-white transition">What Is a Holding Company?</a></li>
+</ul>
+</div>
+<div>
+<h3 class="text-lg font-semibold mb-4">More Resources</h3>
+<ul class="space-y-2 text-gray-300">
+<li><a href="start.html" class="hover:text-white transition">Open a Bank Account</a></li>
+<li><a href="non-us-residents.html" class="hover:text-white transition">LLC for non-resident</a></li>
+</ul>
+</div>
+</div>
+<div class="border-t border-gray-700 mt-8 pt-8">
+<div class="flex flex-col md:flex-row justify-between items-center">
+<div class="flex items-center space-x-3 mb-4 md:mb-0">
+<img src="logo.webp" alt="Wyoming LLC Attorney" class="h-8 w-auto filter brightness-0 invert" />
+</div>
+<div class="flex flex-wrap justify-center md:justify-end gap-6 text-gray-300">
+<a href="start.html" class="hover:text-white transition">Privacy Policy</a>
+<a href="start.html" class="hover:text-white transition">Terms of Service</a>
+</div>
+</div>
+<div class="mt-4 text-center text-gray-400 text-sm leading-relaxed">
+<p>"secureWyomingLLC.com is not a law firm and does not give legal advice. This website and any associated content is generalized, should not be considered applicable to your particular situation and does not provide advice concerning the particulars of your situation."</p>
+</div>
+</div>
+</div>
+</footer>
+</body>
+
+</html>

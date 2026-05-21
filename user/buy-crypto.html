@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Buy Crypto</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="index.css" />
+    <style>
+      .buy-crypto-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 30px 20px 100px;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+      }
+
+      .section-header {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+      }
+
+      .section-title {
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--text);
+      }
+
+      .section-subtitle {
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .exchanges-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+      }
+
+      .exchange-card {
+        background-color: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .exchange-card:hover {
+        background-color: var(--panel-soft);
+        border-color: var(--primary);
+        transform: translateY(-2px);
+      }
+
+      .exchange-logo {
+        width: 60px;
+        height: 60px;
+        border-radius: 12px;
+        background-color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        overflow: hidden;
+        padding: 6px;
+      }
+
+      .exchange-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .exchange-info {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        flex: 1;
+      }
+
+      .exchange-name {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .exchange-description {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .external-link {
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        color: var(--primary);
+      }
+
+      .external-link svg {
+        width: 100%;
+        height: 100%;
+      }
+
+      @media (max-width: 768px) {
+        .buy-crypto-container {
+          padding: 20px 15px 100px;
+          gap: 25px;
+        }
+
+        .section-title {
+          font-size: 20px;
+        }
+
+        .exchanges-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body data-page="buy-crypto">
+    <header class="topbar" style="grid-template-columns: auto 1fr auto;">
+      <a href="dashboard.html" class="icon-button" style="display: grid; place-items: center; border: none; background: transparent;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+      </a>
+      <div style="text-align: center; font-weight: 700; font-size: 18px; color: var(--text);">Buy Crypto</div>
+      <div style="width: 48px;"></div>
+    </header>
+
+    <main class="app-shell">
+      <section class="buy-crypto-container">
+      <div class="section-header">
+        <h2 class="section-title">Top Exchanges & On-ramps</h2>
+        <p class="section-subtitle">
+          Click any provider to open their website in a new tab.
+        </p>
+      </div>
+
+      <div class="exchanges-grid">
+        <!-- Binance -->
+        <a
+          href="https://www.binance.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="exchange-card"
+        >
+          <div class="exchange-logo">
+            <img src="../images/bnb.png" alt="Binance" />
+          </div>
+          <div class="exchange-info">
+            <div class="exchange-name">Binance</div>
+            <div class="exchange-description">Global · Trusted provider</div>
+          </div>
+          <div class="external-link">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+              ></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </div>
+        </a>
+
+        <!-- Coinbase -->
+        <a
+          href="https://www.coinbase.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="exchange-card"
+        >
+          <div class="exchange-logo">
+            <img src="../images/coinbase.webp" alt="Coinbase" />
+          </div>
+          <div class="exchange-info">
+            <div class="exchange-name">Coinbase</div>
+            <div class="exchange-description">US · Trusted provider</div>
+          </div>
+          <div class="external-link">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+              ></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </div>
+        </a>
+
+        <!-- Kraken -->
+        <a
+          href="https://www.kraken.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="exchange-card"
+        >
+          <div class="exchange-logo">
+            <img src="../images/kraken.png" alt="Kraken" />
+          </div>
+          <div class="exchange-info">
+            <div class="exchange-name">Kraken</div>
+            <div class="exchange-description">EU · Trusted provider</div>
+          </div>
+          <div class="external-link">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+              ></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </div>
+        </a>
+
+        <!-- KuCoin -->
+        <a
+          href="https://www.kucoin.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="exchange-card"
+        >
+          <div class="exchange-logo">
+            <img src="../images/kucoin.png" alt="KuCoin" />
+          </div>
+          <div class="exchange-info">
+            <div class="exchange-name">KuCoin</div>
+            <div class="exchange-description">Global · Trusted provider</div>
+          </div>
+          <div class="external-link">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+              ></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </div>
+        </a>
+
+        <!-- Gemini -->
+        <a
+          href="https://www.gemini.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="exchange-card"
+        >
+          <div class="exchange-logo">
+            <img src="../images/gemini.png" alt="Gemini" />
+          </div>
+          <div class="exchange-info">
+            <div class="exchange-name">Gemini</div>
+            <div class="exchange-description">US · Trusted provider</div>
+          </div>
+          <div class="external-link">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+              ></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </div>
+        </a>
+
+        <!-- Bitstamp -->
+        <a
+          href="https://www.bitstamp.net"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="exchange-card"
+        >
+          <div class="exchange-logo">
+            <img src="../images/bitstamp.png" alt="Bitstamp" />
+          </div>
+          <div class="exchange-info">
+            <div class="exchange-name">Bitstamp</div>
+            <div class="exchange-description">EU · Trusted provider</div>
+          </div>
+          <div class="external-link">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+              ></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </div>
+        </a>
+
+        <!-- MoonPay -->
+        <a
+          href="https://www.moonpay.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="exchange-card"
+        >
+          <div class="exchange-logo">
+            <img src="../images/moonpay.png" alt="MoonPay" />
+          </div>
+          <div class="exchange-info">
+            <div class="exchange-name">MoonPay</div>
+            <div class="exchange-description">Global · Trusted provider</div>
+          </div>
+          <div class="external-link">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+              ></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </div>
+        </a>
+
+        <!-- Simplex -->
+        <a
+          href="https://www.simplex.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="exchange-card"
+        >
+          <div class="exchange-logo">
+            <img src="../images/simplex.png" alt="Simplex" />
+          </div>
+          <div class="exchange-info">
+            <div class="exchange-name">Simplex</div>
+            <div class="exchange-description">Global · Trusted provider</div>
+          </div>
+          <div class="external-link">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+              ></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </div>
+        </a>
+
+        <!-- Wyre -->
+        <a
+          href="https://www.wyre.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="exchange-card"
+        >
+          <div class="exchange-logo">
+            <img src="../images/wyre.jpg" alt="Wyre" />
+          </div>
+          <div class="exchange-info">
+            <div class="exchange-name">Wyre</div>
+            <div class="exchange-description">Global · Trusted provider</div>
+          </div>
+          <div class="external-link">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+              ></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </div>
+        </a>
+
+        <!-- Ramp -->
+        <a
+          href="https://www.ramp.network"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="exchange-card"
+        >
+          <div class="exchange-logo">
+            <img src="../images/ramp.png" alt="Ramp" />
+          </div>
+          <div class="exchange-info">
+            <div class="exchange-name">Ramp</div>
+            <div class="exchange-description">Global · Trusted provider</div>
+          </div>
+          <div class="external-link">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+              ></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </div>
+        </a>
+
+        <!-- Transak -->
+        <a
+          href="https://www.transak.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="exchange-card"
+        >
+          <div class="exchange-logo">
+            <img src="../images/transak.png" alt="Transak" />
+          </div>
+          <div class="exchange-info">
+            <div class="exchange-name">Transak</div>
+            <div class="exchange-description">Global · Trusted provider</div>
+          </div>
+          <div class="external-link">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+              ></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Primary navigation">
+    <a href="dashboard.html" class="navlink">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10 12 3l9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="assets.html" class="navlink">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 17h16"/><path d="M7 4v6"/><path d="M17 14v6"/></svg>
+      <span>Assets</span>
+    </a>
+    <a href="swap.html" class="navlink">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+      <span>Swap</span>
+    </a>
+    <a href="link-wallet.html" class="navlink">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="12" rx="1"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+      <span>Link Wallet</span>
+    </a>
+    <a href="profile.html" class="navlink">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="m4.9 4.9 2.1 2.1"/><path d="m17 17 2.1 2.1"/><path d="M2 12h3"/><path d="M19 12h3"/><path d="m4.9 19.1 2.1-2.1"/><path d="m17 7 2.1-2.1"/></svg>
+      <span>Me</span>
+    </a>
+  </nav>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /wyoming/
+
+    # Remove .html extension from URLs
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^([a-zA-Z0-9_-]+)/?$ $1.html [NC,L]
+
+    # Redirect .html requests to clean URLs
+    RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /wyoming/([a-zA-Z0-9_-]+)\.html
+    RewriteRule ^([a-zA-Z0-9_-]+)\.html$ $1 [R=301,L]
+</IfModule>

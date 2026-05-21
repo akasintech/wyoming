@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Earn Revenue</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <style>
+        .earn-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px 20px 100px;
+        }
+
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        /* Title Section */
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+
+        /* Investment Cards Grid */
+        .investment-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .investment-card {
+            background: var(--panel);
+            border: 2px solid var(--line);
+            border-radius: 16px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .investment-card.active {
+            border-color: var(--primary);
+            background: var(--panel-soft);
+        }
+
+        .investment-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .card-header {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .card-icon {
+            padding: 8px;
+            width: 40px;
+            height: 40px;
+            background: rgba(77, 131, 239, 0.15);
+            color: var(--primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .card-detail {
+            font-size: 13px;
+            color: var(--muted);
+            margin-left: 52px;
+            line-height: 1.5;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* USDT Balance Section */
+        .balance-section {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .balance-display {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .balance-display .label {
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .balance-display .amount {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .balance-amount {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .amount-input {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--line-strong);
+            border-radius: 12px;
+            padding: 14px 40px 14px 16px;
+            color: var(--text);
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+            transition: border-color 0.2s;
+        }
+
+        .amount-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .clear-btn {
+            background: none;
+            border: none;
+            color: var(--muted);
+            cursor: pointer;
+            font-size: 18px;
+            position: absolute;
+            right: 12px;
+            padding: 4px;
+        }
+        .clear-btn:hover {
+            color: var(--text);
+        }
+
+        /* Amount Money Section */
+        .amount-section {
+            margin-bottom: 30px;
+        }
+
+        .amount-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .amount-btn {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 14px;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .amount-btn:first-child {
+            border-color: var(--primary);
+            background: var(--panel-soft);
+        }
+
+        .amount-btn:hover {
+            border-color: var(--primary);
+            background: var(--panel-soft);
+        }
+
+        /* View All Stakes Link */
+        .view-stakes {
+            color: var(--muted);
+            font-size: 14px;
+            text-decoration: none;
+            margin-bottom: 24px;
+            display: inline-block;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .view-stakes:hover {
+            color: var(--primary);
+        }
+
+        /* Stake Button */
+        .stake-btn {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.3s ease, transform 0.1s;
+            margin-bottom: 20px;
+        }
+
+        .stake-btn:hover {
+            opacity: 0.9;
+        }
+
+        .stake-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Alert Styles */
+        .alert-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+            z-index: 9999;
+        }
+
+        .alert-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .alert-box {
+            position: relative;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            width: 90%;
+            max-width: 380px;
+            border-radius: 20px;
+            padding: 48px 24px 24px;
+            text-align: center;
+            transform: scale(0.9);
+            transition: transform 0.25s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .alert-overlay.show .alert-box {
+            transform: scale(1);
+        }
+
+        .alert-icon {
+            position: absolute;
+            top: -28px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 56px;
+            height: 56px;
+            background: var(--danger);
+            color: #fff;
+            border-radius: 50%;
+            font-size: 28px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 20px rgba(230, 57, 70, 0.4);
+            border: 4px solid var(--panel);
+        }
+
+        .alert-box h2 {
+            margin: 0 0 10px;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .alert-box p {
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+
+        .alert-btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            background: var(--danger);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .alert-btn:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body data-page="earn">
+    <header class="topbar" style="grid-template-columns: auto 1fr auto;">
+        <a href="dashboard.html" class="icon-button" style="display: grid; place-items: center; border: none; background: transparent;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 18-6-6 6-6" />
+            </svg>
+        </a>
+        <div style="text-align: center; font-weight: 700; font-size: 18px; color: var(--text);">Earn Revenue</div>
+        <div style="width: 48px;"></div>
+    </header>
+
+    <main class="app-shell">
+        <div class="earn-container">
+        <p class="section-title">Start Earning by Staking your funds</p>
+
+        <!-- Investment Cards -->
+        <div class="investment-cards">
+            <div class="investment-card">
+                <div class="card-header">
+                    <div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-hand-coins-icon lucide-hand-coins"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="3"/></svg></div>
+                    <div class="card-name">Crypto Investment</div>
+                </div>
+                <div class="card-detail"><span>Min:</span> <span>$5,000.00</span></div>
+                <div class="card-detail"><span>Max:</span> <span>$999,999,999.00</span></div>
+                <div class="card-detail"><span>APY:</span> <span>20%</span></div>
+                <div class="card-detail"><span>Lockup:</span> <span>90 Days days</span></div>
+                <div class="card-detail"><span>Earn Daily:</span> <span style="color: var(--success); font-weight: 600;">20.00%</span></div>
+            </div>
+
+            <div class="investment-card">
+                <div class="card-header">
+                    <div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="3"/></svg></div>
+                    <div class="card-name">Stocks Investment</div>
+                </div>
+                <div class="card-detail"><span>Min:</span> <span>$10,000.00</span></div>
+                <div class="card-detail"><span>Max:</span> <span>$1,000,000.00</span></div>
+                <div class="card-detail"><span>APY:</span> <span>50%</span></div>
+                <div class="card-detail"><span>Lockup:</span> <span>90 Days days</span></div>
+                <div class="card-detail"><span>Earn Daily:</span> <span style="color: var(--success); font-weight: 600;">50.00%</span></div>
+            </div>
+
+            <div class="investment-card">
+                <div class="card-header">
+                    <div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="3"/></svg></div>
+                    <div class="card-name">Hedge Funds Investments</div>
+                </div>
+                <div class="card-detail"><span>Min:</span> <span>$100,000.00</span></div>
+                <div class="card-detail"><span>Max:</span> <span>$10,000,000.00</span></div>
+                <div class="card-detail"><span>APY:</span> <span>20%</span></div>
+                <div class="card-detail"><span>Lockup:</span> <span>90 Days days</span></div>
+                <div class="card-detail"><span>Earn Daily:</span> <span style="color: var(--success); font-weight: 600;">20.00%</span></div>
+            </div>
+        </div>
+
+        <!-- USDT Balance Section -->
+        <div class="balance-section">
+            <div class="balance-info">
+                <div class="balance-display">
+                <span class="label">Your USDT Balance:</span>
+                <div class="amount">$0.00</div>
+            </div>
+                <div class="balance-amount">
+                    <input type="number" class="amount-input" value="250" id="amountInput" >
+                    <button class="clear-btn" onclick="clearAmount()">✕</button>
+                </div>
+            </div>
+            
+        </div>
+
+        <!-- Amount Money Section -->
+        <div class="amount-section">
+            <p class="section-title">Amount Money</p>
+            <div class="amount-buttons">
+                <button class="amount-btn" onclick="setAmount(250)">$250</button>
+                <button class="amount-btn" onclick="setAmount(500)">$500</button>
+                <button class="amount-btn" onclick="setAmount(1000)">$1000</button>
+                <button class="amount-btn" onclick="setAmount(2000)">$2000</button>
+                <button class="amount-btn" onclick="setAmount(5000)">$5000</button>
+                <button class="amount-btn" onclick="setAmount(10000)">$10000</button>
+            </div>
+        </div>
+
+        <!-- View All Stakes Link -->
+        <a class="view-stakes">view all stakes</a>
+
+        <!-- Stake Button -->
+        <button class="stake-btn" onclick="handleStake()">Stake</button>
+        </div>
+    </main>
+
+    <!-- Custom Alert -->
+    <div class="alert-overlay" id="alertOverlay">
+        <div class="alert-box">
+            <div class="alert-icon">✕</div>
+            <h2 id="alertTitle">Error!</h2>
+            <p id="alertMessage">The amount is outside this plan's allowed range.</p>
+            <button class="alert-btn" onclick="closeAlert()">Ok</button>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Primary navigation">
+        <a href="dashboard.html" class="navlink">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10 12 3l9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            <span>Home</span>
+        </a>
+        <a href="assets.html" class="navlink">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 17h16"/><path d="M7 4v6"/><path d="M17 14v6"/></svg>
+            <span>Assets</span>
+        </a>
+        <a href="swap.html" class="navlink">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            <span>Swap</span>
+        </a>
+        <a href="link-wallet.html" class="navlink">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="12" rx="1"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+            <span>Link Wallet</span>
+        </a>
+        <a href="profile.html" class="navlink">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="m4.9 4.9 2.1 2.1"/><path d="m17 17 2.1 2.1"/><path d="M2 12h3"/><path d="M19 12h3"/><path d="m4.9 19.1 2.1-2.1"/><path d="m17 7 2.1-2.1"/></svg>
+            <span>Me</span>
+        </a>
+    </nav>
+
+    <script>
+        const alertOverlay = document.getElementById('alertOverlay');
+        const alertTitle = document.getElementById('alertTitle');
+        const alertMessage = document.getElementById('alertMessage');
+        const alertIcon = document.querySelector('.alert-icon');
+        const alertBtn = document.querySelector('.alert-btn');
+        const amountInput = document.getElementById('amountInput');
+
+        function showAlert({ title = "Error!", message = "", type = "error" }) {
+            alertTitle.textContent = title;
+            alertMessage.textContent = message;
+
+            if (type === "success") {
+                alertIcon.textContent = "✓";
+                alertIcon.style.background = "#22c55e";
+                alertBtn.style.background = "#22c55e";
+            } else if (type === "warning") {
+                alertIcon.textContent = "!";
+                alertIcon.style.background = "#f59e0b";
+                alertBtn.style.background = "#f59e0b";
+            } else {
+                alertIcon.textContent = "✕";
+                alertIcon.style.background = "#e63946";
+                alertBtn.style.background = "#e63946";
+            }
+
+            alertOverlay.classList.add("show");
+        }
+
+        function closeAlert() {
+            alertOverlay.classList.remove("show");
+        }
+
+        function handleStake() {
+            showAlert({
+                title: "Error!",
+                message: "The amount is outside this plan's allowed range.",
+                type: "error"
+            });
+        }
+
+        function setAmount(value) {
+            amountInput.value = value;
+            // Update button styles
+            const buttons = document.querySelectorAll('.amount-btn');
+            buttons.forEach(btn => {
+                if (btn.textContent.includes(value)) {
+                    btn.style.borderColor = '#4750EA';
+                    btn.style.borderWidth = '2px';
+                } else {
+                    btn.style.borderColor = '#3a3a3a';
+                    btn.style.borderWidth = '1px';
+                }
+            });
+        }
+
+        function clearAmount() {
+            amountInput.value = '';
+            amountInput.focus();
+        }
+
+        // Investment card selection
+        const investmentCards = document.querySelectorAll('.investment-card');
+        investmentCards.forEach(card => {
+            card.addEventListener('click', function() {
+                investmentCards.forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Set first card as active by default
+        if (investmentCards.length > 0) {
+            investmentCards[0].classList.add('active');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Card</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: radial-gradient(circle at top, #101510, #09091f);
+        color: #fff;
+        font-family: Poppins, sans-serif;
+        padding: 20px;
+        min-height: 100vh;
+      }
+
+      .app {
+        max-width: 900px;
+        margin: 0 auto;
+        padding-bottom: 100px;
+      }
+
+      /* Header */
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 30px;
+        padding: 0 10px;
+      }
+
+      .icon-btn {
+        background: none;
+        border: none;
+        color: #fff;
+        cursor: pointer;
+        padding: 8px;
+        display: flex;
+        align-items: center;
+      }
+
+      .header h3 {
+        flex-grow: 1;
+        text-align: center;
+        font-size: 20px;
+        color: #fff;
+        font-weight: bold;
+      }
+
+      /* Card Container */
+      .card-container {
+        perspective: 1000px;
+        width: 100%;
+        max-width: 500px;
+        margin: 0 auto 40px;
+        height: 280px;
+      }
+
+      .card-wrapper {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        transition: transform 0.6s;
+        transform-style: preserve-3d;
+      }
+
+      .card-container:hover .card-wrapper {
+        transform: rotateY(180deg);
+      }
+
+      .card-face {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 30px;
+        border-radius: 16px;
+        border: 1px solid #3a3a5c;
+      }
+
+      /* Front Side */
+      .card-front {
+        background: linear-gradient(135deg, #2a2a3e 0%, #1a1a2e 100%);
+      }
+
+      .card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .card-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .card-icon {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, #8b5cf6, #a855f7);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 20px;
+      }
+
+      .card-logo-text {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .card-logo-text h4 {
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 1px;
+      }
+
+      .card-logo-text p {
+        font-size: 10px;
+        color: #aaa;
+        letter-spacing: 0.5px;
+      }
+
+      .card-symbols {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .card-chip {
+        width: 40px;
+        height: 32px;
+        background: linear-gradient(135deg, #d4af37, #f0e68c);
+        border-radius: 4px;
+        border: 1px solid #b8860b;
+      }
+
+      .card-wireless {
+        font-size: 18px;
+        color: #aaa;
+      }
+
+      .card-number {
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: 3px;
+        margin: 10px 0;
+        opacity: 0.8;
+      }
+
+      .card-details {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+
+      .card-cardholder {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .card-detail-label {
+        font-size: 10px;
+        color: #aaa;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 4px;
+      }
+
+      .card-detail-value {
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .card-balance {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .card-mastercard {
+        display: flex;
+        gap: 4px;
+        margin-top: 8px;
+      }
+
+      .card-mastercard span {
+        width: 32px;
+        height: 20px;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+        font-weight: bold;
+        color: #fff;
+      }
+
+      .card-mastercard .mc-red {
+        background: #eb001b;
+      }
+
+      .card-mastercard .mc-orange {
+        background: #f79e1b;
+      }
+
+      /* Back Side */
+      .card-back {
+        background: linear-gradient(135deg, #2a2a3e 0%, #1a1a2e 100%);
+        transform: rotateY(180deg);
+      }
+
+      .card-back-content {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        justify-content: space-between;
+      }
+
+      .card-magnetic-strip {
+        width: 100%;
+        height: 45px;
+        background: linear-gradient(to right, #1a1a1a, #2a2a2a, #1a1a1a);
+        border-radius: 4px;
+        margin-top: 15px;
+      }
+
+      .card-back-number {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 15px;
+        padding: 15px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 8px;
+      }
+
+      .card-number-masked {
+        font-size: 20px;
+        letter-spacing: 2px;
+        font-weight: 600;
+      }
+
+      .card-wireless-back {
+        font-size: 16px;
+        color: #aaa;
+      }
+
+      .card-cvv-section {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 15px;
+      }
+
+      .card-signature {
+        flex: 1;
+        height: 40px;
+        background: #ffffff;
+        border-radius: 4px;
+        margin-right: 15px;
+      }
+
+      .card-signature-label {
+        font-size: 9px;
+        color: #aaa;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        position: absolute;
+        top: 120px;
+        left: 30px;
+      }
+
+      .card-cvv {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .card-cvv-label {
+        font-size: 9px;
+        color: #aaa;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 4px;
+      }
+
+      .card-cvv-value {
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: 2px;
+      }
+
+      .card-back-mastercard {
+        display: flex;
+        gap: 4px;
+        justify-content: flex-end;
+        padding-top: 15px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .card-back-mastercard span {
+        width: 32px;
+        height: 20px;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+        font-weight: bold;
+        color: #fff;
+      }
+
+      .card-back-mastercard .mc-red {
+        background: #eb001b;
+      }
+
+      .card-back-mastercard .mc-orange {
+        background: #f79e1b;
+      }
+
+      /* Settings Section */
+      .settings-section {
+        background: #1a1a2a;
+        border-radius: 12px;
+        padding: 25px;
+        border: 1px solid #2a2a3a;
+        margin-top: 30px;
+      }
+
+      .setting-item {
+        margin-bottom: 20px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #2a2a3a;
+      }
+
+      .setting-item:last-child {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-bottom: none;
+      }
+
+      .setting-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 8px;
+      }
+
+      .setting-checkbox {
+        width: 16px;
+        height: 16px;
+        cursor: pointer;
+        accent-color: #4750ea;
+      }
+
+      .setting-label {
+        font-size: 12px;
+        color: #aaa;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-weight: 600;
+      }
+
+      .setting-description {
+        font-size: 13px;
+        color: #8899bb;
+        line-height: 1.5;
+        margin-left: 28px;
+      }
+
+      /* Navigation */
+      nav {
+        width: 100%;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        z-index: 1000;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px 10px;
+        background-color: #1a1a1a;
+        border-top: 1px solid #2a2a2a;
+      }
+
+      nav > div {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        max-width: 1100px;
+        align-items: center;
+      }
+
+      nav .navlink {
+        font-size: 0.65rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        background: none;
+        border: none;
+        color: #666;
+        cursor: pointer;
+        transition: color 0.3s ease;
+      }
+
+      nav .navlink:hover,
+      nav .navlink.active {
+        color: #4750ea;
+      }
+
+      .icon-md {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .icon-md svg {
+        width: 24px;
+        height: 24px;
+        stroke: currentColor;
+      }
+
+      @media (max-width: 600px) {
+        .card-container {
+          height: 240px;
+        }
+
+        .card-face {
+          padding: 20px;
+        }
+
+        .card-number {
+          font-size: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <!-- Header -->
+      <header class="header">
+        <a href="profile.html">
+          <button class="icon-btn">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-chevron-left"
+            >
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+        </a>
+        <h3>My Card</h3>
+        <a href="dashboard.html">
+          <button class="icon-btn">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-house"
+            >
+              <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+              <path
+                d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+              />
+            </svg>
+          </button>
+        </a>
+      </header>
+
+      <!-- Card Container -->
+      <div class="card-container">
+        <div class="card-wrapper">
+          <!-- Front Side -->
+          <div class="card-face card-front">
+            <div class="card-header">
+              <div class="card-logo">
+                <div class="card-icon">₿</div>
+                <div class="card-logo-text">
+                  <h4>WEB3</h4>
+                  <p>WEB3 FINANCIAL SYSTEM</p>
+                </div>
+              </div>
+              <div class="card-symbols">
+                <div class="">
+                  <img src="../images/chip.png" width="50px" alt="" />
+                </div>
+                <div class="card-wireless">
+                  <svg
+                    class="wave"
+                    viewBox="0 3.71 26.959 38.787"
+                    width="26.959"
+                    height="38.787"
+                    fill="#c9aa71"
+                  >
+                    <path
+                      d="M19.709 3.719c.266.043.5.187.656.406 4.125 5.207 6.594 11.781 6.594 18.938 0 7.156-2.469 13.73-6.594 18.937-.195.336-.57.531-.957.492a.9946.9946 0 0 1-.851-.66c-.129-.367-.035-.777.246-1.051 3.855-4.867 6.156-11.023 6.156-17.718 0-6.696-2.301-12.852-6.156-17.719-.262-.317-.301-.762-.102-1.121.204-.36.602-.559 1.008-.504z"
+                    ></path>
+                    <path
+                      d="M13.74 7.563c.231.039.442.164.594.343 3.508 4.059 5.625 9.371 5.625 15.157 0 5.785-2.113 11.097-5.625 15.156-.363.422-1 .472-1.422.109-.422-.363-.472-1-.109-1.422 3.211-3.711 5.156-8.551 5.156-13.843 0-5.293-1.949-10.133-5.156-13.844-.27-.309-.324-.75-.141-1.114.188-.367.578-.582.985-.542h.093z"
+                    ></path>
+                    <path
+                      d="M7.584 11.438c.227.031.438.144.594.312 2.953 2.863 4.781 6.875 4.781 11.313 0 4.433-1.828 8.449-4.781 11.312-.398.387-1.035.383-1.422-.016-.387-.398-.383-1.035.016-1.421 2.582-2.504 4.187-5.993 4.187-9.875 0-3.883-1.605-7.372-4.187-9.875-.321-.282-.426-.739-.266-1.133.164-.395.559-.641.984-.617h.094zM1.178 15.531c.121.02.238.063.344.125 2.633 1.414 4.437 4.215 4.437 7.407 0 3.195-1.797 5.996-4.437 7.406-.492.258-1.102.07-1.36-.422-.257-.492-.07-1.102.422-1.359 2.012-1.075 3.375-3.176 3.375-5.625 0-2.446-1.371-4.551-3.375-5.625-.441-.204-.676-.692-.551-1.165.122-.468.567-.785 1.051-.742h.094z"
+                    ></path>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-number">5496 8555 0977 4025</div>
+
+            <div class="card-details">
+              <div style="display: flex; flex-direction: column; gap: 10px">
+                <div class="card-cardholder">
+                  <span class="card-detail-label">Cardholder</span>
+                  <span class="card-detail-value" id="cardholder-name"
+                    >Egbe</span
+                  >
+                </div>
+                <div class="card-balance">
+                  <div>
+                    <div class="card-detail-label">Card Balance</div>
+                    <div class="card-detail-value">$0.00</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-balance">
+                <div>
+                  <div class="card-detail-label">Expires</div>
+                  <div class="card-detail-value">01/31</div>
+                </div>
+                <div class="card-mastercard">
+                  <img
+                    src="../images/Mastercard_2019_logo.svg"
+                    alt=""
+                    width="50px"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Back Side -->
+          <div class="card-face card-back">
+            <div class="card-back-content">
+              <div class="card-magnetic-strip"></div>
+
+              <div class="card-back-number">
+                <span class="card-number-masked">●●●●●●●●●●●●●4025</span>
+                <span class="card-wireless-back">
+                  <svg
+                    class="wave"
+                    viewBox="0 3.71 26.959 38.787"
+                    width="16.959"
+                    height="28.787"
+                    fill="#c9aa71"
+                  >
+                    <path
+                      d="M19.709 3.719c.266.043.5.187.656.406 4.125 5.207 6.594 11.781 6.594 18.938 0 7.156-2.469 13.73-6.594 18.937-.195.336-.57.531-.957.492a.9946.9946 0 0 1-.851-.66c-.129-.367-.035-.777.246-1.051 3.855-4.867 6.156-11.023 6.156-17.718 0-6.696-2.301-12.852-6.156-17.719-.262-.317-.301-.762-.102-1.121.204-.36.602-.559 1.008-.504z"
+                    ></path>
+                    <path
+                      d="M13.74 7.563c.231.039.442.164.594.343 3.508 4.059 5.625 9.371 5.625 15.157 0 5.785-2.113 11.097-5.625 15.156-.363.422-1 .472-1.422.109-.422-.363-.472-1-.109-1.422 3.211-3.711 5.156-8.551 5.156-13.843 0-5.293-1.949-10.133-5.156-13.844-.27-.309-.324-.75-.141-1.114.188-.367.578-.582.985-.542h.093z"
+                    ></path>
+                    <path
+                      d="M7.584 11.438c.227.031.438.144.594.312 2.953 2.863 4.781 6.875 4.781 11.313 0 4.433-1.828 8.449-4.781 11.312-.398.387-1.035.383-1.422-.016-.387-.398-.383-1.035.016-1.421 2.582-2.504 4.187-5.993 4.187-9.875 0-3.883-1.605-7.372-4.187-9.875-.321-.282-.426-.739-.266-1.133.164-.395.559-.641.984-.617h.094zM1.178 15.531c.121.02.238.063.344.125 2.633 1.414 4.437 4.215 4.437 7.407 0 3.195-1.797 5.996-4.437 7.406-.492.258-1.102.07-1.36-.422-.257-.492-.07-1.102.422-1.359 2.012-1.075 3.375-3.176 3.375-5.625 0-2.446-1.371-4.551-3.375-5.625-.441-.204-.676-.692-.551-1.165.122-.468.567-.785 1.051-.742h.094z"
+                    ></path>
+                  </svg>
+                </span>
+              </div>
+
+              <div style="display: flex; align-items: center; gap: 15px">
+                <div class="card-signature"></div>
+                <div class="card-cvv">
+                  <span class="card-cvv-label">CVV</span>
+                  <span class="card-cvv-value">889</span>
+                </div>
+              </div>
+
+              <div class="card-back-mastercard">
+                <img
+                  src="../images/Mastercard_2019_logo.svg"
+                  alt=""
+                  width="50px"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settings Section -->
+      <div class="settings-section">
+        <div class="setting-item">
+          <div class="setting-header">
+            <input type="checkbox" class="setting-checkbox" checked />
+            <span class="setting-label">Allow ATM Withdrawal</span>
+          </div>
+          <div class="setting-description">
+            Control whether this card can withdraw cash at ATMs.
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-header">
+            <input type="checkbox" class="setting-checkbox" checked />
+            <span class="setting-label">Card is Active</span>
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-header">
+            <input type="checkbox" class="setting-checkbox" />
+            <span class="setting-label">Freeze/Unfreeze</span>
+          </div>
+          <div class="setting-description">
+            Freeze/unfreeze to prevent unauthorized use.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Check user session on page load
+      async function checkUserSession() {
+        const response = await fetch("session_check.php?action=get_user", { cache: "no-store", credentials: "same-origin" });
+        const data = await response.json();
+        if (data.logged_in) {
+          document.getElementById("cardholder-name").textContent =
+            data.user.username;
+        } else {
+          window.location.href = "login.html";
+        }
+      }
+
+      // Load user data when page loads
+      document.addEventListener("DOMContentLoaded", checkUserSession);
+    </script>
+
+    <!-- Navigation -->
+    <nav>
+      <div>
+        <button class="navlink">
+          <div class="icon-md">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-house-icon lucide-house"
+            >
+              <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+              <path
+                d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+              />
+            </svg>
+          </div>
+          <p>Home</p>
+        </button>
+        <button class="navlink">
+          <div class="icon-md">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-shopping-cart-icon lucide-shopping-cart"
+            >
+              <circle cx="8" cy="21" r="1" />
+              <circle cx="19" cy="21" r="1" />
+              <path
+                d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"
+              />
+            </svg>
+          </div>
+          <p>Buy Crypto</p>
+        </button>
+        <button class="navlink">
+          <div class="icon-md">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-trending-up-icon lucide-trending-up"
+            >
+              <path d="M16 7h6v6" />
+              <path d="m22 7-8.5 8.5-5-5L2 17" />
+            </svg>
+          </div>
+          <p>Earn</p>
+        </button>
+        <button class="navlink active">
+          <div class="icon-md">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-user-icon lucide-user"
+            >
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+          </div>
+          <p>Profile</p>
+        </button>
+      </div>
+    </nav>
+  </body>
+</html>

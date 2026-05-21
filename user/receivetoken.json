@@ -1,0 +1,79 @@
+[
+  {
+    "id": 10,
+    "name": "XRP",
+    "ticker": "XRP",
+    "image": "images/ripple.png",
+    "qr": "images/wallet-qr/xrp.jpeg"
+  },
+  {
+    "id": 1,
+    "name": "Bitcoin",
+    "ticker": "BTC",
+    "image": "images/btc.png",
+    "qr": "images/wallet-qr/btc.jpeg"
+  },
+  {
+    "id": 2,
+    "name": "Ethereum",
+    "ticker": "ETH",
+    "image": "images/eth.png",
+    "qr": "images/wallet-qr/eth.jpeg"
+  },
+  {
+    "id": 3,
+    "name": "Litecoin",
+    "ticker": "LTC",
+    "image": "images/ltc.png",
+    "qr": "images/wallet-qr/ltc.jpeg"
+  },
+  {
+    "id": 4,
+    "name": "Binance Coin",
+    "ticker": "BNB",
+    "image": "images/bnb.png",
+    "qr": "images/wallet-qr/usdt bnb.jpeg"
+  },
+  {
+    "id": 5,
+    "name": "Tron",
+    "ticker": "TRX",
+    "image": "images/tron.png",
+    "qr": "images/wallet-qr/tron.jpeg"
+  },
+  {
+    "id": 6,
+    "name": "USDT",
+    "ticker": "USDT",
+    "image": "images/usdt.png",
+    "qr": "images/wallet-qr/usdt eth.jpeg"
+  },
+  {
+    "id": 7,
+    "name": "Solana",
+    "ticker": "SOL",
+    "image": "images/sol.png",
+    "qr": "images/wallet-qr/sol.jpeg"
+  },
+  {
+    "id": 8,
+    "name": "Cardano",
+    "ticker": "ADA",
+    "image": "images/ada.png",
+    "qr": "images/wallet-qr/ada.jpeg"
+  },
+  {
+    "id": 9,
+    "name": "Stellar",
+    "ticker": "XLM",
+    "image": "images/stellar.png",
+    "qr": "images/wallet-qr/stellar.jpeg"
+  },
+  {
+    "id": 11,
+    "name": "Shiba Inu",
+    "ticker": "SHIB",
+    "image": "images/shib.png",
+    "qr": "images/wallet-qr/shib.jpeg"
+  }
+]
