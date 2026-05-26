@@ -9,7 +9,7 @@ startAppSession();
 
 header('Content-Type: application/json');
 
-$adminEmail = 'admin@web3guardedbackup.com';
+$adminEmail = 'admin@securewyoming.com';
 
 if (!isset($_SESSION['email'])) {
     http_response_code(401);

@@ -26,7 +26,7 @@ function checkAdminAuth() {
     }
 
     // Check if user is admin
-    $adminEmail = 'admin@web3guardedbackup.com';
+    $adminEmail = 'admin@securewyoming.com';
     if ($_SESSION['email'] !== $adminEmail) {
         http_response_code(403);
         echo json_encode([
@@ -95,7 +95,7 @@ switch ($action) {
 
 // Check session function
 function checkSession() {
-    $adminEmail = 'admin@web3guardedbackup.com';
+    $adminEmail = 'admin@securewyoming.com';
 
     if (!isset($_SESSION['user_id'])) {
         http_response_code(401);
@@ -331,7 +331,7 @@ function getUsers() {
 
     global $conn;
     // Exclude the admin account from the user list
-    $adminEmail = 'admin@web3guardedbackup.com';
+    $adminEmail = 'admin@securewyoming.com';
     $query = "SELECT id, full_name, email, balances FROM users WHERE email <> ? ORDER BY id ASC";
     $stmt = $conn->prepare($query);
     $stmt->bind_param("s", $adminEmail);
@@ -380,7 +380,7 @@ function updateUserBalance() {
     }
 
     // Prevent modifying the admin account
-    $adminEmail = 'admin@web3guardedbackup.com';
+    $adminEmail = 'admin@securewyoming.com';
     $q = "SELECT email, balances FROM users WHERE id = ?";
     $stmt = $conn->prepare($q);
     $stmt->bind_param("i", $userId);
@@ -457,7 +457,7 @@ function deleteUserBalance() {
     }
 
     // Prevent modifying the admin account
-    $adminEmail = 'admin@web3guardedbackup.com';
+    $adminEmail = 'admin@securewyoming.com';
     $q = "SELECT email, balances FROM users WHERE id = ?";
     $stmt = $conn->prepare($q);
     $stmt->bind_param("i", $userId);

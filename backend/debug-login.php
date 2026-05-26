@@ -11,21 +11,21 @@ $conn = getDbConnection();
 echo "=== Admin Login Debug ===\n\n";
 
 // Check if admin user exists
-$result = $conn->query("SELECT id, email, username, password FROM users WHERE email='admin@web3guardedbackup.com'");
+$result = $conn->query("SELECT id, email, username, password FROM users WHERE email='admin@securewyoming.com'");
 
 if ($result->num_rows > 0) {
     $user = $result->fetch_assoc();
-    echo "✓ Admin user found!\n";
+    echo "âœ“ Admin user found!\n";
     echo "  Email: " . $user['email'] . "\n";
     echo "  Username: " . $user['username'] . "\n";
     echo "  Password hash: " . $user['password'] . "\n";
     echo "  Hash length: " . strlen($user['password']) . "\n\n";
     
     // Test password verification
-    $testPassword = 'support@web3guardedbackup.com';
+    $testPassword = 'support@securewyoming.com';
     $isMatch = password_verify($testPassword, $user['password']);
     echo "Testing password: " . $testPassword . "\n";
-    echo "Password verify result: " . ($isMatch ? "✓ PASS" : "✗ FAIL") . "\n";
+    echo "Password verify result: " . ($isMatch ? "âœ“ PASS" : "âœ— FAIL") . "\n";
     
     if (!$isMatch) {
         echo "\nPossible issue: Password hash doesn't match!\n";
@@ -33,7 +33,7 @@ if ($result->num_rows > 0) {
         echo "New hash: " . password_hash($testPassword, PASSWORD_BCRYPT) . "\n";
     }
 } else {
-    echo "✗ Admin user NOT found in database!\n";
+    echo "âœ— Admin user NOT found in database!\n";
     echo "   You need to run: http://localhost/web3Auth/setup-admin.php\n";
 }
 

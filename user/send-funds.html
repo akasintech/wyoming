@@ -1,115 +1,139 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Send Token</title>
-  <link rel="stylesheet" href="send.css" />
-</head>
-<body>
-
-  <div class="app">
-
-    <!-- Header -->
-    <header class="header">
-        <a href="send.html">
-            <button class="icon-btn">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left-icon lucide-chevron-left"><path d="m15 18-6-6 6-6"/></svg>
-            </button>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Send Token</title>
+    <link rel="stylesheet" href="send.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- Header -->
+      <header class="header">
+        <a href="send">
+          <button class="icon-btn">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-chevron-left-icon lucide-chevron-left"
+            >
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
         </a>
-      <h3 id="sendTitle">Send</h3>
-      <a href="dashboard.html">
-      <button class="icon-btn">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house-icon lucide-house"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-        </button>
-    </a>
-    </header>
+        <h3 id="sendTitle">Send</h3>
+        <a href="dashboard">
+          <button class="icon-btn">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-house-icon lucide-house"
+            >
+              <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+              <path
+                d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+              />
+            </svg>
+          </button>
+        </a>
+      </header>
 
-    <!-- Address -->
-    <div class="card">
-      <label>Address:</label>
-      <input type="text" placeholder="Enter wallet address" id="address" />
-    </div>
-
-    <!-- Balance + Amount -->
-    <div class="card">
-      <div class="balance-row">
-        <span>Your Balance:</span>
-        <strong id="balance">$0.00</strong>
+      <!-- Address -->
+      <div class="card">
+        <label>Address:</label>
+        <input type="text" placeholder="Enter wallet address" id="address" />
       </div>
 
-      <div class="amount-input">
-        <input type="number" id="amount" value="50" />
-        <button class="clear-btn">✕</button>
+      <!-- Balance + Amount -->
+      <div class="card">
+        <div class="balance-row">
+          <span>Your Balance:</span>
+          <strong id="balance">$0.00</strong>
+        </div>
+
+        <div class="amount-input">
+          <input type="number" id="amount" value="50" />
+          <button class="clear-btn">✕</button>
+        </div>
+      </div>
+
+      <!-- Quick Percentage Amounts -->
+      <p class="section-title">Amount (Quick)</p>
+
+      <div class="quick-amounts">
+        <button class="percent-btn active" data-percent="25">25%</button>
+        <button class="percent-btn" data-percent="50">50%</button>
+        <button class="percent-btn" data-percent="100">100%</button>
+      </div>
+
+      <!-- Confirm -->
+      <button class="confirm-btn">Confirm</button>
+    </div>
+    <!-- Custom Alert -->
+    <div class="alert-overlay" id="alertOverlay">
+      <div class="alert-box">
+        <div class="alert-icon">✕</div>
+
+        <h2 id="alertTitle">Error!</h2>
+        <p id="alertMessage">
+          Sorry, your crypto wallet balance is insufficient for this request.
+        </p>
+
+        <button class="alert-btn" onclick="closeAlert()">Ok</button>
       </div>
     </div>
-
-    <!-- Quick Percentage Amounts -->
-    <p class="section-title">Amount (Quick)</p>
-
-    <div class="quick-amounts">
-      <button class="percent-btn active" data-percent="25">25%</button>
-      <button class="percent-btn" data-percent="50">50%</button>
-      <button class="percent-btn" data-percent="100">100%</button>
-    </div>
-
-    <!-- Confirm -->
-    <button class="confirm-btn">Confirm</button>
-
-  </div>
-  <!-- Custom Alert -->
-<div class="alert-overlay" id="alertOverlay">
-  <div class="alert-box">
-    <div class="alert-icon">
-      ✕
-    </div>
-
-    <h2 id="alertTitle">Error!</h2>
-    <p id="alertMessage">
-      Sorry, your crypto wallet balance is insufficient for this request.
-    </p>
-
-    <button class="alert-btn" onclick="closeAlert()">Ok</button>
-  </div>
-</div>
 
     <script>
-  const alertOverlay = document.getElementById("alertOverlay");
-  const alertTitle = document.getElementById("alertTitle");
-  const alertMessage = document.getElementById("alertMessage");
-  const alertIcon = document.querySelector(".alert-icon");
-  const alertBtn = document.querySelector(".alert-btn");
+      const alertOverlay = document.getElementById("alertOverlay");
+      const alertTitle = document.getElementById("alertTitle");
+      const alertMessage = document.getElementById("alertMessage");
+      const alertIcon = document.querySelector(".alert-icon");
+      const alertBtn = document.querySelector(".alert-btn");
 
-  function showAlert({
-    title = "Error!",
-    message = "",
-    type = "error" // error | success | warning
-  }) {
-    alertTitle.textContent = title;
-    alertMessage.textContent = message;
+      function showAlert({
+        title = "Error!",
+        message = "",
+        type = "error", // error | success | warning
+      }) {
+        alertTitle.textContent = title;
+        alertMessage.textContent = message;
 
-    if (type === "success") {
-      alertIcon.textContent = "✓";
-      alertIcon.style.background = "#22c55e";
-      alertBtn.style.background = "#22c55e";
-    } else if (type === "warning") {
-      alertIcon.textContent = "!";
-      alertIcon.style.background = "#f59e0b";
-      alertBtn.style.background = "#f59e0b";
-    } else {
-      alertIcon.textContent = "✕";
-      alertIcon.style.background = "#e63946";
-      alertBtn.style.background = "#e63946";
-    }
+        if (type === "success") {
+          alertIcon.textContent = "✓";
+          alertIcon.style.background = "#22c55e";
+          alertBtn.style.background = "#22c55e";
+        } else if (type === "warning") {
+          alertIcon.textContent = "!";
+          alertIcon.style.background = "#f59e0b";
+          alertBtn.style.background = "#f59e0b";
+        } else {
+          alertIcon.textContent = "✕";
+          alertIcon.style.background = "#e63946";
+          alertBtn.style.background = "#e63946";
+        }
 
-    alertOverlay.classList.add("show");
-  }
+        alertOverlay.classList.add("show");
+      }
 
-  function closeAlert() {
-    alertOverlay.classList.remove("show");
-  }
-</script>
+      function closeAlert() {
+        alertOverlay.classList.remove("show");
+      }
+    </script>
 
-  <script src="send-fund.js"></script>
-</body>
+    <script src="send-fund.js"></script>
+  </body>
 </html>

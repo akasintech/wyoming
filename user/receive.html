@@ -3,84 +3,118 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Web3Guard Funds Transfer</title>
-     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="send.css">
+    <title>Receive - Crypto Wallet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
 </head>
-<body>
-    <header class="header" style="max-width: 1000px; margin: auto;">
-        <a href="dashboard.html">
-            <button class="icon-btn">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left-icon lucide-chevron-left"><path d="m15 18-6-6 6-6"/></svg>
-            </button>
-        </a>
-      <h3 id="sendTitle">Receive</h3>
-      <a href="dashboard.html">
-      <button class="icon-btn">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house-icon lucide-house"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-        </button>
-    </a>
-</header>
-<p style='font-size: 0.5rem; margin-top: 8px; text-align: center; opacity: 0.7;'>
-    Select Token
-</p>
-    <section style="width: 100%;">
-        <div id="send-tokens"></div>
-    </section>
-    
-    <div style="width:100%; margin-top:10px; height:100px"></div>
-    <script>
-        const sendTokens = document.getElementById("send-tokens");
+<body data-page="receive">
+  <header class="topbar">
+    <div class="topbar-greeting" aria-live="polite">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" role="img">
+          <path d="M12 2 3 6.2l9 4.2 9-4.2L12 2Zm0 6.8L3 13l9 4.2 9-4.2-9-4.2Zm0 6.8L5.4 18.7 12 22l6.6-3.3L12 15.6Z"/>
+        </svg>
+      </span>
+      <span>Hi, <strong id="username">User</strong></span>
+    </div>
 
-fetch("../backend/deposit-functions.php?action=get_cryptocurrencies")
-     .then(response => response.json())   
-    .then((data) => {
+    <!-- Link back to Crypto Dashboard -->
+    <a href="crypto-dashboard" class="wallet-select" style="text-decoration: none; display: flex; align-items: center; gap: 8px;">
+      <span>Crypto Wallet</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px;">
+        <path d="M15 19l-7-7 7-7" fill="none" stroke="currentColor"/>
+      </svg>
+    </a>
+
+    <button class="icon-button" type="button" aria-label="Notifications">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+        <path d="M13.7 21a2 2 0 0 1-3.4 0"/>
+      </svg>
+    </button>
+  </header>
+
+  <main class="app-shell">
+    <section class="page-heading">
+      <p>Wallet actions</p>
+      <h1>Receive Crypto</h1>
+    </section>
+
+    <section class="panel" style="margin-bottom: 26px;">
+      <div class="panel-body">
+        <div id="send-tokens"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Primary navigation">
+    <a href="crypto-dashboard" class="navlink">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10 12 3l9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="assets" class="navlink">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 17h16"/><path d="M7 4v6"/><path d="M17 14v6"/></svg>
+      <span>Assets</span>
+    </a>
+    <a href="swap" class="navlink">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+      <span>Swap</span>
+    </a>
+    <a href="link-wallet" class="navlink">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="12" rx="1"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+      <span>Link Wallet</span>
+    </a>
+    <a href="profile" class="navlink">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="m4.9 4.9 2.1 2.1"/><path d="m17 17 2.1 2.1"/><path d="M2 12h3"/><path d="M19 12h3"/><path d="m4.9 19.1 2.1-2.1"/><path d="m17 7 2.1-2.1"/></svg>
+      <span>Me</span>
+    </a>
+  </nav>
+
+  <script src="index.js"></script>
+  <script>
+    const sendTokens = document.getElementById("send-tokens");
+
+    fetch("../backend/deposit-functions.php?action=get_cryptocurrencies")
+      .then(response => response.json())   
+      .then((data) => {
         if (!data.success || !data.cryptocurrencies) {
-            throw new Error('Failed to fetch cryptocurrencies');
+          throw new Error('Failed to fetch cryptocurrencies');
         }
         const cryptoList = data.cryptocurrencies;
         console.log(cryptoList);
-    // Render cards
-    const cryptoHTML = cryptoList.map(crypto => `
-    <div class="crypto-card"
-         data-id="${crypto.id}"
-         data-ticker="${crypto.ticker}"
-         style="cursor: pointer;">
+        // Render cards
+        const cryptoHTML = cryptoList.map(crypto => `
+          <div class="crypto-card" data-id="${crypto.id}" data-ticker="${crypto.ticker}" style="cursor: pointer;">
+            <div class="crypto-header">
+              <img src="${crypto.image}" alt="${crypto.name}" class="crypto-image">
+              <div>
+                <h5 class='text-sm'>${crypto.name}</h5>
+              </div>
+            </div>
+            <div class="crypto-info">
+              <p class="balance">${crypto.ticker}</p>
+            </div>
+          </div>
+        `).join('');
 
-      <div class="crypto-header">
-        <img src="${crypto.image}" alt="${crypto.name}" class="crypto-image">
-      <div>
-        <h5 class='text-sm'>${crypto.name}</h5>
-      </div>
-    </div>
+        sendTokens.innerHTML = cryptoHTML;
         
-        <div class="crypto-info">
-        <p class="balance">${crypto.ticker}</p>
-       
-      </div>
-    </div>
-  `).join('');
+        // Hide loader after content is loaded
+        const loader = document.querySelector('.loader');
+        if (loader) loader.classList.add('hidden');
 
-    sendTokens.innerHTML = cryptoHTML;
-    
-    // Hide loader after content is loaded
-    const loader = document.querySelector('.loader');
-    if (loader) loader.classList.add('hidden');
-
-    // Add click event
-    document.querySelectorAll('.crypto-card').forEach(card => {
-      card.addEventListener('click', function () {
-        const cryptoId = this.getAttribute('data-id');
-        const cryptoTicker = this.getAttribute('data-ticker');
-        window.location.href = `receive-detail.html?id=${cryptoId}&ticker=${cryptoTicker}`;
-      });
-    });
-
-  })
-  .catch(error => console.error('Error loading cryptocurrencies:', error));
-
-
-    </script>
+        // Add click event
+        document.querySelectorAll('.crypto-card').forEach(card => {
+          card.addEventListener('click', function () {
+            const cryptoId = this.getAttribute('data-id');
+            const cryptoTicker = this.getAttribute('data-ticker');
+            window.location.href = `receive-detail.html?id=${cryptoId}&ticker=${cryptoTicker}`;
+          });
+        });
+      })
+      .catch(error => console.error('Error loading cryptocurrencies:', error));
+  </script>
 </body>
 </html>

@@ -9,6 +9,9 @@
 require_once 'db.php';
 $conn = getDbConnection();
 
+$adminEmail = 'admin@securewyoming.com';
+$adminPlainPassword = 'support@securewyoming.com';
+
 // Check if cryptocurrencies table exists, if not create it
 $checkTable = "SHOW TABLES LIKE 'cryptocurrencies'";
 $result = $conn->query($checkTable);
@@ -28,12 +31,12 @@ if ($result->num_rows === 0) {
     )";
 
     if ($conn->query($createTable) === TRUE) {
-        echo "✓ Cryptocurrencies table created successfully<br>";
+        echo "âœ“ Cryptocurrencies table created successfully<br>";
     } else {
-        echo "✗ Error creating cryptocurrencies table: " . $conn->error . "<br>";
+        echo "âœ— Error creating cryptocurrencies table: " . $conn->error . "<br>";
     }
 } else {
-    echo "✓ Cryptocurrencies table already exists<br>";
+    echo "âœ“ Cryptocurrencies table already exists<br>";
 }
 
 // Check if balances column exists in users table, if not add it
@@ -43,12 +46,12 @@ $result = $conn->query($checkColumn);
 if ($result->num_rows === 0) {
     $addColumn = "ALTER TABLE users ADD COLUMN balances JSON DEFAULT '{}'";
     if ($conn->query($addColumn) === TRUE) {
-        echo "✓ Balances column added to users table<br>";
+        echo "âœ“ Balances column added to users table<br>";
     } else {
-        echo "✗ Error adding balances column: " . $conn->error . "<br>";
+        echo "âœ— Error adding balances column: " . $conn->error . "<br>";
     }
 } else {
-    echo "✓ Balances column already exists in users table<br>";
+    echo "âœ“ Balances column already exists in users table<br>";
 }
 
 // Check if pending_deposits table exists, if not create it
@@ -78,36 +81,76 @@ if ($result->num_rows === 0) {
     )";
 
     if ($conn->query($createTable) === TRUE) {
-        echo "✓ Pending deposits table created successfully<br>";
+        echo "âœ“ Pending deposits table created successfully<br>";
     } else {
-        echo "✗ Error creating pending_deposits table: " . $conn->error . "<br>";
+        echo "âœ— Error creating pending_deposits table: " . $conn->error . "<br>";
     }
 } else {
-    echo "✓ Pending deposits table already exists<br>";
+    echo "âœ“ Pending deposits table already exists<br>";
+}
+
+// Check if llc_applications table exists, if not create it
+$checkTable = "SHOW TABLES LIKE 'llc_applications'";
+$result = $conn->query($checkTable);
+
+if ($result->num_rows === 0) {
+    $createTable = "CREATE TABLE IF NOT EXISTS llc_applications (
+        id INT PRIMARY KEY AUTO_INCREMENT,
+        user_id INT NOT NULL,
+        formation_state VARCHAR(100) NOT NULL,
+        entity_type VARCHAR(50) NOT NULL,
+        company_name VARCHAR(255) NOT NULL,
+        business_ending VARCHAR(100) NOT NULL,
+        first_name VARCHAR(100) NOT NULL,
+        last_name VARCHAR(100) NOT NULL,
+        email VARCHAR(100) NOT NULL,
+        phone VARCHAR(50) NOT NULL,
+        street_address VARCHAR(255) NOT NULL,
+        unit_apartment VARCHAR(100) DEFAULT NULL,
+        city VARCHAR(100) NOT NULL,
+        country VARCHAR(100) NOT NULL,
+        postal_code VARCHAR(50) NOT NULL,
+        partner_code VARCHAR(50) DEFAULT NULL,
+        status ENUM('pending', 'approved', 'processing', 'rejected') DEFAULT 'pending',
+        admin_notes TEXT DEFAULT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+        INDEX idx_user_id (user_id),
+        INDEX idx_status (status),
+        INDEX idx_created_at (created_at)
+    )";
+
+    if ($conn->query($createTable) === TRUE) {
+        echo "âœ“ LLC applications table created successfully<br>";
+    } else {
+        echo "âœ— Error creating llc_applications table: " . $conn->error . "<br>";
+    }
+} else {
+    echo "âœ“ LLC applications table already exists<br>";
 }
 
 // Check if admin user exists
-$checkAdmin = "SELECT id FROM users WHERE email = 'admin@web3guardedbackup.com'";
+$checkAdmin = "SELECT id FROM users WHERE email = '" . $conn->real_escape_string($adminEmail) . "'";
 $result = $conn->query($checkAdmin);
 
 if ($result->num_rows === 0) {
-    // Admin password: support@web3guardedbackup.com
-    $adminPassword = password_hash('support@web3guardedbackup.com', PASSWORD_BCRYPT);
-    $insertAdmin = "INSERT INTO users (full_name, email, username, password, wallet_id, balances) VALUES ('Admin User', 'admin@web3guardedbackup.com', 'admin', ?, 'ADMIN001', '{}')";
+    $adminPassword = password_hash($adminPlainPassword, PASSWORD_BCRYPT);
+    $insertAdmin = "INSERT INTO users (full_name, email, username, password, wallet_id, balances) VALUES ('Admin User', ?, 'admin', ?, 'ADMIN001', '{}')";
     
     $stmt = $conn->prepare($insertAdmin);
-    $stmt->bind_param("s", $adminPassword);
+    $stmt->bind_param("ss", $adminEmail, $adminPassword);
     
     if ($stmt->execute()) {
-        echo "✓ Admin user created successfully<br>";
-        echo "   Email: admin@web3guardedbackup.com<br>";
-        echo "   Password: support@web3guardedbackup.com<br>";
+        echo "âœ“ Admin user created successfully<br>";
+        echo "   Email: " . htmlspecialchars($adminEmail) . "<br>";
+        echo "   Password: " . htmlspecialchars($adminPlainPassword) . "<br>";
     } else {
-        echo "✗ Error creating admin user: " . $conn->error . "<br>";
+        echo "âœ— Error creating admin user: " . $conn->error . "<br>";
     }
     $stmt->close();
 } else {
-    echo "✓ Admin user already exists<br>";
+    echo "âœ“ Admin user already exists<br>";
 }
 
 // Check if sample cryptocurrencies exist
@@ -127,18 +170,18 @@ if ($row['count'] === 0) {
     ('Dogecoin', 'DOGE', '0x8000000000000000000000000000000000000008', 'images/doge.png', 0.38, 1.55)";
 
     if ($conn->query($insertCryptos) === TRUE) {
-        echo "✓ Sample cryptocurrencies inserted successfully<br>";
+        echo "âœ“ Sample cryptocurrencies inserted successfully<br>";
     } else {
-        echo "✗ Error inserting sample cryptocurrencies: " . $conn->error . "<br>";
+        echo "âœ— Error inserting sample cryptocurrencies: " . $conn->error . "<br>";
     }
 } else {
-    echo "✓ Cryptocurrencies already exist in database<br>";
+    echo "âœ“ Cryptocurrencies already exist in database<br>";
 }
 
 echo "<br><strong>Setup completed successfully!</strong><br>";
 echo "You can now login with:<br>";
-echo "Email: admin@web3guardedbackup.com<br>";
-echo "Password: support@web3guardedbackup.com<br>";
+echo "Email: " . htmlspecialchars($adminEmail) . "<br>";
+echo "Password: " . htmlspecialchars($adminPlainPassword) . "<br>";
 
 $conn->close();
 ?>

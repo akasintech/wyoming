@@ -24,7 +24,7 @@ function checkAdminAuth() {
         return false;
     }
 
-    $adminEmail = 'admin@web3guardedbackup.com';
+    $adminEmail = 'admin@securewyoming.com';
     if ($_SESSION['email'] !== $adminEmail) {
         http_response_code(403);
         echo json_encode([

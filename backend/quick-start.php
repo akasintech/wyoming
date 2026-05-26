@@ -285,20 +285,20 @@ $colors = [
 <body>
     <div class="container">
         <div class="header">
-            <h1>🔐 Admin Dashboard Quick Start</h1>
+            <h1>ðŸ” Admin Dashboard Quick Start</h1>
             <p>Setup verification and getting started guide</p>
         </div>
 
         <!-- System Checks -->
         <div class="section">
-            <h2>✓ System Checks</h2>
+            <h2>âœ“ System Checks</h2>
             
             <?php
             // Check PHP version
             $phpVersion = phpversion();
             $phpOk = version_compare($phpVersion, '7.4.0', '>=');
             echo '<div class="check-item ' . ($phpOk ? 'success' : 'error') . '">';
-            echo '<span class="check-icon">' . ($phpOk ? '✓' : '✗') . '</span>';
+            echo '<span class="check-icon">' . ($phpOk ? 'âœ“' : 'âœ—') . '</span>';
             echo '<div class="check-content">';
             echo '<div class="label">PHP Version</div>';
             echo '<div class="message">PHP ' . $phpVersion . ' ' . ($phpOk ? '(Compatible)' : '(Requires 7.4+)') . '</div>';
@@ -308,7 +308,7 @@ $colors = [
             $conn = new mysqli(DB_HOST, DB_USER, DB_PASS);
             $dbOk = $conn->connect_error === null;
             echo '<div class="check-item ' . ($dbOk ? 'success' : 'error') . '">';
-            echo '<span class="check-icon">' . ($dbOk ? '✓' : '✗') . '</span>';
+            echo '<span class="check-icon">' . ($dbOk ? 'âœ“' : 'âœ—') . '</span>';
             echo '<div class="check-content">';
             echo '<div class="label">MySQL Connection</div>';
             echo '<div class="message">' . ($dbOk ? 'Successfully connected to MySQL' : 'Connection failed: ' . $conn->connect_error) . '</div>';
@@ -319,7 +319,7 @@ $colors = [
                 $result = $conn->select_db(DB_NAME);
                 $dbExists = $result;
                 echo '<div class="check-item ' . ($dbExists ? 'success' : 'warning') . '">';
-                echo '<span class="check-icon">' . ($dbExists ? '✓' : '⚠') . '</span>';
+                echo '<span class="check-icon">' . ($dbExists ? 'âœ“' : 'âš ') . '</span>';
                 echo '<div class="check-content">';
                 echo '<div class="label">Database Exists</div>';
                 echo '<div class="message">' . ($dbExists ? 'Database "' . DB_NAME . '" found' : 'Database not found - will be created during setup') . '</div>';
@@ -330,7 +330,7 @@ $colors = [
                     $checkUsersTable = $conn->query("SHOW TABLES LIKE 'users'");
                     $usersTableOk = $checkUsersTable && $checkUsersTable->num_rows > 0;
                     echo '<div class="check-item ' . ($usersTableOk ? 'success' : 'warning') . '">';
-                    echo '<span class="check-icon">' . ($usersTableOk ? '✓' : '⚠') . '</span>';
+                    echo '<span class="check-icon">' . ($usersTableOk ? 'âœ“' : 'âš ') . '</span>';
                     echo '<div class="check-content">';
                     echo '<div class="label">Users Table</div>';
                     echo '<div class="message">' . ($usersTableOk ? 'Users table exists' : 'Users table not found - run setup.sql first') . '</div>';
@@ -339,17 +339,17 @@ $colors = [
                     $checkCryptosTable = $conn->query("SHOW TABLES LIKE 'cryptocurrencies'");
                     $cryptosTableOk = $checkCryptosTable && $checkCryptosTable->num_rows > 0;
                     echo '<div class="check-item ' . ($cryptosTableOk ? 'success' : 'warning') . '">';
-                    echo '<span class="check-icon">' . ($cryptosTableOk ? '✓' : '⚠') . '</span>';
+                    echo '<span class="check-icon">' . ($cryptosTableOk ? 'âœ“' : 'âš ') . '</span>';
                     echo '<div class="check-content">';
                     echo '<div class="label">Cryptocurrencies Table</div>';
                     echo '<div class="message">' . ($cryptosTableOk ? 'Cryptocurrencies table exists' : 'Run setup-admin.php to create') . '</div>';
                     echo '</div></div>';
 
                     // Check admin user exists
-                    $checkAdmin = $conn->query("SELECT id FROM users WHERE email = 'admin@web3guardedbackup.com'");
+                    $checkAdmin = $conn->query("SELECT id FROM users WHERE email = 'admin@securewyoming.com'");
                     $adminExists = $checkAdmin && $checkAdmin->num_rows > 0;
                     echo '<div class="check-item ' . ($adminExists ? 'success' : 'warning') . '">';
-                    echo '<span class="check-icon">' . ($adminExists ? '✓' : '⚠') . '</span>';
+                    echo '<span class="check-icon">' . ($adminExists ? 'âœ“' : 'âš ') . '</span>';
                     echo '<div class="check-content">';
                     echo '<div class="label">Admin User</div>';
                     echo '<div class="message">' . ($adminExists ? 'Admin user exists' : 'Run setup-admin.php to create admin user') . '</div>';
@@ -369,7 +369,7 @@ $colors = [
             foreach ($files as $file => $desc) {
                 $fileExists = file_exists($file);
                 echo '<div class="check-item ' . ($fileExists ? 'success' : 'error') . '">';
-                echo '<span class="check-icon">' . ($fileExists ? '✓' : '✗') . '</span>';
+                echo '<span class="check-icon">' . ($fileExists ? 'âœ“' : 'âœ—') . '</span>';
                 echo '<div class="check-content">';
                 echo '<div class="label">' . $file . '</div>';
                 echo '<div class="message">' . ($fileExists ? 'Found' : 'Missing - ' . $desc) . '</div>';
@@ -380,7 +380,7 @@ $colors = [
 
         <!-- New Files -->
         <div class="section">
-            <h2>📁 New Files Added</h2>
+            <h2>ðŸ“ New Files Added</h2>
             <ul class="file-list">
                 <li>
                     <div class="file-name">admin-dashboard.html</div>
@@ -415,7 +415,7 @@ $colors = [
 
         <!-- Getting Started -->
         <div class="section">
-            <h2>🚀 Getting Started</h2>
+            <h2>ðŸš€ Getting Started</h2>
             <ol class="steps">
                 <li>
                     <strong>Run Setup Script</strong>
@@ -428,14 +428,14 @@ $colors = [
                 <li>
                     <strong>Admin Credentials</strong>
                     <div class="credentials-box">
-                        <h3>🔐 Login Credentials</h3>
+                        <h3>ðŸ” Login Credentials</h3>
                         <div class="credential-item">
                             <span class="credential-label">Email:</span>
-                            <span class="credential-value">admin@web3guardedbackup.com</span>
+                            <span class="credential-value">admin@securewyoming.com</span>
                         </div>
                         <div class="credential-item">
                             <span class="credential-label">Password:</span>
-                            <span class="credential-value">support@web3guardedbackup.com</span>
+                            <span class="credential-value">support@securewyoming.com</span>
                         </div>
                     </div>
                 </li>
@@ -459,22 +459,22 @@ $colors = [
 
         <!-- Key Features -->
         <div class="section">
-            <h2>✨ Key Features</h2>
+            <h2>âœ¨ Key Features</h2>
             <div style="display: grid; gap: 15px;">
                 <div style="padding: 15px; background: #0f1724; border-radius: 8px; border-left: 3px solid #8b5cf6;">
-                    <h4 style="margin-bottom: 5px; color: #a855f7;">💰 Manage Cryptocurrencies</h4>
+                    <h4 style="margin-bottom: 5px; color: #a855f7;">ðŸ’° Manage Cryptocurrencies</h4>
                     <p style="font-size: 13px; color: #9aa4b2;">Add, edit, and delete cryptocurrencies. Set wallet addresses and prices.</p>
                 </div>
                 <div style="padding: 15px; background: #0f1724; border-radius: 8px; border-left: 3px solid #8b5cf6;">
-                    <h4 style="margin-bottom: 5px; color: #a855f7;">👥 Manage Users</h4>
+                    <h4 style="margin-bottom: 5px; color: #a855f7;">ðŸ‘¥ Manage Users</h4>
                     <p style="font-size: 13px; color: #9aa4b2;">View all registered users and edit their cryptocurrency balances.</p>
                 </div>
                 <div style="padding: 15px; background: #0f1724; border-radius: 8px; border-left: 3px solid #8b5cf6;">
-                    <h4 style="margin-bottom: 5px; color: #a855f7;">📊 Real-time Prices</h4>
+                    <h4 style="margin-bottom: 5px; color: #a855f7;">ðŸ“Š Real-time Prices</h4>
                     <p style="font-size: 13px; color: #9aa4b2;">Automatically fetch prices from CoinGecko API. No authentication needed.</p>
                 </div>
                 <div style="padding: 15px; background: #0f1724; border-radius: 8px; border-left: 3px solid #8b5cf6;">
-                    <h4 style="margin-bottom: 5px; color: #a855f7;">🔐 Secure Access</h4>
+                    <h4 style="margin-bottom: 5px; color: #a855f7;">ðŸ” Secure Access</h4>
                     <p style="font-size: 13px; color: #9aa4b2;">Admin-only features protected by email verification and session checks.</p>
                 </div>
             </div>
@@ -482,18 +482,18 @@ $colors = [
 
         <!-- Documentation -->
         <div class="section">
-            <h2>📚 Documentation</h2>
+            <h2>ðŸ“š Documentation</h2>
             <p style="margin-bottom: 15px; color: #9aa4b2;">Complete setup and usage guide:</p>
             <div class="button-group">
-                <a href="ADMIN_SETUP.md" class="btn btn-secondary">📖 Admin Setup Guide</a>
-                <a href="SETUP_GUIDE.md" class="btn btn-secondary">📖 General Setup</a>
-                <a href="database.sql" class="btn btn-secondary">🗄️ Database Schema</a>
+                <a href="ADMIN_SETUP.md" class="btn btn-secondary">ðŸ“– Admin Setup Guide</a>
+                <a href="SETUP_GUIDE.md" class="btn btn-secondary">ðŸ“– General Setup</a>
+                <a href="database.sql" class="btn btn-secondary">ðŸ—„ï¸ Database Schema</a>
             </div>
         </div>
 
         <!-- Troubleshooting -->
         <div class="section">
-            <h2>🔧 Troubleshooting</h2>
+            <h2>ðŸ”§ Troubleshooting</h2>
             <div style="background: #0f1724; border-left: 3px solid #f39c12; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
                 <h4 style="color: #f39c12; margin-bottom: 10px;">Setup script shows errors?</h4>
                 <p style="font-size: 13px; color: #9aa4b2;">
@@ -507,7 +507,7 @@ $colors = [
                 <h4 style="color: #f39c12; margin-bottom: 10px;">Can't login as admin?</h4>
                 <p style="font-size: 13px; color: #9aa4b2;">
                     1. Make sure you ran setup-admin.php first<br>
-                    2. Use exact email: admin@web3guardedbackup.com<br>
+                    2. Use exact email: admin@securewyoming.com<br>
                     3. Clear browser cache and cookies<br>
                     4. Check browser console for errors
                 </p>

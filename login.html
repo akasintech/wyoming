@@ -269,7 +269,7 @@
             </form>
 
             <div class="auth-footer">
-                <p>Don't have an account? <a href="register.html">Register here</a></p>
+                <p>Don't have an account? <a href="register">Register here</a></p>
             </div>
         </div>
     </div>
@@ -293,6 +293,28 @@
 
     <script>
         document.getElementById('year').textContent = new Date().getFullYear();
+
+        document.addEventListener('DOMContentLoaded', checkExistingSession);
+
+        async function checkExistingSession() {
+            try {
+                const response = await fetch('backend/admin-check.php', {
+                    credentials: 'same-origin'
+                });
+
+                if (!response.ok) {
+                    return;
+                }
+
+                const data = await response.json();
+                if (data.success && data.isAdmin) {
+                    window.location.replace('./admin/dashboard.html');
+                }
+            } catch (error) {
+                console.debug('Admin session check skipped:', error);
+            }
+        }
+
         function togglePasswordVisibility() {
             const passwordInput = document.getElementById('password');
             const toggleIcon = document.getElementById('togglePassword');
@@ -352,12 +374,8 @@
                 if (data.success) {
                     showAlert('Login successful! Redirecting...', 'success');
                     setTimeout(() => {
-                        // Check if user is admin and redirect accordingly
-                        if (data.isAdmin) {
-                            window.location.href = './admin/dashboard.html';
-                        } else {
-                            window.location.href = './user/dashboard.html';
-                        }
+                        const redirectTarget = data.redirect || (data.isAdmin ? 'admin/dashboard.html' : 'user/dashboard.html');
+                        window.location.href = `./${redirectTarget}`;
                     }, 1500);
                 } else {
                     showAlert(data.message, 'error');

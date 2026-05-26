@@ -183,7 +183,7 @@ async function checkUserSession() {
     const data = await response.json();
 
     if (!data.logged_in || !data.user) {
-      window.location.href = 'login.html';
+      window.location.href = '../login.html';
       return;
     }
 
@@ -191,6 +191,6 @@ async function checkUserSession() {
 
   } catch (error) {
     console.error('Error checking session:', error);
-    window.location.href = 'login.html';
+    window.location.href = '../login.html';
   }
 }

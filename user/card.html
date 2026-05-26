@@ -457,7 +457,7 @@
     <div class="app">
       <!-- Header -->
       <header class="header">
-        <a href="profile.html">
+        <a href="profile">
           <button class="icon-btn">
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -476,7 +476,7 @@
           </button>
         </a>
         <h3>My Card</h3>
-        <a href="dashboard.html">
+        <a href="dashboard">
           <button class="icon-btn">
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -654,13 +654,16 @@
     <script>
       // Check user session on page load
       async function checkUserSession() {
-        const response = await fetch("session_check.php?action=get_user", { cache: "no-store", credentials: "same-origin" });
+        const response = await fetch("session_check.php?action=get_user", {
+          cache: "no-store",
+          credentials: "same-origin",
+        });
         const data = await response.json();
         if (data.logged_in) {
           document.getElementById("cardholder-name").textContent =
             data.user.username;
         } else {
-          window.location.href = "login.html";
+          window.location.href = "login";
         }
       }
 

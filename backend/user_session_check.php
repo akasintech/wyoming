@@ -52,7 +52,7 @@ function getCurrentUser() {
 // Function to logout
 function logout() {
     session_destroy();
-    header('Location: login.html');
+    header('Location: ../login.html');
     exit;
 }
 

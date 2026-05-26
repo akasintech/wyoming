@@ -1,728 +1,1714 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<!-- Mirrored from wyomingllclimited.org/new.php by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 22 Dec 2025 06:49:17 GMT -->
-<!-- Added by HTTrack -->
-<!-- Mirrored from wyomingtrustsllc.com/new.php by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 18 May 2026 21:38:34 GMT -->
-<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=UTF-8" /><!-- /Added by HTTrack -->
-<meta http-equiv="content-type" content="text/html;charset=UTF-8" /><!-- /Added by HTTrack -->
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta
+    http-equiv="content-type"
+    content="text/html;charset=UTF-8"
+  /><!-- /Added by HTTrack -->
+  <meta
+    http-equiv="content-type"
+    content="text/html;charset=UTF-8"
+  /><!-- /Added by HTTrack -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Company Formation - Wyoming LLC Attorney</title>
 
     <script src="https://cdn.tailwindcss.com/"></script>
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'navy': '#1e3a8a',
-                        'orange': '#f97316',
-                        'purple-custom': '#6366f1'
-                    }
-                }
-            }
-        }
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              navy: "#1e3a8a",
+              orange: "#f97316",
+              "purple-custom": "#6366f1",
+            },
+          },
+        },
+      };
     </script>
 
-    <style>[x-cloak]{display:none!important}</style>
+    <style>
+      [x-cloak] {
+        display: none !important;
+      }
+    </style>
 
     <script>
-      const CSRF_TOKEN = "764633da30d4981c89f2754443539b49b51f78958f923a39bd071075bdd143cc";
+      const CSRF_TOKEN =
+        "764633da30d4981c89f2754443539b49b51f78958f923a39bd071075bdd143cc";
 
       window.companyFormationData = function () {
         return {
           showBanner: true,
           showSageChat: true,
-          formationState: 'Wyoming',
-          entityType: '',
-          companyName: '',
-          businessEnding: 'Prefer No Ending',
-          firstName: '',
-          lastName: '',
-          email: '',
-          password: '',
-          phone: '',
-          address: '',
-          unit: '',
-          city: '',
-          country: '',
-          postalCode: '',
-          partnerCode: '',
-          selectedCountry: 'US',
+          formationState: "Wyoming",
+          entityType: "",
+          companyName: "",
+          businessEnding: "Prefer No Ending",
+          firstName: "",
+          lastName: "",
+          email: "",
+          password: "",
+          phone: "",
+          address: "",
+          unit: "",
+          city: "",
+          country: "",
+          postalCode: "",
+          partnerCode: "",
+          selectedCountry: "US",
           csrfToken: CSRF_TOKEN,
           isLoggedIn: false,
+          sessionChecked: false,
 
           async init() {
             try {
-              const res = await fetch('backend/user_session_check.php?action=get_user');
+              const res = await fetch(
+                "backend/user_session_check.php?action=get_user",
+              );
               const data = await res.json();
+              console.log(data);
               if (data && data.logged_in && data.user) {
                 this.isLoggedIn = true;
-                const names = (data.user.full_name || '').split(' ');
-                this.firstName = names[0] || '';
-                this.lastName = names.slice(1).join(' ') || '';
-                this.email = data.user.email || '';
-                this.phone = data.user.phone || '';
-                // Bypass password requirement for logged-in users
-                this.password = 'LOGGED_IN_USER_BYPASS';
+                const names = (data.user.full_name || "").split(" ");
+                this.firstName = names[0] || "";
+                this.lastName = names.slice(1).join(" ") || "";
+                this.email = data.user.email || "";
+                this.phone = data.user.phone || "";
+                // Password not needed for logged-in users
+                this.password = "";
               }
-            } catch(e) {
-              console.error('Session load error in form', e);
+              // Mark session check as complete
+              this.sessionChecked = true;
+            } catch (e) {
+              console.error("Session load error in form", e);
+              // Still mark as checked even on error
+              this.sessionChecked = true;
             }
           },
 
           countries: [
-            { code: 'US', name: 'United States', dial_code: '+1', flag: '🇺🇸', placeholder: '(XXX) XXX-XXXX' },
-            { code: 'DE', name: 'Germany', dial_code: '+49', flag: '🇩🇪', placeholder: 'XXXX XXXXXXX' },
-            { code: 'GB', name: 'United Kingdom', dial_code: '+44', flag: '🇬🇧', placeholder: 'XXXXX XXXXXX' },
-            { code: 'CA', name: 'Canada', dial_code: '+1', flag: '🇨🇦', placeholder: '(XXX) XXX-XXXX' },
-            { code: 'AU', name: 'Australia', dial_code: '+61', flag: '🇦🇺', placeholder: 'XXXX XXX XXX' },
-            { code: 'FR', name: 'France', dial_code: '+33', flag: '🇫🇷', placeholder: 'XX XX XX XX XX' },
-            { code: 'IT', name: 'Italy', dial_code: '+39', flag: '🇮🇹', placeholder: 'XXX XXX XXXX' },
-            { code: 'ES', name: 'Spain', dial_code: '+34', flag: '🇪🇸', placeholder: 'XXX XX XX XX' },
-            { code: 'NL', name: 'Netherlands', dial_code: '+31', flag: '🇳🇱', placeholder: 'XX XXXX XXXX' },
-            { code: 'CH', name: 'Switzerland', dial_code: '+41', flag: '🇨🇭', placeholder: 'XX XXX XX XX' },
-            { code: 'AT', name: 'Austria', dial_code: '+43', flag: '🇦🇹', placeholder: 'XXX XXXXXXX' },
-            { code: 'BE', name: 'Belgium', dial_code: '+32', flag: '🇧🇪', placeholder: 'XXX XX XX XX' },
-            { code: 'SE', name: 'Sweden', dial_code: '+46', flag: '🇸🇪', placeholder: 'XXX XXX XX XX' },
-            { code: 'NO', name: 'Norway', dial_code: '+47', flag: '🇳🇴', placeholder: 'XXX XX XXX' },
-            { code: 'DK', name: 'Denmark', dial_code: '+45', flag: '🇩🇰', placeholder: 'XX XX XX XX' },
-            { code: 'FI', name: 'Finland', dial_code: '+358', flag: '🇫🇮', placeholder: 'XX XXX XXXX' },
-            { code: 'JP', name: 'Japan', dial_code: '+81', flag: '🇯🇵', placeholder: 'XXX XXXX XXXX' },
-            { code: 'KR', name: 'South Korea', dial_code: '+82', flag: '🇰🇷', placeholder: 'XXX XXXX XXXX' },
-            { code: 'SG', name: 'Singapore', dial_code: '+65', flag: '🇸🇬', placeholder: 'XXXX XXXX' },
-            { code: 'HK', name: 'Hong Kong', dial_code: '+852', flag: '🇭🇰', placeholder: 'XXXX XXXX' },
-            { code: 'IN', name: 'India', dial_code: '+91', flag: '🇮🇳', placeholder: 'XXXXX XXXXX' },
-            { code: 'CN', name: 'China', dial_code: '+86', flag: '🇨🇳', placeholder: 'XXX XXXX XXXX' },
-            { code: 'BR', name: 'Brazil', dial_code: '+55', flag: '🇧🇷', placeholder: '(XX) XXXX-XXXX' },
-            { code: 'MX', name: 'Mexico', dial_code: '+52', flag: '🇲🇽', placeholder: 'XXX XXX XXXX' },
-            { code: 'AR', name: 'Argentina', dial_code: '+54', flag: '🇦🇷', placeholder: 'XX XXXX-XXXX' },
-            { code: 'ZA', name: 'South Africa', dial_code: '+27', flag: '🇿🇦', placeholder: 'XX XXX XXXX' },
-            { code: 'AE', name: 'UAE', dial_code: '+971', flag: '🇦🇪', placeholder: 'XX XXX XXXX' },
-            { code: 'SA', name: 'Saudi Arabia', dial_code: '+966', flag: '🇸🇦', placeholder: 'XX XXX XXXX' },
-            { code: 'TR', name: 'Turkey', dial_code: '+90', flag: '🇹🇷', placeholder: 'XXX XXX XX XX' },
-            { code: 'RU', name: 'Russia', dial_code: '+7', flag: '🇷🇺', placeholder: 'XXX XXX-XX-XX' },
-            { code: 'PL', name: 'Poland', dial_code: '+48', flag: '🇵🇱', placeholder: 'XXX XXX XXX' },
-            { code: 'CZ', name: 'Czech Republic', dial_code: '+420', flag: '🇨🇿', placeholder: 'XXX XXX XXX' },
-            { code: 'HU', name: 'Hungary', dial_code: '+36', flag: '🇭🇺', placeholder: 'XX XXX XXXX' },
-            { code: 'GR', name: 'Greece', dial_code: '+30', flag: '🇬🇷', placeholder: 'XXX XXX XXXX' },
-            { code: 'PT', name: 'Portugal', dial_code: '+351', flag: '🇵🇹', placeholder: 'XXX XXX XXX' },
-            { code: 'IL', name: 'Israel', dial_code: '+972', flag: '🇮🇱', placeholder: 'XX-XXX-XXXX' },
-            { code: 'EG', name: 'Egypt', dial_code: '+20', flag: '🇪🇬', placeholder: 'XX XXXX XXXX' },
-            { code: 'MA', name: 'Morocco', dial_code: '+212', flag: '🇲🇦', placeholder: 'XXXX-XXXXXX' },
-            { code: 'NG', name: 'Nigeria', dial_code: '+234', flag: '🇳🇬', placeholder: 'XXX XXX XXXX' },
-            { code: 'KE', name: 'Kenya', dial_code: '+254', flag: '🇰🇪', placeholder: 'XXX XXXXXX' },
-            { code: 'GH', name: 'Ghana', dial_code: '+233', flag: '🇬🇭', placeholder: 'XX XXX XXXX' },
-            { code: 'TH', name: 'Thailand', dial_code: '+66', flag: '🇹🇭', placeholder: 'XX XXX XXXX' },
-            { code: 'VN', name: 'Vietnam', dial_code: '+84', flag: '🇻🇳', placeholder: 'XXX XXX XXXX' },
-            { code: 'PH', name: 'Philippines', dial_code: '+63', flag: '🇵🇭', placeholder: 'XXX XXX XXXX' },
-            { code: 'MY', name: 'Malaysia', dial_code: '+60', flag: '🇲🇾', placeholder: 'XX-XXXX XXXX' },
-            { code: 'ID', name: 'Indonesia', dial_code: '+62', flag: '🇮🇩', placeholder: 'XXX-XXXX-XXXX' },
-            { code: 'NZ', name: 'New Zealand', dial_code: '+64', flag: '🇳🇿', placeholder: 'XX XXX XXXX' },
-            { code: 'CL', name: 'Chile', dial_code: '+56', flag: '🇨🇱', placeholder: 'X XXXX XXXX' },
-            { code: 'CO', name: 'Colombia', dial_code: '+57', flag: '🇨🇴', placeholder: 'XXX XXX XXXX' },
-            { code: 'PE', name: 'Peru', dial_code: '+51', flag: '🇵🇪', placeholder: 'XXX XXX XXX' },
-            { code: 'VE', name: 'Venezuela', dial_code: '+58', flag: '🇻🇪', placeholder: 'XXX-XXXXXXX' },
-            { code: 'UY', name: 'Uruguay', dial_code: '+598', flag: '🇺🇾', placeholder: 'XXXX XXXX' },
-            { code: 'EC', name: 'Ecuador', dial_code: '+593', flag: '🇪🇨', placeholder: 'XX XXX XXXX' }
+            {
+              code: "US",
+              name: "United States",
+              dial_code: "+1",
+              flag: "🇺🇸",
+              placeholder: "(XXX) XXX-XXXX",
+            },
+            {
+              code: "DE",
+              name: "Germany",
+              dial_code: "+49",
+              flag: "🇩🇪",
+              placeholder: "XXXX XXXXXXX",
+            },
+            {
+              code: "GB",
+              name: "United Kingdom",
+              dial_code: "+44",
+              flag: "🇬🇧",
+              placeholder: "XXXXX XXXXXX",
+            },
+            {
+              code: "CA",
+              name: "Canada",
+              dial_code: "+1",
+              flag: "🇨🇦",
+              placeholder: "(XXX) XXX-XXXX",
+            },
+            {
+              code: "AU",
+              name: "Australia",
+              dial_code: "+61",
+              flag: "🇦🇺",
+              placeholder: "XXXX XXX XXX",
+            },
+            {
+              code: "FR",
+              name: "France",
+              dial_code: "+33",
+              flag: "🇫🇷",
+              placeholder: "XX XX XX XX XX",
+            },
+            {
+              code: "IT",
+              name: "Italy",
+              dial_code: "+39",
+              flag: "🇮🇹",
+              placeholder: "XXX XXX XXXX",
+            },
+            {
+              code: "ES",
+              name: "Spain",
+              dial_code: "+34",
+              flag: "🇪🇸",
+              placeholder: "XXX XX XX XX",
+            },
+            {
+              code: "NL",
+              name: "Netherlands",
+              dial_code: "+31",
+              flag: "🇳🇱",
+              placeholder: "XX XXXX XXXX",
+            },
+            {
+              code: "CH",
+              name: "Switzerland",
+              dial_code: "+41",
+              flag: "🇨🇭",
+              placeholder: "XX XXX XX XX",
+            },
+            {
+              code: "AT",
+              name: "Austria",
+              dial_code: "+43",
+              flag: "🇦🇹",
+              placeholder: "XXX XXXXXXX",
+            },
+            {
+              code: "BE",
+              name: "Belgium",
+              dial_code: "+32",
+              flag: "🇧🇪",
+              placeholder: "XXX XX XX XX",
+            },
+            {
+              code: "SE",
+              name: "Sweden",
+              dial_code: "+46",
+              flag: "🇸🇪",
+              placeholder: "XXX XXX XX XX",
+            },
+            {
+              code: "NO",
+              name: "Norway",
+              dial_code: "+47",
+              flag: "🇳🇴",
+              placeholder: "XXX XX XXX",
+            },
+            {
+              code: "DK",
+              name: "Denmark",
+              dial_code: "+45",
+              flag: "🇩🇰",
+              placeholder: "XX XX XX XX",
+            },
+            {
+              code: "FI",
+              name: "Finland",
+              dial_code: "+358",
+              flag: "🇫🇮",
+              placeholder: "XX XXX XXXX",
+            },
+            {
+              code: "JP",
+              name: "Japan",
+              dial_code: "+81",
+              flag: "🇯🇵",
+              placeholder: "XXX XXXX XXXX",
+            },
+            {
+              code: "KR",
+              name: "South Korea",
+              dial_code: "+82",
+              flag: "🇰🇷",
+              placeholder: "XXX XXXX XXXX",
+            },
+            {
+              code: "SG",
+              name: "Singapore",
+              dial_code: "+65",
+              flag: "🇸🇬",
+              placeholder: "XXXX XXXX",
+            },
+            {
+              code: "HK",
+              name: "Hong Kong",
+              dial_code: "+852",
+              flag: "🇭🇰",
+              placeholder: "XXXX XXXX",
+            },
+            {
+              code: "IN",
+              name: "India",
+              dial_code: "+91",
+              flag: "🇮🇳",
+              placeholder: "XXXXX XXXXX",
+            },
+            {
+              code: "CN",
+              name: "China",
+              dial_code: "+86",
+              flag: "🇨🇳",
+              placeholder: "XXX XXXX XXXX",
+            },
+            {
+              code: "BR",
+              name: "Brazil",
+              dial_code: "+55",
+              flag: "🇧🇷",
+              placeholder: "(XX) XXXX-XXXX",
+            },
+            {
+              code: "MX",
+              name: "Mexico",
+              dial_code: "+52",
+              flag: "🇲🇽",
+              placeholder: "XXX XXX XXXX",
+            },
+            {
+              code: "AR",
+              name: "Argentina",
+              dial_code: "+54",
+              flag: "🇦🇷",
+              placeholder: "XX XXXX-XXXX",
+            },
+            {
+              code: "ZA",
+              name: "South Africa",
+              dial_code: "+27",
+              flag: "🇿🇦",
+              placeholder: "XX XXX XXXX",
+            },
+            {
+              code: "AE",
+              name: "UAE",
+              dial_code: "+971",
+              flag: "🇦🇪",
+              placeholder: "XX XXX XXXX",
+            },
+            {
+              code: "SA",
+              name: "Saudi Arabia",
+              dial_code: "+966",
+              flag: "🇸🇦",
+              placeholder: "XX XXX XXXX",
+            },
+            {
+              code: "TR",
+              name: "Turkey",
+              dial_code: "+90",
+              flag: "🇹🇷",
+              placeholder: "XXX XXX XX XX",
+            },
+            {
+              code: "RU",
+              name: "Russia",
+              dial_code: "+7",
+              flag: "🇷🇺",
+              placeholder: "XXX XXX-XX-XX",
+            },
+            {
+              code: "PL",
+              name: "Poland",
+              dial_code: "+48",
+              flag: "🇵🇱",
+              placeholder: "XXX XXX XXX",
+            },
+            {
+              code: "CZ",
+              name: "Czech Republic",
+              dial_code: "+420",
+              flag: "🇨🇿",
+              placeholder: "XXX XXX XXX",
+            },
+            {
+              code: "HU",
+              name: "Hungary",
+              dial_code: "+36",
+              flag: "🇭🇺",
+              placeholder: "XX XXX XXXX",
+            },
+            {
+              code: "GR",
+              name: "Greece",
+              dial_code: "+30",
+              flag: "🇬🇷",
+              placeholder: "XXX XXX XXXX",
+            },
+            {
+              code: "PT",
+              name: "Portugal",
+              dial_code: "+351",
+              flag: "🇵🇹",
+              placeholder: "XXX XXX XXX",
+            },
+            {
+              code: "IL",
+              name: "Israel",
+              dial_code: "+972",
+              flag: "🇮🇱",
+              placeholder: "XX-XXX-XXXX",
+            },
+            {
+              code: "EG",
+              name: "Egypt",
+              dial_code: "+20",
+              flag: "🇪🇬",
+              placeholder: "XX XXXX XXXX",
+            },
+            {
+              code: "MA",
+              name: "Morocco",
+              dial_code: "+212",
+              flag: "🇲🇦",
+              placeholder: "XXXX-XXXXXX",
+            },
+            {
+              code: "NG",
+              name: "Nigeria",
+              dial_code: "+234",
+              flag: "🇳🇬",
+              placeholder: "XXX XXX XXXX",
+            },
+            {
+              code: "KE",
+              name: "Kenya",
+              dial_code: "+254",
+              flag: "🇰🇪",
+              placeholder: "XXX XXXXXX",
+            },
+            {
+              code: "GH",
+              name: "Ghana",
+              dial_code: "+233",
+              flag: "🇬🇭",
+              placeholder: "XX XXX XXXX",
+            },
+            {
+              code: "TH",
+              name: "Thailand",
+              dial_code: "+66",
+              flag: "🇹🇭",
+              placeholder: "XX XXX XXXX",
+            },
+            {
+              code: "VN",
+              name: "Vietnam",
+              dial_code: "+84",
+              flag: "🇻🇳",
+              placeholder: "XXX XXX XXXX",
+            },
+            {
+              code: "PH",
+              name: "Philippines",
+              dial_code: "+63",
+              flag: "🇵🇭",
+              placeholder: "XXX XXX XXXX",
+            },
+            {
+              code: "MY",
+              name: "Malaysia",
+              dial_code: "+60",
+              flag: "🇲🇾",
+              placeholder: "XX-XXXX XXXX",
+            },
+            {
+              code: "ID",
+              name: "Indonesia",
+              dial_code: "+62",
+              flag: "🇮🇩",
+              placeholder: "XXX-XXXX-XXXX",
+            },
+            {
+              code: "NZ",
+              name: "New Zealand",
+              dial_code: "+64",
+              flag: "🇳🇿",
+              placeholder: "XX XXX XXXX",
+            },
+            {
+              code: "CL",
+              name: "Chile",
+              dial_code: "+56",
+              flag: "🇨🇱",
+              placeholder: "X XXXX XXXX",
+            },
+            {
+              code: "CO",
+              name: "Colombia",
+              dial_code: "+57",
+              flag: "🇨🇴",
+              placeholder: "XXX XXX XXXX",
+            },
+            {
+              code: "PE",
+              name: "Peru",
+              dial_code: "+51",
+              flag: "🇵🇪",
+              placeholder: "XXX XXX XXX",
+            },
+            {
+              code: "VE",
+              name: "Venezuela",
+              dial_code: "+58",
+              flag: "🇻🇪",
+              placeholder: "XXX-XXXXXXX",
+            },
+            {
+              code: "UY",
+              name: "Uruguay",
+              dial_code: "+598",
+              flag: "🇺🇾",
+              placeholder: "XXXX XXXX",
+            },
+            {
+              code: "EC",
+              name: "Ecuador",
+              dial_code: "+593",
+              flag: "🇪🇨",
+              placeholder: "XX XXX XXXX",
+            },
           ],
 
           updateCountryCode() {
             // keeps your original behavior
-            console.log('Country changed to:', this.selectedCountry);
+            console.log("Country changed to:", this.selectedCountry);
           },
 
           getPhonePlaceholder() {
-            const c = this.countries.find(x => x.code === this.selectedCountry);
-            return c ? c.placeholder : 'XXXXXXXXX';
+            const c = this.countries.find(
+              (x) => x.code === this.selectedCountry,
+            );
+            return c ? c.placeholder : "XXXXXXXXX";
           },
 
           async submitForm() {
-            const submitBtn = document.getElementById('submitBtn');
-            const submitText = submitBtn.querySelector('.submit-text');
-            const loadingSpinner = submitBtn.querySelector('.loading-spinner');
-            const errorMessage = document.getElementById('error-message');
-            const successMessage = document.getElementById('success-message');
+            const submitBtn = document.getElementById("submitBtn");
+            const submitText = submitBtn.querySelector(".submit-text");
+            const loadingSpinner = submitBtn.querySelector(".loading-spinner");
+            const errorMessage = document.getElementById("error-message");
+            const successMessage = document.getElementById("success-message");
 
-            errorMessage.classList.add('hidden');
-            successMessage.classList.add('hidden');
+            errorMessage.classList.add("hidden");
+            successMessage.classList.add("hidden");
 
-            // required validation (same intent as yours)
-            if (!this.entityType) { errorMessage.textContent = 'Please select an entity type'; errorMessage.classList.remove('hidden'); return; }
-            if (!this.companyName) { errorMessage.textContent = 'Please enter a company name'; errorMessage.classList.remove('hidden'); return; }
-            if (!this.firstName) { errorMessage.textContent = 'Please enter your first name'; errorMessage.classList.remove('hidden'); return; }
-            if (!this.lastName) { errorMessage.textContent = 'Please enter your last name'; errorMessage.classList.remove('hidden'); return; }
-            if (!this.email) { errorMessage.textContent = 'Please enter your email'; errorMessage.classList.remove('hidden'); return; }
-            if (!this.isLoggedIn && (!this.password || this.password.length < 8)) { errorMessage.textContent = 'Password must be at least 8 characters'; errorMessage.classList.remove('hidden'); return; }
+            // Validate required fields
+            if (!this.entityType) {
+              errorMessage.textContent = "Please select an entity type";
+              errorMessage.classList.remove("hidden");
+              return;
+            }
+            if (!this.companyName) {
+              errorMessage.textContent = "Please enter a company name";
+              errorMessage.classList.remove("hidden");
+              return;
+            }
+            if (!this.firstName) {
+              errorMessage.textContent = "Please enter your first name";
+              errorMessage.classList.remove("hidden");
+              return;
+            }
+            if (!this.lastName) {
+              errorMessage.textContent = "Please enter your last name";
+              errorMessage.classList.remove("hidden");
+              return;
+            }
+            if (!this.email) {
+              errorMessage.textContent = "Please enter your email";
+              errorMessage.classList.remove("hidden");
+              return;
+            }
+            if (!this.phone) {
+              errorMessage.textContent = "Please enter your phone number";
+              errorMessage.classList.remove("hidden");
+              return;
+            }
+            if (!this.country) {
+              errorMessage.textContent = "Please select your country";
+              errorMessage.classList.remove("hidden");
+              return;
+            }
+            if (!this.city) {
+              errorMessage.textContent = "Please enter your city";
+              errorMessage.classList.remove("hidden");
+              return;
+            }
+            if (!this.address) {
+              errorMessage.textContent = "Please enter your street address";
+              errorMessage.classList.remove("hidden");
+              return;
+            }
+
+            // If not logged in, password is required and must be at least 8 characters
+            if (!this.isLoggedIn) {
+              if (!this.password || this.password.length < 8) {
+                errorMessage.textContent =
+                  "Password must be at least 8 characters long";
+                errorMessage.classList.remove("hidden");
+                return;
+              }
+            }
 
             submitBtn.disabled = true;
-            submitText.textContent = 'Submitting...';
-            loadingSpinner.classList.remove('hidden');
+            submitText.textContent = "Submitting...";
+            loadingSpinner.classList.remove("hidden");
 
             try {
-              const form = document.getElementById('formationForm');
+              const form = document.getElementById("formationForm");
 
-              // ensure hidden entityType + selectedCountry are current
-              form.querySelector('input[name="entityType"]').value = this.entityType;
-              form.querySelector('input[name="selectedCountry"]').value = this.selectedCountry;
+              // Ensure all hidden and visible fields are current
+              form.querySelector('input[name="entityType"]').value =
+                this.entityType;
+              form.querySelector('input[name="password"]').value =
+                this.password;
+              form.querySelector('input[name="formationState"]').value =
+                this.formationState;
 
               const formData = new FormData(form);
 
-              const response = await fetch('backend/submit-llc.php', {
-                method: 'POST',
-                headers: { 'X-Requested-With': 'XMLHttpRequest' },
-                body: formData
+              const response = await fetch("backend/submit-llc.php", {
+                method: "POST",
+                headers: { "X-Requested-With": "XMLHttpRequest" },
+                body: formData,
               });
 
               const text = await response.text();
               let result;
-              try { result = JSON.parse(text); } catch (e) { throw new Error('Server returned invalid response.'); }
-
-              if (result.success) {
-                successMessage.textContent = result.message || 'Application submitted successfully.';
-                successMessage.classList.remove('hidden');
-                setTimeout(() => window.location.href = result.redirect || 'login.html?registered=true&type=company', 2000);
-              } else {
-                throw new Error(result.error || 'An error occurred');
+              try {
+                result = JSON.parse(text);
+              } catch (e) {
+                console.error("Response text:", text);
+                throw new Error("Server returned invalid response.");
               }
 
+              if (result.success) {
+                // Show success modal based on user type
+                const successModal = document.getElementById("successModal");
+                const successTitle = document.getElementById("successTitle");
+                const successBody = document.getElementById("successBody");
+                const successContinueBtn =
+                  document.getElementById("successContinueBtn");
+
+                successModal.classList.remove("hidden");
+
+                if (this.isLoggedIn) {
+                  // Existing user
+                  successTitle.textContent =
+                    "Application Submitted Successfully!";
+                  successBody.innerHTML = `
+                    <p class="mb-4">Your LLC formation application has been submitted successfully.</p>
+                    <p class="text-sm text-gray-600">You can now view and track your application status in your dashboard.</p>
+                  `;
+                  successContinueBtn.textContent = "Go to Dashboard";
+                  successContinueBtn.onclick = () => {
+                    window.location.href = "user/dashboard.html";
+                  };
+                } else {
+                  // New user
+                  successTitle.textContent =
+                    "Account Created & Application Submitted!";
+                  successBody.innerHTML = `
+                    <p class="mb-4"><strong>Your new account has been created.</strong></p>
+                    <p class="mb-4">Please log in with your credentials:</p>
+                    <div class="bg-gray-50 p-3 rounded mb-4 text-sm">
+                      <p><strong>Email:</strong> ${this.email}</p>
+                      <p><strong>Password:</strong> The password you just created</p>
+                    </div>
+                    <p class="text-sm text-gray-600">After logging in, you can track your LLC application status in your dashboard.</p>
+                  `;
+                  successContinueBtn.textContent = "Go to Login";
+                  successContinueBtn.onclick = () => {
+                    window.location.href = "login.html";
+                  };
+                }
+              } else {
+                throw new Error(result.error || "An error occurred");
+              }
             } catch (err) {
-              errorMessage.textContent = err.message || 'An error occurred';
-              errorMessage.classList.remove('hidden');
+              // Show error modal
+              const errorModal = document.getElementById("errorModal");
+              const errorTitle = document.getElementById("errorTitle");
+              const errorBody = document.getElementById("errorBody");
+              const errorCloseBtn = document.getElementById("errorCloseBtn");
+
+              errorModal.classList.remove("hidden");
+              errorTitle.textContent = "Error Submitting Application";
+              errorBody.textContent =
+                err.message ||
+                "An error occurred while processing your request. Please try again.";
+              errorCloseBtn.onclick = () => {
+                errorModal.classList.add("hidden");
+              };
+
               submitBtn.disabled = false;
-              submitText.textContent = 'Submit Application';
-              loadingSpinner.classList.add('hidden');
+              submitText.textContent = "Submit Application";
+              loadingSpinner.classList.add("hidden");
             }
-          }
+          },
         };
       };
     </script>
 
-    <script src="../unpkg.com/alpinejs%403.15.3/dist/cdn.min.js" defer></script>
-</head>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.15.11/dist/cdn.min.js"></script>
+  </head>
 
-<body class="bg-gray-50 min-h-screen" x-data="companyFormationData()">
+  <body
+    class="bg-gray-50 min-h-screen"
+    x-data="companyFormationData()"
+    x-init="init()"
+  >
+    <form id="formationForm" method="post" @submit.prevent="submitForm()">
+      <!-- required for same-page PHP submit -->
+      <input
+        type="hidden"
+        name="csrf_token"
+        value="764633da30d4981c89f2754443539b49b51f78958f923a39bd071075bdd143cc"
+      />
+      <!-- Hidden fields for backend submission -->
+      <input type="hidden" name="entityType" :value="entityType" />
+      <input type="hidden" name="formationState" :value="formationState" />
+      <input type="hidden" name="password" :value="password" />
 
-<form id="formationForm" method="post" @submit.prevent="submitForm()">
-  <!-- required for same-page PHP submit -->
-  <input type="hidden" name="csrf_token" value="764633da30d4981c89f2754443539b49b51f78958f923a39bd071075bdd143cc">
-  <!-- IMPORTANT: real submitted fields for entity type + selected dial-country -->
-  <input type="hidden" name="entityType" :value="entityType">
-  <input type="hidden" name="selectedCountry" :value="selectedCountry">
-
-    <!-- Top Header -->
-    <header class="bg-white shadow-sm">
+      <!-- Top Header -->
+      <header class="bg-white shadow-sm">
         <div class="container mx-auto px-4 py-4">
-            <div class="flex items-center justify-between">
-                <!-- Logo -->
-                <div class="flex items-center">
-                    <img src="logo.webp" alt="Wyoming LLC Attorney" class="h-10 w-auto" />
-                </div>
-
-                <!-- Right Side Actions -->
-                <div class="flex items-center space-x-4">
-                    <!-- Feedback Button -->
-                    <button type="button" class="flex items-center space-x-2 text-gray-600 hover:text-gray-800 transition">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
-                        </svg>
-                        <span class="text-sm">Feedback</span>
-                    </button>
-
-                    <!-- Login Button -->
-                    <a href="login.html" x-show="!isLoggedIn" class="text-gray-700 hover:text-gray-900 font-medium transition">
-                        Login
-                    </a>
-                    <a href="user/dashboard.html" x-show="isLoggedIn" class="text-gray-700 hover:text-gray-900 font-medium transition" x-cloak>
-                        Dashboard
-                    </a>
-                </div>
+          <div class="flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center">
+              <img
+                src="logo.webp"
+                alt="Wyoming LLC Attorney"
+                class="h-10 w-auto"
+              />
             </div>
-        </div>
-    </header>
 
-    <!-- Purple Banner -->
-    <div x-show="showBanner" x-transition class="bg-purple-custom text-white py-3 px-4 relative" x-cloak>
+            <!-- Right Side Actions -->
+            <div class="flex items-center space-x-4">
+              <!-- Feedback Button -->
+              <button
+                type="button"
+                class="flex items-center space-x-2 text-gray-600 hover:text-gray-800 transition"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+                  ></path>
+                </svg>
+                <span class="text-sm">Feedback</span>
+              </button>
+
+              <!-- Login Button -->
+              <a
+                href="login"
+                x-show="!isLoggedIn"
+                class="text-gray-700 hover:text-gray-900 font-medium transition"
+              >
+                Login
+              </a>
+              <a
+                href="user/dashboard"
+                x-show="isLoggedIn"
+                class="text-gray-700 hover:text-gray-900 font-medium transition"
+                x-cloak
+              >
+                Dashboard
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Purple Banner -->
+      <div
+        x-show="showBanner"
+        x-transition
+        class="bg-purple-custom text-white py-3 px-4 relative"
+        x-cloak
+      >
         <div class="container mx-auto">
-            <div class="flex items-center justify-between">
-                <div class="flex-1 text-center lg:text-left">
-                    <p class="text-sm lg:text-base">
-                        Welcome to our new Intake experience! If you find any issues, please use the
-                        <strong>feedback icon above</strong>.
-                        <strong>Be the first to report a validated bug</strong> and we'll refund your entire formation fee!
-                    </p>
-                </div>
-                <button type="button" @click="showBanner = false" class="ml-4 text-white hover:text-gray-200 transition">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                    </svg>
-                </button>
+          <div class="flex items-center justify-between">
+            <div class="flex-1 text-center lg:text-left">
+              <p class="text-sm lg:text-base">
+                Welcome to our new Intake experience! If you find any issues,
+                please use the
+                <strong>feedback icon above</strong>.
+                <strong>Be the first to report a validated bug</strong> and
+                we'll refund your entire formation fee!
+              </p>
             </div>
+            <button
+              type="button"
+              @click="showBanner = false"
+              class="ml-4 text-white hover:text-gray-200 transition"
+            >
+              <svg
+                class="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M6 18L18 6M6 6l12 12"
+                ></path>
+              </svg>
+            </button>
+          </div>
         </div>
-    </div>
+      </div>
 
-    <!-- Main Content Area -->
-    <div class="container mx-auto px-4 py-8 max-w-7xl">
+      <!-- Main Content Area -->
+      <div class="container mx-auto px-4 py-8 max-w-7xl">
         <div class="grid grid-cols-1 xl:grid-cols-1 gap-8">
-            <!-- Left Side - Main Form -->
-            <div class="xl:col-span-1 space-y-8">
-                <!-- Page Header -->
-                <div class="flex items-center justify-between">
-                    <h1 class="text-2xl lg:text-3xl font-bold text-gray-800">Company Formation</h1>
-                    <a href="new.html#" class="text-blue-600 hover:text-blue-800 text-sm underline">
-                        Existing company? Switch <strong>REGISTERED AGENTS</strong> to us →
-                    </a>
-                </div>
-
-                <!-- Formation State Section -->
-                <div class="bg-white rounded-xl shadow-sm p-6 lg:p-8">
-                    <h2 class="text-xl font-bold text-gray-800 mb-6">Formation State</h2>
-                    <div class="relative">
-                        <select x-model="formationState" name="formationState" class="w-full p-4 border border-gray-300 rounded-lg text-gray-700 bg-white appearance-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-                            <option value="Wyoming" selected>Wyoming</option>
-                            <option value="Alabama">Alabama</option>
-                            <option value="Alaska">Alaska</option>
-                            <option value="Arizona">Arizona</option>
-                            <option value="Arkansas">Arkansas</option>
-                            <option value="California">California</option>
-                            <option value="Colorado">Colorado</option>
-                            <option value="Connecticut">Connecticut</option>
-                            <option value="Delaware">Delaware</option>
-                            <option value="Florida">Florida</option>
-                            <option value="Georgia">Georgia</option>
-                            <option value="Hawaii">Hawaii</option>
-                            <option value="Idaho">Idaho</option>
-                            <option value="Illinois">Illinois</option>
-                            <option value="Indiana">Indiana</option>
-                            <option value="Iowa">Iowa</option>
-                            <option value="Kansas">Kansas</option>
-                            <option value="Kentucky">Kentucky</option>
-                            <option value="Louisiana">Louisiana</option>
-                            <option value="Maine">Maine</option>
-                            <option value="Maryland">Maryland</option>
-                            <option value="Massachusetts">Massachusetts</option>
-                            <option value="Michigan">Michigan</option>
-                            <option value="Minnesota">Minnesota</option>
-                            <option value="Mississippi">Mississippi</option>
-                            <option value="Missouri">Missouri</option>
-                            <option value="Montana">Montana</option>
-                            <option value="Nebraska">Nebraska</option>
-                            <option value="Nevada">Nevada</option>
-                            <option value="New Hampshire">New Hampshire</option>
-                            <option value="New Jersey">New Jersey</option>
-                            <option value="New Mexico">New Mexico</option>
-                            <option value="New York">New York</option>
-                            <option value="North Carolina">North Carolina</option>
-                            <option value="North Dakota">North Dakota</option>
-                            <option value="Ohio">Ohio</option>
-                            <option value="Oklahoma">Oklahoma</option>
-                            <option value="Oregon">Oregon</option>
-                            <option value="Pennsylvania">Pennsylvania</option>
-                            <option value="Rhode Island">Rhode Island</option>
-                            <option value="South Carolina">South Carolina</option>
-                            <option value="South Dakota">South Dakota</option>
-                            <option value="Tennessee">Tennessee</option>
-                            <option value="Texas">Texas</option>
-                            <option value="Utah">Utah</option>
-                            <option value="Vermont">Vermont</option>
-                            <option value="Virginia">Virginia</option>
-                            <option value="Washington">Washington</option>
-                            <option value="West Virginia">West Virginia</option>
-                            <option value="Wisconsin">Wisconsin</option>
-                        </select>
-                        <div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
-                            <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                            </svg>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Entity Type Section (FUNCTIONAL + VISUALLY SELECTED) -->
-                <div class="bg-white rounded-xl shadow-sm p-6 lg:p-8" x-cloak>
-                    <h2 class="text-xl font-bold text-gray-800 mb-6">Entity Type</h2>
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-
-                        <!-- LLC Option -->
-                        <div class="relative border-2 border-gray-200 rounded-xl p-6 hover:border-blue-500 cursor-pointer transition-colors"
-                             :class="entityType === 'llc' ? 'border-blue-500 bg-blue-50 ring-2 ring-blue-200' : ''"
-                             role="button" tabindex="0"
-                             @click.prevent="entityType = 'llc'"
-                             @keydown.enter.prevent="entityType = 'llc'"
-                             @keydown.space.prevent="entityType = 'llc'"
-                             :aria-pressed="entityType === 'llc'">
-                            <input class="sr-only" type="radio" value="llc" x-model="entityType">
-                            <div class="absolute top-3 right-3" x-show="entityType === 'llc'">
-                                <span class="inline-flex items-center gap-2 text-xs font-semibold bg-blue-600 text-white px-3 py-1 rounded-full">Selected</span>
-                            </div>
-
-                            <div class="flex items-start space-x-4">
-                                <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
-                                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                              d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
-                                    </svg>
-                                </div>
-                                <div class="flex-1">
-                                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Limited Liability Company (LLC)</h3>
-                                    <p class="text-gray-600 text-sm leading-relaxed">
-                                        Flexible business structure with simplified management and tax benefits. Perfect for small to medium businesses.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Corporation Option -->
-                        <div class="relative border-2 border-gray-200 rounded-xl p-6 hover:border-blue-500 cursor-pointer transition-colors"
-                             :class="entityType === 'corp' ? 'border-blue-500 bg-blue-50 ring-2 ring-blue-200' : ''"
-                             role="button" tabindex="0"
-                             @click.prevent="entityType = 'corp'"
-                             @keydown.enter.prevent="entityType = 'corp'"
-                             @keydown.space.prevent="entityType = 'corp'"
-                             :aria-pressed="entityType === 'corp'">
-                            <input class="sr-only" type="radio" value="corp" x-model="entityType">
-                            <div class="absolute top-3 right-3" x-show="entityType === 'corp'">
-                                <span class="inline-flex items-center gap-2 text-xs font-semibold bg-blue-600 text-white px-3 py-1 rounded-full">Selected</span>
-                            </div>
-
-                            <div class="flex items-start space-x-4">
-                                <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
-                                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                              d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
-                                    </svg>
-                                </div>
-                                <div class="flex-1">
-                                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Corporation (C-CORP)</h3>
-                                    <p class="text-gray-600 text-sm leading-relaxed">
-                                        Traditional business structure ideal for raising capital, going public, and scaling operations globally.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Close LLC Option -->
-                        <div class="relative border-2 border-gray-200 rounded-xl p-6 hover:border-blue-500 cursor-pointer transition-colors"
-                             :class="entityType === 'close-llc' ? 'border-blue-500 bg-blue-50 ring-2 ring-blue-200' : ''"
-                             role="button" tabindex="0"
-                             @click.prevent="entityType = 'close-llc'"
-                             @keydown.enter.prevent="entityType = 'close-llc'"
-                             @keydown.space.prevent="entityType = 'close-llc'"
-                             :aria-pressed="entityType === 'close-llc'">
-                            <input class="sr-only" type="radio" value="close-llc" x-model="entityType">
-                            <div class="absolute top-3 right-3" x-show="entityType === 'close-llc'">
-                                <span class="inline-flex items-center gap-2 text-xs font-semibold bg-blue-600 text-white px-3 py-1 rounded-full">Selected</span>
-                            </div>
-
-                            <div class="flex items-start space-x-4">
-                                <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
-                                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                              d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
-                                    </svg>
-                                </div>
-                                <div class="flex-1">
-                                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Close LLC</h3>
-                                    <p class="text-gray-600 text-sm leading-relaxed">
-                                        Unique to Wyoming and provides the same asset protection, tax and privacy benefits as a regular LLC. If you are the only owner, or this is a family business, then we generally recommend a Close LLC since they have reduced requirements.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Close Corporation Option -->
-                        <div class="relative border-2 border-gray-200 rounded-xl p-6 hover:border-blue-500 cursor-pointer transition-colors"
-                             :class="entityType === 'close-corp' ? 'border-blue-500 bg-blue-50 ring-2 ring-blue-200' : ''"
-                             role="button" tabindex="0"
-                             @click.prevent="entityType = 'close-corp'"
-                             @keydown.enter.prevent="entityType = 'close-corp'"
-                             @keydown.space.prevent="entityType = 'close-corp'"
-                             :aria-pressed="entityType === 'close-corp'">
-                            <input class="sr-only" type="radio" value="close-corp" x-model="entityType">
-                            <div class="absolute top-3 right-3" x-show="entityType === 'close-corp'">
-                                <span class="inline-flex items-center gap-2 text-xs font-semibold bg-blue-600 text-white px-3 py-1 rounded-full">Selected</span>
-                            </div>
-
-                            <div class="flex items-start space-x-4">
-                                <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
-                                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                              d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
-                                    </svg>
-                                </div>
-                                <div class="flex-1">
-                                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Close Corporation</h3>
-                                    <p class="text-gray-600 text-sm leading-relaxed">
-                                        Same asset protection, privacy and tax features as a Corporation, but with less maintenance.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-                <!-- Company Name Section -->
-                <div class="bg-white rounded-xl shadow-sm p-6 lg:p-8">
-                    <h2 class="text-xl font-bold text-gray-800 mb-6">Company Name</h2>
-                    <div class="space-y-4">
-                        <div>
-                            <input type="text"
-                                   x-model="companyName"
-                                   name="companyName"
-                                   placeholder="Enter your company name"
-                                   required
-                                   class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-2">Business Ending</label>
-                            <div class="relative">
-                                <select x-model="businessEnding" name="businessEnding" class="w-full p-4 border border-gray-300 rounded-lg text-gray-700 bg-white appearance-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-                                    <option value="Prefer No Ending">Prefer No Ending</option>
-                                    <option value="LLC">LLC</option>
-                                    <option value="Limited Liability Company">Limited Liability Company</option>
-                                    <option value="Corp">Corp</option>
-                                    <option value="Corporation">Corporation</option>
-                                    <option value="Inc">Inc</option>
-                                    <option value="Incorporated">Incorporated</option>
-                                </select>
-                                <div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
-                                    <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                                    </svg>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Privacy Protection Section -->
-                <div class="bg-white rounded-xl shadow-sm p-6 lg:p-8">
-                    <h2 class="text-xl font-bold text-gray-800 mb-6">Privacy Protection</h2>
-                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
-                        <div class="flex items-start space-x-3">
-                            <div class="w-5 h-5 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
-                                <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                </svg>
-                            </div>
-                            <p class="text-blue-800 text-sm">
-                                Your registered agent address will appear on public records instead of your personal address.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Contact Details Section -->
-                <div class="bg-white rounded-xl shadow-sm p-6 lg:p-8">
-                    <h2 class="text-xl font-bold text-gray-800 mb-6">Contact Details</h2>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
-                            <input type="text"
-                                   x-model="firstName"
-                                   name="firstName"
-                                   required
-                                   class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
-                            <input type="text"
-                                   x-model="lastName"
-                                   name="lastName"
-                                   required
-                                   class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
-                            <input type="email"
-                                   x-model="email"
-                                   name="email"
-                                   required
-                                   class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-2">Phone</label>
-                            <div class="flex">
-                                <div class="relative">
-                                    <select x-model="selectedCountry"
-                                            @change="updateCountryCode()"
-                                            name="country_code"
-                                            class="flex items-center px-3 py-4 border border-r-0 border-gray-300 rounded-l-lg bg-gray-50 appearance-none pr-8 focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-                                        <template x-for="country in countries" :key="country.code">
-                                            <option :value="country.code"
-                                                    :selected="country.code === selectedCountry"
-                                                    x-text="`${country.flag} ${country.dial_code}`">
-                                            </option>
-                                        </template>
-                                    </select>
-                                    <div class="absolute inset-y-0 right-0 flex items-center pr-2 pointer-events-none">
-                                        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                                        </svg>
-                                    </div>
-                                </div>
-                                <input type="tel"
-                                       x-model="phone"
-                                       name="phone"
-                                       :placeholder="getPhonePlaceholder()"
-                                       class="flex-1 p-4 border border-gray-300 rounded-r-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-                            </div>
-                        </div>
-                        <div class="md:col-span-2" x-show="!isLoggedIn" x-cloak>
-                            <label class="block text-sm font-medium text-gray-700 mb-2">Password *</label>
-                            <input type="password"
-                                   x-model="password"
-                                   name="password"
-                                   placeholder="Create a secure password"
-                                   :required="!isLoggedIn"
-                                   minlength="8"
-                                   class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-                        </div>
-                    </div>
-
-                    <div class="mt-6 flex items-center space-x-2 text-sm text-gray-600">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
-                        </svg>
-                        <span>This information will not be made public.</span>
-                    </div>
-                </div>
-
-                <!-- Contact Address Section -->
-                <div class="bg-white rounded-xl shadow-sm p-6 lg:p-8">
-                    <h2 class="text-xl font-bold text-gray-800 mb-6">Contact Address</h2>
-                    <div class="space-y-4">
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-2">Street Address</label>
-                            <input type="text"
-                                   x-model="address"
-                                   name="streetAddress"
-                                   placeholder="Start typing address for suggestions..."
-                                   class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-                            <p class="text-xs text-gray-500 mt-1">Enter your street address including building number</p>
-                        </div>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-2">Unit/Apartment (Optional)</label>
-                                <input type="text"
-                                       x-model="unit"
-                                       name="unitApartment"
-                                       placeholder="Apt, Suite, Unit, etc."
-                                       class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-                            </div>
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-2">City</label>
-                                <input type="text"
-                                       x-model="city"
-                                       name="city"
-                                       placeholder="Enter city"
-                                       class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-                            </div>
-                        </div>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-2">Country *</label>
-                                <div class="relative">
-                                    <select x-model="country" name="country" class="w-full p-4 border border-gray-300 rounded-lg text-gray-700 bg-white appearance-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-                                        <option value="">Select country</option>
-                                        <template x-for="countryOption in countries" :key="countryOption.code">
-                                            <option :value="countryOption.code"
-                                                    x-text="`${countryOption.flag} ${countryOption.name}`">
-                                            </option>
-                                        </template>
-                                    </select>
-                                    <div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
-                                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                                        </svg>
-                                    </div>
-                                </div>
-                            </div>
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-2">Postal Code</label>
-                                <input type="text"
-                                       x-model="postalCode"
-                                       name="postalCode"
-                                       placeholder="Enter postal code"
-                                       class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="mt-6 flex items-center space-x-2 text-sm text-gray-600">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
-                        </svg>
-                        <span>This address information is for our internal records only and will remain private. We use Google Places to help verify address accuracy.</span>
-                    </div>
-                </div>
-
-                <!-- Partner Code Section -->
-                <div class="bg-white rounded-xl shadow-sm p-6 lg:p-8">
-                    <div class="flex items-center space-x-2 mb-4">
-                        <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
-                        </svg>
-                        <span class="text-blue-600 font-medium">Have a partner code?</span>
-                    </div>
-                    <div class="flex space-x-4">
-                        <input type="text"
-                               x-model="partnerCode"
-                               name="partnerCode"
-                               placeholder="Enter your partner code"
-                               class="flex-1 p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-                        <button type="button" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-4 rounded-lg font-medium transition-colors">
-                            Apply
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Error/Success Messages -->
-                <div id="error-message" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4"></div>
-                <div id="success-message" class="hidden bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4"></div>
-
-                <!-- Submit Button -->
-                <div class="text-center py-8">
-                    <button type="submit" id="submitBtn"
-                            class="bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white px-12 py-4 rounded-lg text-lg font-semibold transition-colors"
-                            :disabled="!entityType || !companyName || !firstName || !lastName || !email || !password"
-                            @click.prevent="submitForm()">
-                        <span class="submit-text">Submit Application</span>
-                        <div class="loading-spinner hidden inline-block ml-2">
-                            <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                            </svg>
-                        </div>
-                    </button>
-                </div>
+          <!-- Left Side - Main Form -->
+          <div class="xl:col-span-1 space-y-8">
+            <!-- Page Header -->
+            <div class="flex items-center justify-between">
+              <h1 class="text-2xl lg:text-3xl font-bold text-gray-800">
+                Company Formation
+              </h1>
+              <a
+                href="new.html#"
+                class="text-blue-600 hover:text-blue-800 text-sm underline"
+              >
+                Existing company? Switch <strong>REGISTERED AGENTS</strong> to
+                us →
+              </a>
             </div>
 
-            <!-- Right Side - Sage Chat and Summary -->
-            <!-- (kept as you left it) -->
+            <!-- Formation State Section -->
+            <div class="bg-white rounded-xl shadow-sm p-6 lg:p-8">
+              <h2 class="text-xl font-bold text-gray-800 mb-6">
+                Formation State
+              </h2>
+              <div class="relative">
+                <select
+                  x-model="formationState"
+                  name="formationState"
+                  class="w-full p-4 border border-gray-300 rounded-lg text-gray-700 bg-white appearance-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                >
+                  <option value="Wyoming" selected>Wyoming</option>
+                  <option value="Alabama">Alabama</option>
+                  <option value="Alaska">Alaska</option>
+                  <option value="Arizona">Arizona</option>
+                  <option value="Arkansas">Arkansas</option>
+                  <option value="California">California</option>
+                  <option value="Colorado">Colorado</option>
+                  <option value="Connecticut">Connecticut</option>
+                  <option value="Delaware">Delaware</option>
+                  <option value="Florida">Florida</option>
+                  <option value="Georgia">Georgia</option>
+                  <option value="Hawaii">Hawaii</option>
+                  <option value="Idaho">Idaho</option>
+                  <option value="Illinois">Illinois</option>
+                  <option value="Indiana">Indiana</option>
+                  <option value="Iowa">Iowa</option>
+                  <option value="Kansas">Kansas</option>
+                  <option value="Kentucky">Kentucky</option>
+                  <option value="Louisiana">Louisiana</option>
+                  <option value="Maine">Maine</option>
+                  <option value="Maryland">Maryland</option>
+                  <option value="Massachusetts">Massachusetts</option>
+                  <option value="Michigan">Michigan</option>
+                  <option value="Minnesota">Minnesota</option>
+                  <option value="Mississippi">Mississippi</option>
+                  <option value="Missouri">Missouri</option>
+                  <option value="Montana">Montana</option>
+                  <option value="Nebraska">Nebraska</option>
+                  <option value="Nevada">Nevada</option>
+                  <option value="New Hampshire">New Hampshire</option>
+                  <option value="New Jersey">New Jersey</option>
+                  <option value="New Mexico">New Mexico</option>
+                  <option value="New York">New York</option>
+                  <option value="North Carolina">North Carolina</option>
+                  <option value="North Dakota">North Dakota</option>
+                  <option value="Ohio">Ohio</option>
+                  <option value="Oklahoma">Oklahoma</option>
+                  <option value="Oregon">Oregon</option>
+                  <option value="Pennsylvania">Pennsylvania</option>
+                  <option value="Rhode Island">Rhode Island</option>
+                  <option value="South Carolina">South Carolina</option>
+                  <option value="South Dakota">South Dakota</option>
+                  <option value="Tennessee">Tennessee</option>
+                  <option value="Texas">Texas</option>
+                  <option value="Utah">Utah</option>
+                  <option value="Vermont">Vermont</option>
+                  <option value="Virginia">Virginia</option>
+                  <option value="Washington">Washington</option>
+                  <option value="West Virginia">West Virginia</option>
+                  <option value="Wisconsin">Wisconsin</option>
+                </select>
+                <div
+                  class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none"
+                >
+                  <svg
+                    class="w-5 h-5 text-gray-400"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M19 9l-7 7-7-7"
+                    ></path>
+                  </svg>
+                </div>
+              </div>
+            </div>
 
+            <!-- Entity Type Section (FUNCTIONAL + VISUALLY SELECTED) -->
+            <div class="bg-white rounded-xl shadow-sm p-6 lg:p-8" x-cloak>
+              <h2 class="text-xl font-bold text-gray-800 mb-6">Entity Type</h2>
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- LLC Option -->
+                <div
+                  class="relative border-2 border-gray-200 rounded-xl p-6 hover:border-blue-500 cursor-pointer transition-colors"
+                  :class="entityType === 'llc' ? 'border-blue-500 bg-blue-50 ring-2 ring-blue-200' : ''"
+                  role="button"
+                  tabindex="0"
+                  @click.prevent="entityType = 'llc'"
+                  @keydown.enter.prevent="entityType = 'llc'"
+                  @keydown.space.prevent="entityType = 'llc'"
+                  :aria-pressed="entityType === 'llc'"
+                >
+                  <input
+                    class="sr-only"
+                    type="radio"
+                    value="llc"
+                    x-model="entityType"
+                  />
+                  <div
+                    class="absolute top-3 right-3"
+                    x-show="entityType === 'llc'"
+                  >
+                    <span
+                      class="inline-flex items-center gap-2 text-xs font-semibold bg-blue-600 text-white px-3 py-1 rounded-full"
+                      >Selected</span
+                    >
+                  </div>
+
+                  <div class="flex items-start space-x-4">
+                    <div
+                      class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0 mt-1"
+                    >
+                      <svg
+                        class="w-4 h-4 text-white"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
+                        ></path>
+                      </svg>
+                    </div>
+                    <div class="flex-1">
+                      <h3 class="text-lg font-semibold text-gray-800 mb-2">
+                        Limited Liability Company (LLC)
+                      </h3>
+                      <p class="text-gray-600 text-sm leading-relaxed">
+                        Flexible business structure with simplified management
+                        and tax benefits. Perfect for small to medium
+                        businesses.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Corporation Option -->
+                <div
+                  class="relative border-2 border-gray-200 rounded-xl p-6 hover:border-blue-500 cursor-pointer transition-colors"
+                  :class="entityType === 'corp' ? 'border-blue-500 bg-blue-50 ring-2 ring-blue-200' : ''"
+                  role="button"
+                  tabindex="0"
+                  @click.prevent="entityType = 'corp'"
+                  @keydown.enter.prevent="entityType = 'corp'"
+                  @keydown.space.prevent="entityType = 'corp'"
+                  :aria-pressed="entityType === 'corp'"
+                >
+                  <input
+                    class="sr-only"
+                    type="radio"
+                    value="corp"
+                    x-model="entityType"
+                  />
+                  <div
+                    class="absolute top-3 right-3"
+                    x-show="entityType === 'corp'"
+                  >
+                    <span
+                      class="inline-flex items-center gap-2 text-xs font-semibold bg-blue-600 text-white px-3 py-1 rounded-full"
+                      >Selected</span
+                    >
+                  </div>
+
+                  <div class="flex items-start space-x-4">
+                    <div
+                      class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0 mt-1"
+                    >
+                      <svg
+                        class="w-4 h-4 text-white"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
+                        ></path>
+                      </svg>
+                    </div>
+                    <div class="flex-1">
+                      <h3 class="text-lg font-semibold text-gray-800 mb-2">
+                        Corporation (C-CORP)
+                      </h3>
+                      <p class="text-gray-600 text-sm leading-relaxed">
+                        Traditional business structure ideal for raising
+                        capital, going public, and scaling operations globally.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="relative border-2 border-gray-200 rounded-xl p-6 hover:border-blue-500 cursor-pointer transition-colors"
+                  :class="entityType === 'close-llc' ? 'border-blue-500 bg-blue-50 ring-2 ring-blue-200' : ''"
+                  role="button"
+                  tabindex="0"
+                  @click.prevent="entityType = 'close-llc'"
+                  @keydown.enter.prevent="entityType = 'close-llc'"
+                  @keydown.space.prevent="entityType = 'close-llc'"
+                  :aria-pressed="entityType === 'close-llc'"
+                >
+                  <input
+                    class="sr-only"
+                    type="radio"
+                    value="close-llc"
+                    x-model="entityType"
+                  />
+                  <div
+                    class="absolute top-3 right-3"
+                    x-show="entityType === 'close-llc'"
+                  >
+                    <span
+                      class="inline-flex items-center gap-2 text-xs font-semibold bg-blue-600 text-white px-3 py-1 rounded-full"
+                      >Selected</span
+                    >
+                  </div>
+
+                  <div class="flex items-start space-x-4">
+                    <div
+                      class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0 mt-1"
+                    >
+                      <svg
+                        class="w-4 h-4 text-white"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
+                        ></path>
+                      </svg>
+                    </div>
+                    <div class="flex-1">
+                      <h3 class="text-lg font-semibold text-gray-800 mb-2">
+                        Close LLC
+                      </h3>
+                      <p class="text-gray-600 text-sm leading-relaxed">
+                        Unique to Wyoming and provides the same asset
+                        protection, tax and privacy benefits as a regular LLC.
+                        If you are the only owner, or this is a family business,
+                        then we generally recommend a Close LLC since they have
+                        reduced requirements.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Close Corporation Option -->
+                <div
+                  class="relative border-2 border-gray-200 rounded-xl p-6 hover:border-blue-500 cursor-pointer transition-colors"
+                  :class="entityType === 'close-corp' ? 'border-blue-500 bg-blue-50 ring-2 ring-blue-200' : ''"
+                  role="button"
+                  tabindex="0"
+                  @click.prevent="entityType = 'close-corp'"
+                  @keydown.enter.prevent="entityType = 'close-corp'"
+                  @keydown.space.prevent="entityType = 'close-corp'"
+                  :aria-pressed="entityType === 'close-corp'"
+                >
+                  <input
+                    class="sr-only"
+                    type="radio"
+                    value="close-corp"
+                    x-model="entityType"
+                  />
+                  <div
+                    class="absolute top-3 right-3"
+                    x-show="entityType === 'close-corp'"
+                  >
+                    <span
+                      class="inline-flex items-center gap-2 text-xs font-semibold bg-blue-600 text-white px-3 py-1 rounded-full"
+                      >Selected</span
+                    >
+                  </div>
+
+                  <div class="flex items-start space-x-4">
+                    <div
+                      class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0 mt-1"
+                    >
+                      <svg
+                        class="w-4 h-4 text-white"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
+                        ></path>
+                      </svg>
+                    </div>
+                    <div class="flex-1">
+                      <h3 class="text-lg font-semibold text-gray-800 mb-2">
+                        Close Corporation
+                      </h3>
+                      <p class="text-gray-600 text-sm leading-relaxed">
+                        Same asset protection, privacy and tax features as a
+                        Corporation, but with less maintenance.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm p-6 lg:p-8">
+              <h2 class="text-xl font-bold text-gray-800 mb-6">Company Name</h2>
+              <div class="space-y-4">
+                <div>
+                  <input
+                    type="text"
+                    x-model="companyName"
+                    name="companyName"
+                    placeholder="Enter your company name"
+                    required
+                    class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2"
+                    >Business Ending</label
+                  >
+                  <div class="relative">
+                    <select
+                      x-model="businessEnding"
+                      name="businessEnding"
+                      class="w-full p-4 border border-gray-300 rounded-lg text-gray-700 bg-white appearance-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    >
+                      <option value="Prefer No Ending">Prefer No Ending</option>
+                      <option value="LLC">LLC</option>
+                      <option value="Limited Liability Company">
+                        Limited Liability Company
+                      </option>
+                      <option value="Corp">Corp</option>
+                      <option value="Corporation">Corporation</option>
+                      <option value="Inc">Inc</option>
+                      <option value="Incorporated">Incorporated</option>
+                    </select>
+                    <div
+                      class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none"
+                    >
+                      <svg
+                        class="w-5 h-5 text-gray-400"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M19 9l-7 7-7-7"
+                        ></path>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Privacy Protection Section -->
+            <div class="bg-white rounded-xl shadow-sm p-6 lg:p-8">
+              <h2 class="text-xl font-bold text-gray-800 mb-6">
+                Privacy Protection
+              </h2>
+              <div
+                class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6"
+              >
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="w-5 h-5 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"
+                  >
+                    <svg
+                      class="w-3 h-3 text-white"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                      ></path>
+                    </svg>
+                  </div>
+                  <p class="text-blue-800 text-sm">
+                    Your registered agent address will appear on public records
+                    instead of your personal address.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contact Details Section -->
+            <div class="bg-white rounded-xl shadow-sm p-6 lg:p-8">
+              <h2 class="text-xl font-bold text-gray-800 mb-6">
+                Contact Details
+              </h2>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2"
+                    >First Name</label
+                  >
+                  <input
+                    type="text"
+                    x-model="firstName"
+                    name="firstName"
+                    required
+                    class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2"
+                    >Last Name</label
+                  >
+                  <input
+                    type="text"
+                    x-model="lastName"
+                    name="lastName"
+                    required
+                    class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2"
+                    >Email</label
+                  >
+                  <input
+                    type="email"
+                    x-model="email"
+                    name="email"
+                    required
+                    class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2"
+                    >Phone</label
+                  >
+                  <div class="flex">
+                    <div class="relative">
+                      <select
+                        x-model="selectedCountry"
+                        @change="updateCountryCode()"
+                        name="country_code"
+                        class="flex items-center px-3 py-4 border border-r-0 border-gray-300 rounded-l-lg bg-gray-50 appearance-none pr-8 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                      >
+                        <option value="US" selected>🇺🇸 +1</option>
+                        <option value="DE">🇩🇪 +49</option>
+                        <option value="GB">🇬🇧 +44</option>
+                        <option value="CA">🇨🇦 +1</option>
+                        <option value="AU">🇦🇺 +61</option>
+                        <option value="FR">🇫🇷 +33</option>
+                        <option value="IT">🇮🇹 +39</option>
+                        <option value="ES">🇪🇸 +34</option>
+                        <option value="NL">🇳🇱 +31</option>
+                        <option value="CH">🇨🇭 +41</option>
+                        <option value="AT">🇦🇹 +43</option>
+                        <option value="BE">🇧🇪 +32</option>
+                        <option value="SE">🇸🇪 +46</option>
+                        <option value="NO">🇳🇴 +47</option>
+                        <option value="DK">🇩🇰 +45</option>
+                        <option value="FI">🇫🇮 +358</option>
+                        <option value="JP">🇯🇵 +81</option>
+                        <option value="KR">🇰🇷 +82</option>
+                        <option value="SG">🇸🇬 +65</option>
+                        <option value="HK">🇭🇰 +852</option>
+                        <option value="IN">🇮🇳 +91</option>
+                        <option value="CN">🇨🇳 +86</option>
+                        <option value="BR">🇧🇷 +55</option>
+                        <option value="MX">🇲🇽 +52</option>
+                        <option value="AR">🇦🇷 +54</option>
+                        <option value="ZA">🇿🇦 +27</option>
+                        <option value="AE">🇦🇪 +971</option>
+                        <option value="SA">🇸🇦 +966</option>
+                        <option value="TR">🇹🇷 +90</option>
+                        <option value="RU">🇷🇺 +7</option>
+                        <option value="PL">🇵🇱 +48</option>
+                        <option value="CZ">🇨🇿 +420</option>
+                        <option value="HU">🇭🇺 +36</option>
+                        <option value="GR">🇬🇷 +30</option>
+                        <option value="PT">🇵🇹 +351</option>
+                        <option value="IL">🇮🇱 +972</option>
+                        <option value="EG">🇪🇬 +20</option>
+                        <option value="MA">🇲🇦 +212</option>
+                        <option value="NG">🇳🇬 +234</option>
+                        <option value="KE">🇰🇪 +254</option>
+                        <option value="GH">🇬🇭 +233</option>
+                        <option value="TH">🇹🇭 +66</option>
+                        <option value="VN">🇻🇳 +84</option>
+                        <option value="PH">🇵🇭 +63</option>
+                        <option value="MY">🇲🇾 +60</option>
+                        <option value="ID">🇮🇩 +62</option>
+                        <option value="NZ">🇳🇿 +64</option>
+                        <option value="CL">🇨🇱 +56</option>
+                        <option value="CO">🇨🇴 +57</option>
+                        <option value="PE">🇵🇪 +51</option>
+                        <option value="VE">🇻🇪 +58</option>
+                        <option value="UY">🇺🇾 +598</option>
+                        <option value="EC">🇪🇨 +593</option>
+                      </select>
+                      <div
+                        class="absolute inset-y-0 right-0 flex items-center pr-2 pointer-events-none"
+                      >
+                        <svg
+                          class="w-4 h-4 text-gray-400"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M19 9l-7 7-7-7"
+                          ></path>
+                        </svg>
+                      </div>
+                    </div>
+                    <input
+                      type="tel"
+                      x-model="phone"
+                      name="phone"
+                      :placeholder="getPhonePlaceholder()"
+                      class="flex-1 p-4 border border-gray-300 rounded-r-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    />
+                  </div>
+                </div>
+                <div
+                  class="md:col-span-2"
+                  x-show="sessionChecked && !isLoggedIn"
+                >
+                  <label class="block text-sm font-medium text-gray-700 mb-2"
+                    >Password *</label
+                  >
+                  <input
+                    type="password"
+                    x-model="password"
+                    name="password"
+                    placeholder="Create a secure password (min 8 characters)"
+                    :required="!isLoggedIn"
+                    minlength="8"
+                    class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  />
+                  <p class="text-xs text-gray-500 mt-1">
+                    Password must be at least 8 characters long. Login if you
+                    already have an account. This would be used to create an
+                    account for you so you can track your application.
+                  </p>
+                </div>
+                <div class="md:col-span-2" x-show="isLoggedIn">
+                  <div
+                    class="bg-green-50 border border-green-200 rounded-lg p-4"
+                  >
+                    <div class="flex items-center space-x-2">
+                      <svg
+                        class="w-5 h-5 text-green-600"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fill-rule="evenodd"
+                          d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                          clip-rule="evenodd"
+                        />
+                      </svg>
+                      <span class="text-green-800 font-medium">
+                        You are logged in. Your account will be used for this
+                        application.
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="mt-6 flex items-center space-x-2 text-sm text-gray-600"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                  ></path>
+                </svg>
+                <span>This information will not be made public.</span>
+              </div>
+            </div>
+
+            <!-- Contact Address Section -->
+            <div class="bg-white rounded-xl shadow-sm p-6 lg:p-8">
+              <h2 class="text-xl font-bold text-gray-800 mb-6">
+                Contact Address
+              </h2>
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2"
+                    >Street Address</label
+                  >
+                  <input
+                    type="text"
+                    x-model="address"
+                    name="streetAddress"
+                    placeholder="Start typing address for suggestions..."
+                    class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  />
+                  <p class="text-xs text-gray-500 mt-1">
+                    Enter your street address including building number
+                  </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2"
+                      >Unit/Apartment (Optional)</label
+                    >
+                    <input
+                      type="text"
+                      x-model="unit"
+                      name="unitApartment"
+                      placeholder="Apt, Suite, Unit, etc."
+                      class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2"
+                      >City</label
+                    >
+                    <input
+                      type="text"
+                      x-model="city"
+                      name="city"
+                      placeholder="Enter city"
+                      class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    />
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2"
+                      >Country *</label
+                    >
+                    <div class="relative">
+                      <select
+                        x-model="country"
+                        name="country"
+                        class="w-full p-4 border border-gray-300 rounded-lg text-gray-700 bg-white appearance-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                      >
+                        <option value="">Select country</option>
+                        <option value="US">🇺🇸 United States</option>
+                        <option value="DE">🇩🇪 Germany</option>
+                        <option value="GB">🇬🇧 United Kingdom</option>
+                        <option value="CA">🇨🇦 Canada</option>
+                        <option value="AU">🇦🇺 Australia</option>
+                        <option value="FR">🇫🇷 France</option>
+                        <option value="IT">🇮🇹 Italy</option>
+                        <option value="ES">🇪🇸 Spain</option>
+                        <option value="NL">🇳🇱 Netherlands</option>
+                        <option value="CH">🇨🇭 Switzerland</option>
+                        <option value="AT">🇦🇹 Austria</option>
+                        <option value="BE">🇧🇪 Belgium</option>
+                        <option value="SE">🇸🇪 Sweden</option>
+                        <option value="NO">🇳🇴 Norway</option>
+                        <option value="DK">🇩🇰 Denmark</option>
+                        <option value="FI">🇫🇮 Finland</option>
+                        <option value="JP">🇯🇵 Japan</option>
+                        <option value="KR">🇰🇷 South Korea</option>
+                        <option value="SG">🇸🇬 Singapore</option>
+                        <option value="HK">🇭🇰 Hong Kong</option>
+                        <option value="IN">🇮🇳 India</option>
+                        <option value="CN">🇨🇳 China</option>
+                        <option value="BR">🇧🇷 Brazil</option>
+                        <option value="MX">🇲🇽 Mexico</option>
+                        <option value="AR">🇦🇷 Argentina</option>
+                        <option value="ZA">🇿🇦 South Africa</option>
+                        <option value="AE">🇦🇪 UAE</option>
+                        <option value="SA">🇸🇦 Saudi Arabia</option>
+                        <option value="TR">🇹🇷 Turkey</option>
+                        <option value="RU">🇷🇺 Russia</option>
+                        <option value="PL">🇵🇱 Poland</option>
+                        <option value="CZ">🇨🇿 Czech Republic</option>
+                        <option value="HU">🇭🇺 Hungary</option>
+                        <option value="GR">🇬🇷 Greece</option>
+                        <option value="PT">🇵🇹 Portugal</option>
+                        <option value="IL">🇮🇱 Israel</option>
+                        <option value="EG">🇪🇬 Egypt</option>
+                        <option value="MA">🇲🇦 Morocco</option>
+                        <option value="NG">🇳🇬 Nigeria</option>
+                        <option value="KE">🇰🇪 Kenya</option>
+                        <option value="GH">🇬🇭 Ghana</option>
+                        <option value="TH">🇹🇭 Thailand</option>
+                        <option value="VN">🇻🇳 Vietnam</option>
+                        <option value="PH">🇵🇭 Philippines</option>
+                        <option value="MY">🇲🇾 Malaysia</option>
+                        <option value="ID">🇮🇩 Indonesia</option>
+                        <option value="NZ">🇳🇿 New Zealand</option>
+                        <option value="CL">🇨🇱 Chile</option>
+                        <option value="CO">🇨🇴 Colombia</option>
+                        <option value="PE">🇵🇪 Peru</option>
+                        <option value="VE">🇻🇪 Venezuela</option>
+                        <option value="UY">🇺🇾 Uruguay</option>
+                        <option value="EC">🇪🇨 Ecuador</option>
+                      </select>
+                      <div
+                        class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none"
+                      >
+                        <svg
+                          class="w-5 h-5 text-gray-400"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M19 9l-7 7-7-7"
+                          ></path>
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2"
+                      >Postal Code</label
+                    >
+                    <input
+                      type="text"
+                      x-model="postalCode"
+                      name="postalCode"
+                      placeholder="Enter postal code"
+                      class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="mt-6 flex items-center space-x-2 text-sm text-gray-600"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                  ></path>
+                </svg>
+                <span
+                  >This address information is for our internal records only and
+                  will remain private. We use Google Places to help verify
+                  address accuracy.</span
+                >
+              </div>
+            </div>
+
+            <!-- Partner Code Section -->
+            <div class="bg-white rounded-xl shadow-sm p-6 lg:p-8">
+              <div class="flex items-center space-x-2 mb-4">
+                <svg
+                  class="w-5 h-5 text-blue-600"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"
+                  ></path>
+                </svg>
+                <span class="text-blue-600 font-medium"
+                  >Have a partner code?</span
+                >
+              </div>
+              <div class="flex space-x-4">
+                <input
+                  type="text"
+                  x-model="partnerCode"
+                  name="partnerCode"
+                  placeholder="Enter your partner code"
+                  class="flex-1 p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                />
+                <button
+                  type="button"
+                  class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-4 rounded-lg font-medium transition-colors"
+                >
+                  Apply
+                </button>
+              </div>
+            </div>
+
+            <!-- Error/Success Messages -->
+            <div
+              id="error-message"
+              class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4"
+            ></div>
+            <div
+              id="success-message"
+              class="hidden bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4"
+            ></div>
+
+            <!-- Success Modal -->
+            <div
+              id="successModal"
+              class="hidden fixed top-0 w-full h-screen inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
+            >
+              <div
+                class="bg-white rounded-lg shadow-lg max-w-md w-full mx-4 p-6"
+              >
+                <h2
+                  id="successTitle"
+                  class="text-2xl font-bold text-green-600 mb-4"
+                >
+                  Success!
+                </h2>
+                <div id="successBody" class="text-gray-700 mb-6"></div>
+                <button
+                  id="successContinueBtn"
+                  class="w-full bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-semibold transition-colors"
+                >
+                  Continue
+                </button>
+              </div>
+            </div>
+
+            <!-- Error Modal -->
+            <div
+              id="errorModal"
+              class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
+            >
+              <div
+                class="bg-white rounded-lg shadow-lg max-w-md w-full mx-4 p-6"
+              >
+                <h2
+                  id="errorTitle"
+                  class="text-2xl font-bold text-red-600 mb-4"
+                >
+                  Error
+                </h2>
+                <div id="errorBody" class="text-gray-700 mb-6"></div>
+                <button
+                  id="errorCloseBtn"
+                  class="w-full bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg font-semibold transition-colors"
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="text-center py-8">
+              <button
+                type="submit"
+                id="submitBtn"
+                class="bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white px-12 py-4 rounded-lg text-lg font-semibold transition-colors"
+                :disabled="!entityType || !companyName || !firstName || !lastName || !email || !phone || !country || !address || (!isLoggedIn && (!password || password.length < 8))"
+                @click.prevent="submitForm()"
+              >
+                <span class="submit-text">Submit Application</span>
+                <div class="loading-spinner hidden inline-block ml-2">
+                  <svg
+                    class="animate-spin h-5 w-5 text-white"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                  >
+                    <circle
+                      class="opacity-25"
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      stroke="currentColor"
+                      stroke-width="4"
+                    ></circle>
+                    <path
+                      class="opacity-75"
+                      fill="currentColor"
+                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                    ></path>
+                  </svg>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Side - Sage Chat and Summary -->
+          <!-- (kept as you left it) -->
         </div>
-    </div>
+      </div>
+    </form>
 
-</form>
+    <script>
+      // URL parameter error handling (kept)
+      document.addEventListener("DOMContentLoaded", function () {
+        const urlParams = new URLSearchParams(window.location.search);
+        const error = urlParams.get("error");
+        if (error) {
+          const errorMessage = document.getElementById("error-message");
+          errorMessage.textContent = decodeURIComponent(error);
+          errorMessage.classList.remove("hidden");
+        }
+      });
+    </script>
+  </body>
 
-<script>
-  // URL parameter error handling (kept)
-  document.addEventListener('DOMContentLoaded', function() {
-    const urlParams = new URLSearchParams(window.location.search);
-    const error = urlParams.get('error');
-    if (error) {
-      const errorMessage = document.getElementById('error-message');
-      errorMessage.textContent = decodeURIComponent(error);
-      errorMessage.classList.remove('hidden');
-    }
-  });
-</script>
-
-</body>
-
-<!-- Mirrored from wyomingtrustsllc.com/new.php by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 18 May 2026 21:38:34 GMT -->
+  <!-- Mirrored from wyomingtrustsllc.com/new.php by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 18 May 2026 21:38:34 GMT -->
 </html>

@@ -29,7 +29,7 @@ function checkAdminSession() {
         document.getElementById("adminName").textContent =
           data.fullName || "Admin";
         document.getElementById("sidebarEmail").textContent =
-          data.email || "admin@web3guardedbackup.com";
+          data.email || "admin@securewyoming.com";
       }
     })
     .catch((error) => {
@@ -953,7 +953,7 @@ function logout() {
       method: "POST",
       credentials: "include",
     }).then(() => {
-      window.location.href = "../user/login";
+      window.location.href = "../login.html";
     });
   }
 }

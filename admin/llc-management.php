@@ -6,6 +6,7 @@ require_once __DIR__ . '/../admin/admin-functions.php';
 ?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,10 +14,11 @@ require_once __DIR__ . '/../admin/admin-functions.php';
     <link rel="stylesheet" href="admin.css">
     <script src="../assets/js/admin-llc.js" defer></script>
 </head>
+
 <body class="admin-body">
     <header class="admin-header">
         <h1>LLC Management</h1>
-        <button class="logout-btn" onclick="window.location.href='login.html'">Logout</button>
+        <button class="logout-btn" onclick="window.location.href='../login.html'">Logout</button>
     </header>
     <?php include __DIR__ . '/../includes/sidebar.php'; ?>
     <main class="admin-main">
@@ -54,5 +56,6 @@ require_once __DIR__ . '/../admin/admin-functions.php';
     </div>
     <?php require_once __DIR__ . '/../includes/footer.php'; ?>
 </body>
+
 </html>
 ?>

@@ -1,642 +1,1191 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Business Dashboard - Wyoming LLC Attorney</title>
-    
+
     <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com/"></script>
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                        outfit: ['Outfit', 'sans-serif'],
-                    },
-                    colors: {
-                        brandNavy: '#15225C',
-                        brandOrange: '#F25B2B',
-                        brandOrangeHover: '#d94c1f',
-                        brandNavyHover: '#0e1740',
-                    }
-                }
-            }
-        }
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Plus Jakarta Sans", "sans-serif"],
+              outfit: ["Outfit", "sans-serif"],
+            },
+            colors: {
+              brandNavy: "#15225C",
+              brandOrange: "#F25B2B",
+              brandOrangeHover: "#d94c1f",
+              brandNavyHover: "#0e1740",
+            },
+          },
+        },
+      };
     </script>
-    
+
     <style>
-        [x-cloak] { display: none !important; }
-        body {
-            background-color: #f8fafc;
-        }
+      [x-cloak] {
+        display: none !important;
+      }
+      body {
+        background-color: #f8fafc;
+      }
     </style>
     <!-- Alpine.js -->
-    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.10/dist/cdn.min.js" defer></script>
-</head>
-<body class="font-sans antialiased min-h-screen flex flex-col" x-data="dashboardApp()">
-
+    <script
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.10/dist/cdn.min.js"
+      defer
+    ></script>
+  </head>
+  <body
+    class="font-sans antialiased min-h-screen flex flex-col"
+    x-data="dashboardApp()"
+  >
     <!-- Top Navigation Bar -->
     <header class="bg-white border-b border-gray-200 sticky top-0 z-40">
-        <div class="px-6 py-4 flex items-center justify-between">
-            <!-- Brand Logo & Platform Title -->
-            <div class="flex items-center space-x-3">
-                <img src="../logo.webp" alt="Wyoming LLC Attorney" class="h-10 w-auto" onerror="this.src='../images/logo.png'">
-                <div class="hidden sm:block border-l border-gray-300 h-6 mx-2"></div>
-                <span class="font-outfit font-bold text-lg text-brandNavy tracking-wide hidden sm:inline-block">Business Portal</span>
-            </div>
-
-            <!-- Right Actions (User Profile Dropdown) -->
-            <div class="flex items-center space-x-4">
-                <div class="md:flex hidden items-center space-x-2 text-sm text-gray-700 bg-gray-50 px-3 py-1.5 rounded-lg border border-gray-100">
-                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-                    <span class="font-medium">Wallet Connected</span>
-                </div>
-                
-                <!-- Profile Indicator & Logout -->
-                <div class="relative" x-data="{ open: false }">
-                    <button @click="open = !open" class="flex items-center space-x-3 focus:outline-none bg-gray-50 hover:bg-gray-100 p-1.5 pr-3 rounded-full border border-gray-200 transition-colors">
-                        <div class="w-8 h-8 rounded-full bg-brandNavy text-white flex items-center justify-center font-bold text-sm">
-                            <span x-text="getUserInitials()">JR</span>
-                        </div>
-                        <div class="text-left hidden md:block">
-                            <div class="text-xs font-semibold text-gray-900" x-text="user.full_name || 'User'">Jojo Roro</div>
-                            <div class="text-[10px] text-gray-500 font-mono" x-text="'ID: ' + (user.wallet_id || '------')">ID: 12345678</div>
-                        </div>
-                        <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                        </svg>
-                    </button>
-                    <!-- Dropdown Menu -->
-                    <div x-show="open" @click.outside="open = false" x-transition class="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-lg shadow-lg py-1 z-50 font-sans" x-cloak>
-                        <a href="profile.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors">My Profile</a>
-                        <a href="crypto-dashboard.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors">Crypto Wallet</a>
-                        <hr class="border-gray-200 my-1">
-                        <button @click="logout()" class="w-full text-left block px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors font-medium">
-                            Sign Out
-                        </button>
-                    </div>
-                </div>
-            </div>  
-            <button id="sidebar-toggle" class="md:hidden flex flex-col items-center gap-[6px] justify-center p-2">
-              <div class="w-7 h-1 bg-black/80 rounded-full"></div>
-              <div class="w-7 h-1 bg-black/80 rounded-full"></div>
-              <div class="w-7 h-1 bg-black/80 rounded-full"></div>
-            </button>
+      <div class="px-6 py-4 flex items-center justify-between">
+        <!-- Brand Logo & Platform Title -->
+        <div class="flex items-center space-x-3">
+          <img
+            src="../logo.webp"
+            alt="Wyoming LLC Attorney"
+            class="h-10 w-auto"
+            onerror="this.src = '../images/logo.png'"
+          />
+          <div class="hidden sm:block border-l border-gray-300 h-6 mx-2"></div>
+          <span
+            class="font-outfit font-bold text-lg text-brandNavy tracking-wide hidden sm:inline-block"
+            >Business Portal</span
+          >
         </div>
+
+        <!-- Right Actions (User Profile Dropdown) -->
+        <div class="flex items-center space-x-4">
+          <div
+            class="md:flex hidden items-center space-x-2 text-sm text-gray-700 bg-gray-50 px-3 py-1.5 rounded-lg border border-gray-100"
+          >
+            <span
+              class="w-2 h-2 rounded-full bg-green-500 animate-pulse"
+            ></span>
+            <span class="font-medium">Wallet Connected</span>
+          </div>
+
+          <!-- Profile Indicator & Logout -->
+          <div class="relative" x-data="{ open: false }">
+            <button
+              @click="open = !open"
+              class="flex items-center space-x-3 focus:outline-none bg-gray-50 hover:bg-gray-100 p-1.5 pr-3 rounded-full border border-gray-200 transition-colors"
+            >
+              <div
+                class="w-8 h-8 rounded-full bg-brandNavy text-white flex items-center justify-center font-bold text-sm"
+              >
+                <span x-text="getUserInitials()">JR</span>
+              </div>
+              <div class="text-left hidden md:block">
+                <div
+                  class="text-xs font-semibold text-gray-900"
+                  x-text="user.full_name || 'User'"
+                >
+                  Jojo Roro
+                </div>
+                <div
+                  class="text-[10px] text-gray-500 font-mono"
+                  x-text="'ID: ' + (user.wallet_id || '------')"
+                >
+                  ID: 12345678
+                </div>
+              </div>
+              <svg
+                class="w-4 h-4 text-gray-500"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M19 9l-7 7-7-7"
+                ></path>
+              </svg>
+            </button>
+            <!-- Dropdown Menu -->
+            <div
+              x-show="open"
+              @click.outside="open = false"
+              x-transition
+              class="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-lg shadow-lg py-1 z-50 font-sans"
+              x-cloak
+            >
+              <a
+                href="profile"
+                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors"
+                >My Profile</a
+              >
+              <a
+                href="crypto-dashboard"
+                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors"
+                >Crypto Wallet</a
+              >
+              <hr class="border-gray-200 my-1" />
+              <button
+                @click="logout()"
+                class="w-full text-left block px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors font-medium"
+              >
+                Sign Out
+              </button>
+            </div>
+          </div>
+        </div>
+        <button
+          id="sidebar-toggle"
+          class="md:hidden flex flex-col items-center gap-[6px] justify-center p-2"
+        >
+          <div class="w-7 h-1 bg-black/80 rounded-full"></div>
+          <div class="w-7 h-1 bg-black/80 rounded-full"></div>
+          <div class="w-7 h-1 bg-black/80 rounded-full"></div>
+        </button>
+      </div>
     </header>
 
     <!-- Main Container -->
     <div class="flex-1 flex flex-col md:flex-row">
-        <!-- Sidebar Navigation -->
-        <aside class="w-full md:w-64 bg-white border-r border-gray-200 flex flex-col justify-between py-6 shrink-0">
-            <div class="px-4 space-y-6 fixed bg-white top-16 w-[320px] md:w-auto -left-full md-h-auto h-screen pt-5 z-40 md:relative md:top-0  md:left-0 md:flex-row">
-                <!-- Navigation Menu -->
-                <nav class="space-y-1" aria-label="Sidebar">
-                    <!-- Overview Link -->
-                    <button @click="activeTab = 'overview'" 
-                            :class="activeTab === 'overview' ? 'bg-[#15225C]/10 text-brandNavy font-semibold' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'"
-                            class="w-full flex items-center space-x-3 px-3 py-3 rounded-lg text-sm transition-all duration-150">
-                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4zM14 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2v-4z"></path>
-                        </svg>
-                        <span>Overview</span>
-                    </button>
+      <!-- Sidebar Navigation -->
+      <aside
+        class="w-full md:w-64 bg-white border-r border-gray-200 flex flex-col justify-between py-6 shrink-0"
+      >
+        <div
+          class="px-4 space-y-6 fixed bg-white top-16 w-[320px] md:w-auto -left-full md-h-auto h-screen pt-5 z-40 md:relative md:top-0 md:left-0 md:flex-row"
+        >
+          <!-- Navigation Menu -->
+          <nav class="space-y-1" aria-label="Sidebar">
+            <!-- Overview Link -->
+            <button
+              @click="activeTab = 'overview'"
+              :class="activeTab === 'overview' ? 'bg-[#15225C]/10 text-brandNavy font-semibold' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'"
+              class="w-full flex items-center space-x-3 px-3 py-3 rounded-lg text-sm transition-all duration-150"
+            >
+              <svg
+                class="w-5 h-5 shrink-0"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4zM14 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2v-4z"
+                ></path>
+              </svg>
+              <span>Overview</span>
+            </button>
 
-                    <!-- LLC Management Link -->
-                    <button @click="activeTab = 'llc_management'" 
-                            :class="activeTab === 'llc_management' ? 'bg-[#15225C]/10 text-brandNavy font-semibold' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'"
-                            class="w-full flex items-center space-x-3 px-3 py-3 rounded-lg text-sm transition-all duration-150">
-                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
-                        </svg>
-                        <span>LLC Management</span>
-                    </button>
+            <!-- LLC Management Link -->
+            <button
+              @click="activeTab = 'llc_management'"
+              :class="activeTab === 'llc_management' ? 'bg-[#15225C]/10 text-brandNavy font-semibold' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'"
+              class="w-full flex items-center space-x-3 px-3 py-3 rounded-lg text-sm transition-all duration-150"
+            >
+              <svg
+                class="w-5 h-5 shrink-0"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
+                ></path>
+              </svg>
+              <span>LLC Management</span>
+            </button>
 
-                    <!-- Manage Crypto Link (Takes to original wallet) -->
-                    <a href="crypto-dashboard.html" 
-                       class="flex items-center space-x-3 px-3 py-3 rounded-lg text-sm text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-all duration-150">
-                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                        <span>Manage Crypto Assets</span>
-                    </a>
-                </nav>
+            <!-- Manage Crypto Link (Takes to original wallet) -->
+            <a
+              href="crypto-dashboard"
+              class="flex items-center space-x-3 px-3 py-3 rounded-lg text-sm text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-all duration-150"
+            >
+              <svg
+                class="w-5 h-5 shrink-0"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                ></path>
+              </svg>
+              <span>Manage Crypto Assets</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Sidebar Footer -->
+        <div class="px-6 mt-6">
+          <p class="text-xs text-gray-400 font-medium leading-relaxed">
+            Wyoming LLC Attorney<br />
+            Business Management Platform
+          </p>
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <main class="flex-1 p-6 md:p-8 space-y-8 overflow-y-auto">
+        <!-- Subheader Banner -->
+        <div
+          x-show="showBanner"
+          x-transition
+          class="bg-[#15225C] text-white p-5 rounded-2xl shadow-md flex items-center justify-between relative overflow-hidden"
+          x-cloak
+        >
+          <!-- Subtle Gradient Pattern -->
+          <div
+            class="absolute -right-16 -top-16 w-48 h-48 rounded-full bg-brandOrange/25 blur-3xl"
+          ></div>
+          <div class="relative z-10 flex items-start space-x-4">
+            <div class="p-3 bg-white/10 rounded-xl shrink-0 mt-0.5">
+              <svg
+                class="w-6 h-6 text-brandOrange"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                ></path>
+              </svg>
             </div>
+            <div>
+              <h2 class="text-md font-bold">
+                Welcome back,
+                <span x-text="user.full_name || 'User'">John Doe</span>!
+              </h2>
+              <p class="text-sm text-gray-200 mt-1">
+                Manage your LLC applications, request new business formations,
+                and track your filing process seamlessly.
+              </p>
+            </div>
+          </div>
+          <button
+            @click="showBanner = false"
+            class="text-white/70 hover:text-white transition-colors relative z-10 self-start p-1 hover:bg-white/5 rounded-lg"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              ></path>
+            </svg>
+          </button>
+        </div>
 
-            <!-- Sidebar Footer -->
-            <div class="px-6 mt-6">
-                <p class="text-xs text-gray-400 font-medium leading-relaxed">
-                    Wyoming LLC Attorney<br>
-                    Business Management Platform
+        <!-- OVERVIEW TAB -->
+        <div x-show="activeTab === 'overview'" class="space-y-8" x-cloak>
+          <div
+            class="flex flex-col sm:flex-row justify-between sm:items-center gap-4"
+          >
+            <div>
+              <h1 class="text-2xl font-outfit font-extrabold text-brandNavy">
+                Portfolio Overview
+              </h1>
+              <p class="text-gray-500 text-sm mt-1">
+                Here is a snapshot of your corporate filings portfolio.
+              </p>
+            </div>
+            <div>
+              <a
+                href="../new"
+                class="inline-flex items-center justify-center bg-brandOrange hover:bg-brandOrangeHover text-white px-4 py-2 rounded-xl font-medium shadow-md transition-all hover:-translate-y-0.5 duration-150"
+              >
+                <svg
+                  class="w-5 h-5 mr-2"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 4v16m8-8H4"
+                  ></path>
+                </svg>
+                Form New LLC
+              </a>
+            </div>
+          </div>
+
+          <!-- Stat Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <!-- Card 1: Total Applications -->
+            <div
+              class="bg-white rounded-2xl shadow-sm border-l-4 border-blue-500 p-6 flex items-center justify-between hover:shadow-md transition-all duration-200"
+            >
+              <div>
+                <p
+                  class="text-sm font-medium text-gray-500 uppercase tracking-wide"
+                >
+                  Total Filings
                 </p>
+                <h3
+                  class="text-3xl font-bold font-outfit text-gray-900 mt-2"
+                  x-text="llcs.length"
+                >
+                  0
+                </h3>
+                <p class="text-xs text-gray-400 mt-2">
+                  Active business applications
+                </p>
+              </div>
+              <div
+                class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-blue-500"
+              >
+                <svg
+                  class="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                  ></path>
+                </svg>
+              </div>
             </div>
-        </aside>
 
-        <!-- Main Content Area -->
-        <main class="flex-1 p-6 md:p-8 space-y-8 overflow-y-auto">
-
-            <!-- Subheader Banner -->
-            <div x-show="showBanner" x-transition class="bg-[#15225C] text-white p-5 rounded-2xl shadow-md flex items-center justify-between relative overflow-hidden" x-cloak>
-                <!-- Subtle Gradient Pattern -->
-                <div class="absolute -right-16 -top-16 w-48 h-48 rounded-full bg-brandOrange/25 blur-3xl"></div>
-                <div class="relative z-10 flex items-start space-x-4">
-                    <div class="p-3 bg-white/10 rounded-xl shrink-0 mt-0.5">
-                        <svg class="w-6 h-6 text-brandOrange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                    </div>
-                    <div>
-                        <h2 class="text-md font-bold">Welcome back, <span x-text="user.full_name || 'User'">John Doe</span>!</h2>
-                        <p class="text-sm text-gray-200 mt-1">Manage your LLC applications, request new business formations, and track your filing process seamlessly.</p>
-                    </div>
-                </div>
-                <button @click="showBanner = false" class="text-white/70 hover:text-white transition-colors relative z-10 self-start p-1 hover:bg-white/5 rounded-lg">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                    </svg>
-                </button>
+            <!-- Card 2: Approved Applications -->
+            <div
+              class="bg-white rounded-2xl shadow-sm border-l-4 border-green-500 p-6 flex items-center justify-between hover:shadow-md transition-all duration-200"
+            >
+              <div>
+                <p
+                  class="text-sm font-medium text-gray-500 uppercase tracking-wide"
+                >
+                  Approved Businesses
+                </p>
+                <h3
+                  class="text-3xl font-bold font-outfit text-gray-900 mt-2"
+                  x-text="getApprovedCount()"
+                >
+                  0
+                </h3>
+                <p class="text-xs text-gray-400 mt-2">
+                  Legally active structures
+                </p>
+              </div>
+              <div
+                class="w-12 h-12 bg-green-50 rounded-xl flex items-center justify-center text-green-500"
+              >
+                <svg
+                  class="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+              </div>
             </div>
 
-            <!-- OVERVIEW TAB -->
-            <div x-show="activeTab === 'overview'" class="space-y-8" x-cloak>
-                <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
-                    <div>
-                        <h1 class="text-2xl font-outfit font-extrabold text-brandNavy">Portfolio Overview</h1>
-                        <p class="text-gray-500 text-sm mt-1">Here is a snapshot of your corporate filings portfolio.</p>
-                    </div>
-                    <div>
-                        <a href="../new.html" class="inline-flex items-center justify-center bg-brandOrange hover:bg-brandOrangeHover text-white px-4 py-2 rounded-xl font-medium shadow-md transition-all hover:-translate-y-0.5 duration-150">
-                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
-                            </svg>
-                            Form New LLC
-                        </a>
-                    </div>
-                </div>
+            <!-- Card 3: Pending Applications -->
+            <div
+              class="bg-white rounded-2xl shadow-sm border-l-4 border-amber-500 p-6 flex items-center justify-between hover:shadow-md transition-all duration-200"
+            >
+              <div>
+                <p
+                  class="text-sm font-medium text-gray-500 uppercase tracking-wide"
+                >
+                  Under Review
+                </p>
+                <h3
+                  class="text-3xl font-bold font-outfit text-gray-900 mt-2"
+                  x-text="getPendingCount()"
+                >
+                  0
+                </h3>
+                <p class="text-xs text-gray-400 mt-2">
+                  Awaiting state response
+                </p>
+              </div>
+              <div
+                class="w-12 h-12 bg-amber-50 rounded-xl flex items-center justify-center text-amber-500"
+              >
+                <svg
+                  class="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+              </div>
+            </div>
+          </div>
 
-                <!-- Stat Cards -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                    <!-- Card 1: Total Applications -->
-                    <div class="bg-white rounded-2xl shadow-sm border-l-4 border-blue-500 p-6 flex items-center justify-between hover:shadow-md transition-all duration-200">
-                        <div>
-                            <p class="text-sm font-medium text-gray-500 uppercase tracking-wide">Total Filings</p>
-                            <h3 class="text-3xl font-bold font-outfit text-gray-900 mt-2" x-text="llcs.length">0</h3>
-                            <p class="text-xs text-gray-400 mt-2">Active business applications</p>
-                        </div>
-                        <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-blue-500">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-                            </svg>
-                        </div>
-                    </div>
+          <!-- Recent Applications Table Section -->
+          <div
+            class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden"
+          >
+            <div
+              class="px-6 py-5 border-b border-gray-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-gray-50/50"
+            >
+              <div>
+                <h2 class="text-lg font-bold text-gray-900">
+                  Your LLC Applications
+                </h2>
+                <p class="text-xs text-gray-500 mt-1">
+                  Review the status of your filing applications.
+                </p>
+              </div>
+              <button
+                @click="activeTab = 'llc_management'"
+                class="text-xs font-semibold text-brandNavy hover:text-brandOrange transition-colors flex items-center"
+              >
+                View All LLCs
+                <svg
+                  class="w-4 h-4 ml-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 5l7 7-7 7"
+                  ></path>
+                </svg>
+              </button>
+            </div>
 
-                    <!-- Card 2: Approved Applications -->
-                    <div class="bg-white rounded-2xl shadow-sm border-l-4 border-green-500 p-6 flex items-center justify-between hover:shadow-md transition-all duration-200">
-                        <div>
-                            <p class="text-sm font-medium text-gray-500 uppercase tracking-wide">Approved Businesses</p>
-                            <h3 class="text-3xl font-bold font-outfit text-gray-900 mt-2" x-text="getApprovedCount()">0</h3>
-                            <p class="text-xs text-gray-400 mt-2">Legally active structures</p>
-                        </div>
-                        <div class="w-12 h-12 bg-green-50 rounded-xl flex items-center justify-center text-green-500">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                            </svg>
-                        </div>
-                    </div>
-
-                    <!-- Card 3: Pending Applications -->
-                    <div class="bg-white rounded-2xl shadow-sm border-l-4 border-amber-500 p-6 flex items-center justify-between hover:shadow-md transition-all duration-200">
-                        <div>
-                            <p class="text-sm font-medium text-gray-500 uppercase tracking-wide">Under Review</p>
-                            <h3 class="text-3xl font-bold font-outfit text-gray-900 mt-2" x-text="getPendingCount()">0</h3>
-                            <p class="text-xs text-gray-400 mt-2">Awaiting state response</p>
-                        </div>
-                        <div class="w-12 h-12 bg-amber-50 rounded-xl flex items-center justify-center text-amber-500">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                            </svg>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Recent Applications Table Section -->
-                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                    <div class="px-6 py-5 border-b border-gray-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-gray-50/50">
-                        <div>
-                            <h2 class="text-lg font-bold text-gray-900">Your LLC Applications</h2>
-                            <p class="text-xs text-gray-500 mt-1">Review the status of your filing applications.</p>
-                        </div>
-                        <button @click="activeTab = 'llc_management'" class="text-xs font-semibold text-brandNavy hover:text-brandOrange transition-colors flex items-center">
-                            View All LLCs
-                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                            </svg>
+            <!-- Table Wrapper -->
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr
+                    class="bg-gray-50/70 border-b border-gray-200 text-xs font-semibold text-gray-500 uppercase tracking-wider"
+                  >
+                    <th class="px-6 py-4">Company Name</th>
+                    <th class="px-6 py-4">Entity Type</th>
+                    <th class="px-6 py-4">State</th>
+                    <th class="px-6 py-4">Status</th>
+                    <th class="px-6 py-4">Applied Date</th>
+                    <th class="px-6 py-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100 text-sm text-gray-700">
+                  <template x-for="llc in llcs.slice(0, 5)" :key="llc.id">
+                    <tr class="hover:bg-gray-50/50 transition-colors">
+                      <td class="px-6 py-4 font-semibold text-gray-900">
+                        <span x-text="llc.company_name"></span>
+                        <span
+                          class="text-xs font-normal text-gray-400 block mt-0.5"
+                          x-text="llc.business_ending"
+                        ></span>
+                      </td>
+                      <td class="px-6 py-4">
+                        <span
+                          class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs uppercase font-medium"
+                          x-text="llc.entity_type"
+                        ></span>
+                      </td>
+                      <td
+                        class="px-6 py-4 font-medium text-gray-600"
+                        x-text="llc.formation_state"
+                      >
+                        Wyoming
+                      </td>
+                      <td class="px-6 py-4">
+                        <span
+                          :class="getStatusBadgeClass(llc.status)"
+                          class="px-2.5 py-1 rounded-full text-xs font-bold inline-flex items-center"
+                          x-text="capitalize(llc.status)"
+                        ></span>
+                      </td>
+                      <td
+                        class="px-6 py-4 text-gray-500"
+                        x-text="formatDate(llc.created_at)"
+                      >
+                        -
+                      </td>
+                      <td class="px-6 py-4 text-right">
+                        <button
+                          @click="openDetails(llc)"
+                          class="text-brandNavy hover:text-brandOrange font-semibold text-xs transition-colors bg-gray-50 hover:bg-gray-100 px-3 py-1.5 rounded-lg border border-gray-200"
+                        >
+                          View Details
                         </button>
-                    </div>
+                      </td>
+                    </tr>
+                  </template>
+                  <template x-if="llcs.length === 0">
+                    <tr>
+                      <td
+                        colspan="6"
+                        class="px-6 py-12 text-center text-gray-500"
+                      >
+                        <svg
+                          class="w-12 h-12 text-gray-300 mx-auto mb-3"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="1.5"
+                            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                          ></path>
+                        </svg>
+                        <p class="font-semibold">
+                          No LLC filings submitted yet
+                        </p>
+                        <p class="text-xs text-gray-400 mt-1">
+                          Start forming your LLC today to secure your business
+                          name.
+                        </p>
+                        <a
+                          href="../new"
+                          class="inline-block mt-4 text-xs font-bold text-white bg-brandNavy hover:bg-brandNavyHover px-4 py-2 rounded-lg transition-colors shadow-sm"
+                          >Form Your LLC</a
+                        >
+                      </td>
+                    </tr>
+                  </template>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
 
-                    <!-- Table Wrapper -->
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse">
-                            <thead>
-                                <tr class="bg-gray-50/70 border-b border-gray-200 text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                                    <th class="px-6 py-4">Company Name</th>
-                                    <th class="px-6 py-4">Entity Type</th>
-                                    <th class="px-6 py-4">State</th>
-                                    <th class="px-6 py-4">Status</th>
-                                    <th class="px-6 py-4">Applied Date</th>
-                                    <th class="px-6 py-4 text-right">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-gray-100 text-sm text-gray-700">
-                                <template x-for="llc in llcs.slice(0, 5)" :key="llc.id">
-                                    <tr class="hover:bg-gray-50/50 transition-colors">
-                                        <td class="px-6 py-4 font-semibold text-gray-900">
-                                            <span x-text="llc.company_name"></span>
-                                            <span class="text-xs font-normal text-gray-400 block mt-0.5" x-text="llc.business_ending"></span>
-                                        </td>
-                                        <td class="px-6 py-4">
-                                            <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs uppercase font-medium" x-text="llc.entity_type"></span>
-                                        </td>
-                                        <td class="px-6 py-4 font-medium text-gray-600" x-text="llc.formation_state">Wyoming</td>
-                                        <td class="px-6 py-4">
-                                            <span :class="getStatusBadgeClass(llc.status)" class="px-2.5 py-1 rounded-full text-xs font-bold inline-flex items-center" x-text="capitalize(llc.status)"></span>
-                                        </td>
-                                        <td class="px-6 py-4 text-gray-500" x-text="formatDate(llc.created_at)">-</td>
-                                        <td class="px-6 py-4 text-right">
-                                            <button @click="openDetails(llc)" class="text-brandNavy hover:text-brandOrange font-semibold text-xs transition-colors bg-gray-50 hover:bg-gray-100 px-3 py-1.5 rounded-lg border border-gray-200">
-                                                View Details
-                                            </button>
-                                        </td>
-                                    </tr>
-                                </template>
-                                <template x-if="llcs.length === 0">
-                                    <tr>
-                                        <td colspan="6" class="px-6 py-12 text-center text-gray-500">
-                                            <svg class="w-12 h-12 text-gray-300 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-                                            </svg>
-                                            <p class="font-semibold">No LLC filings submitted yet</p>
-                                            <p class="text-xs text-gray-400 mt-1">Start forming your LLC today to secure your business name.</p>
-                                            <a href="../new.html" class="inline-block mt-4 text-xs font-bold text-white bg-brandNavy hover:bg-brandNavyHover px-4 py-2 rounded-lg transition-colors shadow-sm">Form Your LLC</a>
-                                        </td>
-                                    </tr>
-                                </template>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+        <!-- LLC MANAGEMENT TAB -->
+        <div x-show="activeTab === 'llc_management'" class="space-y-8" x-cloak>
+          <div
+            class="flex flex-col sm:flex-row justify-between sm:items-center gap-4"
+          >
+            <div>
+              <h1 class="text-3xl font-outfit font-extrabold text-brandNavy">
+                LLC Management
+              </h1>
+              <p class="text-gray-500 text-sm mt-1">
+                Detailed list and filtration of all your business structures.
+              </p>
+            </div>
+            <div>
+              <a
+                href="../new"
+                class="inline-flex items-center justify-center bg-brandOrange hover:bg-brandOrangeHover text-white px-5 py-3 rounded-xl font-bold shadow-md transition-all hover:-translate-y-0.5 duration-150"
+              >
+                <svg
+                  class="w-5 h-5 mr-2"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 4v16m8-8H4"
+                  ></path>
+                </svg>
+                Form New LLC
+              </a>
+            </div>
+          </div>
+
+          <!-- 4 Stat Cards Grid -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+            <div
+              class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow"
+            >
+              <div
+                class="text-gray-400 text-xs font-semibold uppercase tracking-wider"
+              >
+                Approved
+              </div>
+              <h4
+                class="text-3xl font-extrabold font-outfit text-green-600 mt-1"
+                x-text="getApprovedCount()"
+              >
+                0
+              </h4>
+              <p class="text-[10px] text-gray-400 mt-1">Filed and approved</p>
+            </div>
+            <div
+              class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow"
+            >
+              <div
+                class="text-gray-400 text-xs font-semibold uppercase tracking-wider"
+              >
+                Pending
+              </div>
+              <h4
+                class="text-3xl font-extrabold font-outfit text-amber-600 mt-1"
+                x-text="getPendingCount()"
+              >
+                0
+              </h4>
+              <p class="text-[10px] text-gray-400 mt-1">Under agent review</p>
+            </div>
+            <div
+              class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow"
+            >
+              <div
+                class="text-gray-400 text-xs font-semibold uppercase tracking-wider"
+              >
+                Processing
+              </div>
+              <h4
+                class="text-3xl font-extrabold font-outfit text-blue-600 mt-1"
+                x-text="getProcessingCount()"
+              >
+                0
+              </h4>
+              <p class="text-[10px] text-gray-400 mt-1">
+                In state registration
+              </p>
+            </div>
+            <div
+              class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow"
+            >
+              <div
+                class="text-gray-400 text-xs font-semibold uppercase tracking-wider"
+              >
+                Rejected
+              </div>
+              <h4
+                class="text-3xl font-extrabold font-outfit text-red-600 mt-1"
+                x-text="getRejectedCount()"
+              >
+                0
+              </h4>
+              <p class="text-[10px] text-gray-400 mt-1">Correction required</p>
+            </div>
+          </div>
+
+          <!-- Table with Inner Filters -->
+          <div
+            class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden"
+          >
+            <div
+              class="px-6 py-5 border-b border-gray-100 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-gray-50/50"
+            >
+              <div>
+                <h2 class="text-lg font-bold text-gray-900">All Your LLCs</h2>
+                <p class="text-xs text-gray-500 mt-1">
+                  Filter, sort, and inspect all entity creation forms.
+                </p>
+              </div>
+
+              <!-- Inner Filter Tabs -->
+              <div class="bg-gray-100 p-1 rounded-xl flex space-x-1 shrink-0">
+                <button
+                  @click="activeLlcFilter = 'all'"
+                  :class="activeLlcFilter === 'all' ? 'bg-white text-gray-900 font-semibold shadow-sm' : 'text-gray-500 hover:text-gray-800'"
+                  class="px-3.5 py-1.5 rounded-lg text-xs transition-all duration-150"
+                >
+                  All
+                </button>
+                <button
+                  @click="activeLlcFilter = 'pending'"
+                  :class="activeLlcFilter === 'pending' ? 'bg-white text-gray-900 font-semibold shadow-sm' : 'text-gray-500 hover:text-gray-800'"
+                  class="px-3.5 py-1.5 rounded-lg text-xs transition-all duration-150"
+                >
+                  Pending
+                </button>
+                <button
+                  @click="activeLlcFilter = 'approved'"
+                  :class="activeLlcFilter === 'approved' ? 'bg-white text-gray-900 font-semibold shadow-sm' : 'text-gray-500 hover:text-gray-800'"
+                  class="px-3.5 py-1.5 rounded-lg text-xs transition-all duration-150"
+                >
+                  Approved
+                </button>
+                <button
+                  @click="activeLlcFilter = 'rejected'"
+                  :class="activeLlcFilter === 'rejected' ? 'bg-white text-gray-900 font-semibold shadow-sm' : 'text-gray-500 hover:text-gray-800'"
+                  class="px-3.5 py-1.5 rounded-lg text-xs transition-all duration-150 font-medium"
+                >
+                  Rejected
+                </button>
+              </div>
             </div>
 
-            <!-- LLC MANAGEMENT TAB -->
-            <div x-show="activeTab === 'llc_management'" class="space-y-8" x-cloak>
-                <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
-                    <div>
-                        <h1 class="text-3xl font-outfit font-extrabold text-brandNavy">LLC Management</h1>
-                        <p class="text-gray-500 text-sm mt-1">Detailed list and filtration of all your business structures.</p>
-                    </div>
-                    <div>
-                        <a href="../new.html" class="inline-flex items-center justify-center bg-brandOrange hover:bg-brandOrangeHover text-white px-5 py-3 rounded-xl font-bold shadow-md transition-all hover:-translate-y-0.5 duration-150">
-                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
-                            </svg>
-                            Form New LLC
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 4 Stat Cards Grid -->
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
-                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow">
-                        <div class="text-gray-400 text-xs font-semibold uppercase tracking-wider">Approved</div>
-                        <h4 class="text-3xl font-extrabold font-outfit text-green-600 mt-1" x-text="getApprovedCount()">0</h4>
-                        <p class="text-[10px] text-gray-400 mt-1">Filed and approved</p>
-                    </div>
-                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow">
-                        <div class="text-gray-400 text-xs font-semibold uppercase tracking-wider">Pending</div>
-                        <h4 class="text-3xl font-extrabold font-outfit text-amber-600 mt-1" x-text="getPendingCount()">0</h4>
-                        <p class="text-[10px] text-gray-400 mt-1">Under agent review</p>
-                    </div>
-                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow">
-                        <div class="text-gray-400 text-xs font-semibold uppercase tracking-wider">Processing</div>
-                        <h4 class="text-3xl font-extrabold font-outfit text-blue-600 mt-1" x-text="getProcessingCount()">0</h4>
-                        <p class="text-[10px] text-gray-400 mt-1">In state registration</p>
-                    </div>
-                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow">
-                        <div class="text-gray-400 text-xs font-semibold uppercase tracking-wider">Rejected</div>
-                        <h4 class="text-3xl font-extrabold font-outfit text-red-600 mt-1" x-text="getRejectedCount()">0</h4>
-                        <p class="text-[10px] text-gray-400 mt-1">Correction required</p>
-                    </div>
-                </div>
-
-                <!-- Table with Inner Filters -->
-                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                    <div class="px-6 py-5 border-b border-gray-100 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-gray-50/50">
-                        <div>
-                            <h2 class="text-lg font-bold text-gray-900">All Your LLCs</h2>
-                            <p class="text-xs text-gray-500 mt-1">Filter, sort, and inspect all entity creation forms.</p>
-                        </div>
-
-                        <!-- Inner Filter Tabs -->
-                        <div class="bg-gray-100 p-1 rounded-xl flex space-x-1 shrink-0">
-                            <button @click="activeLlcFilter = 'all'" :class="activeLlcFilter === 'all' ? 'bg-white text-gray-900 font-semibold shadow-sm' : 'text-gray-500 hover:text-gray-800'" class="px-3.5 py-1.5 rounded-lg text-xs transition-all duration-150">All</button>
-                            <button @click="activeLlcFilter = 'pending'" :class="activeLlcFilter === 'pending' ? 'bg-white text-gray-900 font-semibold shadow-sm' : 'text-gray-500 hover:text-gray-800'" class="px-3.5 py-1.5 rounded-lg text-xs transition-all duration-150">Pending</button>
-                            <button @click="activeLlcFilter = 'approved'" :class="activeLlcFilter === 'approved' ? 'bg-white text-gray-900 font-semibold shadow-sm' : 'text-gray-500 hover:text-gray-800'" class="px-3.5 py-1.5 rounded-lg text-xs transition-all duration-150">Approved</button>
-                            <button @click="activeLlcFilter = 'rejected'" :class="activeLlcFilter === 'rejected' ? 'bg-white text-gray-900 font-semibold shadow-sm' : 'text-gray-500 hover:text-gray-800'" class="px-3.5 py-1.5 rounded-lg text-xs transition-all duration-150 font-medium">Rejected</button>
-                        </div>
-                    </div>
-
-                    <!-- Inner Table list -->
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse">
-                            <thead>
-                                <tr class="bg-gray-50/70 border-b border-gray-200 text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                                    <th class="px-6 py-4">Company Name</th>
-                                    <th class="px-6 py-4">Entity Type</th>
-                                    <th class="px-6 py-4">State</th>
-                                    <th class="px-6 py-4">Status</th>
-                                    <th class="px-6 py-4">Application Date</th>
-                                    <th class="px-6 py-4">State Fee</th>
-                                    <th class="px-6 py-4 text-right">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-gray-100 text-sm text-gray-700">
-                                <template x-for="llc in getFilteredLlcs()" :key="llc.id">
-                                    <tr class="hover:bg-gray-50/50 transition-colors">
-                                        <td class="px-6 py-4 font-semibold text-gray-900">
-                                            <span x-text="llc.company_name"></span>
-                                            <span class="text-xs font-normal text-gray-400 block mt-0.5" x-text="llc.business_ending"></span>
-                                        </td>
-                                        <td class="px-6 py-4">
-                                            <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs uppercase font-medium" x-text="llc.entity_type"></span>
-                                        </td>
-                                        <td class="px-6 py-4 font-medium text-gray-600" x-text="llc.formation_state"></td>
-                                        <td class="px-6 py-4">
-                                            <span :class="getStatusBadgeClass(llc.status)" class="px-2.5 py-1 rounded-full text-xs font-bold inline-flex items-center" x-text="capitalize(llc.status)"></span>
-                                        </td>
-                                        <td class="px-6 py-4 text-gray-500" x-text="formatDate(llc.created_at)"></td>
-                                        <td class="px-6 py-4 font-mono font-medium text-gray-900">$0.00</td>
-                                        <td class="px-6 py-4 text-right">
-                                            <button @click="openDetails(llc)" class="text-brandNavy hover:text-brandOrange font-semibold text-xs transition-colors bg-gray-50 hover:bg-gray-100 px-3 py-1.5 rounded-lg border border-gray-200">
-                                                Inspect
-                                            </button>
-                                        </td>
-                                    </tr>
-                                </template>
-                                <template x-if="getFilteredLlcs().length === 0">
-                                    <tr>
-                                        <td colspan="7" class="px-6 py-12 text-center text-gray-500">
-                                            <svg class="w-12 h-12 text-gray-300 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"></path>
-                                            </svg>
-                                            <p class="font-semibold">No entries matches the filters</p>
-                                            <p class="text-xs text-gray-400 mt-1">Adjust your filter buttons or form another corporation.</p>
-                                        </td>
-                                    </tr>
-                                </template>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+            <!-- Inner Table list -->
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr
+                    class="bg-gray-50/70 border-b border-gray-200 text-xs font-semibold text-gray-500 uppercase tracking-wider"
+                  >
+                    <th class="px-6 py-4">Company Name</th>
+                    <th class="px-6 py-4">Entity Type</th>
+                    <th class="px-6 py-4">State</th>
+                    <th class="px-6 py-4">Status</th>
+                    <th class="px-6 py-4">Application Date</th>
+                    <th class="px-6 py-4">State Fee</th>
+                    <th class="px-6 py-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100 text-sm text-gray-700">
+                  <template x-for="llc in getFilteredLlcs()" :key="llc.id">
+                    <tr class="hover:bg-gray-50/50 transition-colors">
+                      <td class="px-6 py-4 font-semibold text-gray-900">
+                        <span x-text="llc.company_name"></span>
+                        <span
+                          class="text-xs font-normal text-gray-400 block mt-0.5"
+                          x-text="llc.business_ending"
+                        ></span>
+                      </td>
+                      <td class="px-6 py-4">
+                        <span
+                          class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs uppercase font-medium"
+                          x-text="llc.entity_type"
+                        ></span>
+                      </td>
+                      <td
+                        class="px-6 py-4 font-medium text-gray-600"
+                        x-text="llc.formation_state"
+                      ></td>
+                      <td class="px-6 py-4">
+                        <span
+                          :class="getStatusBadgeClass(llc.status)"
+                          class="px-2.5 py-1 rounded-full text-xs font-bold inline-flex items-center"
+                          x-text="capitalize(llc.status)"
+                        ></span>
+                      </td>
+                      <td
+                        class="px-6 py-4 text-gray-500"
+                        x-text="formatDate(llc.created_at)"
+                      ></td>
+                      <td class="px-6 py-4 font-mono font-medium text-gray-900">
+                        $0.00
+                      </td>
+                      <td class="px-6 py-4 text-right">
+                        <button
+                          @click="openDetails(llc)"
+                          class="text-brandNavy hover:text-brandOrange font-semibold text-xs transition-colors bg-gray-50 hover:bg-gray-100 px-3 py-1.5 rounded-lg border border-gray-200"
+                        >
+                          Inspect
+                        </button>
+                      </td>
+                    </tr>
+                  </template>
+                  <template x-if="getFilteredLlcs().length === 0">
+                    <tr>
+                      <td
+                        colspan="7"
+                        class="px-6 py-12 text-center text-gray-500"
+                      >
+                        <svg
+                          class="w-12 h-12 text-gray-300 mx-auto mb-3"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="1.5"
+                            d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"
+                          ></path>
+                        </svg>
+                        <p class="font-semibold">
+                          No entries matches the filters
+                        </p>
+                        <p class="text-xs text-gray-400 mt-1">
+                          Adjust your filter buttons or form another
+                          corporation.
+                        </p>
+                      </td>
+                    </tr>
+                  </template>
+                </tbody>
+              </table>
             </div>
-
-        </main>
+          </div>
+        </div>
+      </main>
     </div>
 
     <!-- Details View Modal -->
-    <div x-show="showModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4" x-cloak>
-        <div @click.outside="showModal = false" class="bg-white rounded-3xl w-full max-w-2xl shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-            <!-- Modal Header -->
-            <div class="bg-brandNavy text-white px-6 py-5 flex justify-between items-center">
-                <div>
-                    <h3 class="text-xl font-bold font-outfit" x-text="selectedLlc.company_name">Company Name</h3>
-                    <p class="text-xs text-gray-300 mt-0.5" x-text="selectedLlc.entity_type + ' - ' + selectedLlc.formation_state"></p>
-                </div>
-                <button @click="showModal = false" class="text-gray-300 hover:text-white transition-colors">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                    </svg>
-                </button>
-            </div>
-
-            <!-- Modal Content -->
-            <div class="p-6 space-y-6 max-h-[70vh] overflow-y-auto">
-                <!-- Status & Dates banner -->
-                <div class="grid grid-cols-2 md:grid-cols-3 gap-4 bg-gray-50 p-4 rounded-xl border border-gray-100">
-                    <div>
-                        <div class="text-[10px] text-gray-400 uppercase font-semibold">Application Status</div>
-                        <div class="mt-1 font-bold" :class="getStatusTextColor(selectedLlc.status)" x-text="capitalize(selectedLlc.status || '')">Pending</div>
-                    </div>
-                    <div>
-                        <div class="text-[10px] text-gray-400 uppercase font-semibold">Application Date</div>
-                        <div class="mt-1 text-sm font-medium text-gray-700" x-text="formatDate(selectedLlc.created_at)">-</div>
-                    </div>
-                    <div>
-                        <div class="text-[10px] text-gray-400 uppercase font-semibold">Last Updated</div>
-                        <div class="mt-1 text-sm font-medium text-gray-700" x-text="formatDate(selectedLlc.updated_at)">-</div>
-                    </div>
-                </div>
-
-                <!-- Admin Notes -->
-                <div x-show="selectedLlc.admin_notes" class="bg-amber-50 border border-amber-200 rounded-xl p-4">
-                    <h4 class="text-xs font-bold text-amber-800 uppercase tracking-wider mb-1">Agent Comments</h4>
-                    <p class="text-sm text-amber-950" x-text="selectedLlc.admin_notes"></p>
-                </div>
-
-                <!-- Sections grids -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <!-- General Details -->
-                    <div class="space-y-3">
-                        <h4 class="font-bold text-sm text-brandNavy border-b pb-1">Formation Settings</h4>
-                        <div class="text-xs">
-                            <span class="text-gray-400">Business Ending:</span>
-                            <span class="font-medium text-gray-800 ml-1" x-text="selectedLlc.business_ending"></span>
-                        </div>
-                        <div class="text-xs">
-                            <span class="text-gray-400">Partner Code Applied:</span>
-                            <span class="font-medium text-gray-800 ml-1" x-text="selectedLlc.partner_code || 'None'"></span>
-                        </div>
-                    </div>
-
-                    <!-- Contact Person -->
-                    <div class="space-y-3">
-                        <h4 class="font-bold text-sm text-brandNavy border-b pb-1">Contact Person</h4>
-                        <div class="text-xs">
-                            <span class="text-gray-400">Full Name:</span>
-                            <span class="font-medium text-gray-800 ml-1" x-text="selectedLlc.first_name + ' ' + selectedLlc.last_name"></span>
-                        </div>
-                        <div class="text-xs">
-                            <span class="text-gray-400">Email:</span>
-                            <span class="font-medium text-gray-800 ml-1" x-text="selectedLlc.email"></span>
-                        </div>
-                        <div class="text-xs">
-                            <span class="text-gray-400">Phone:</span>
-                            <span class="font-medium text-gray-800 ml-1" x-text="selectedLlc.phone || 'Not specified'"></span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Business Address -->
-                <div class="space-y-3">
-                    <h4 class="font-bold text-sm text-brandNavy border-b pb-1">Principal Business Address</h4>
-                    <div class="text-xs grid grid-cols-1 md:grid-cols-2 gap-2">
-                        <div>
-                            <span class="text-gray-400">Street Address:</span>
-                            <span class="font-medium text-gray-800 block mt-0.5" x-text="selectedLlc.street_address"></span>
-                        </div>
-                        <div x-show="selectedLlc.unit_apartment">
-                            <span class="text-gray-400">Unit/Apt:</span>
-                            <span class="font-medium text-gray-800 block mt-0.5" x-text="selectedLlc.unit_apartment"></span>
-                        </div>
-                        <div>
-                            <span class="text-gray-400">City, Postal Code:</span>
-                            <span class="font-medium text-gray-800 block mt-0.5" x-text="selectedLlc.city + ', ' + selectedLlc.postal_code"></span>
-                        </div>
-                        <div>
-                            <span class="text-gray-400">Country:</span>
-                            <span class="font-medium text-gray-800 block mt-0.5" x-text="selectedLlc.country"></span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Modal Footer -->
-            <div class="bg-gray-50 px-6 py-4 flex justify-end border-t border-gray-100">
-                <button @click="showModal = false" class="bg-brandNavy hover:bg-brandNavyHover text-white px-4 py-2 rounded-xl text-xs font-bold transition-colors">
-                    Close Details
-                </button>
-            </div>
+    <div
+      x-show="showModal"
+      class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+      x-cloak
+    >
+      <div
+        @click.outside="showModal = false"
+        class="bg-white rounded-3xl w-full max-w-2xl shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-200"
+      >
+        <!-- Modal Header -->
+        <div
+          class="bg-brandNavy text-white px-6 py-5 flex justify-between items-center"
+        >
+          <div>
+            <h3
+              class="text-xl font-bold font-outfit"
+              x-text="selectedLlc.company_name"
+            >
+              Company Name
+            </h3>
+            <p
+              class="text-xs text-gray-300 mt-0.5"
+              x-text="selectedLlc.entity_type + ' - ' + selectedLlc.formation_state"
+            ></p>
+          </div>
+          <button
+            @click="showModal = false"
+            class="text-gray-300 hover:text-white transition-colors"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              ></path>
+            </svg>
+          </button>
         </div>
+
+        <!-- Modal Content -->
+        <div class="p-6 space-y-6 max-h-[70vh] overflow-y-auto">
+          <!-- Status & Dates banner -->
+          <div
+            class="grid grid-cols-2 md:grid-cols-3 gap-4 bg-gray-50 p-4 rounded-xl border border-gray-100"
+          >
+            <div>
+              <div class="text-[10px] text-gray-400 uppercase font-semibold">
+                Application Status
+              </div>
+              <div
+                class="mt-1 font-bold"
+                :class="getStatusTextColor(selectedLlc.status)"
+                x-text="capitalize(selectedLlc.status || '')"
+              >
+                Pending
+              </div>
+            </div>
+            <div>
+              <div class="text-[10px] text-gray-400 uppercase font-semibold">
+                Application Date
+              </div>
+              <div
+                class="mt-1 text-sm font-medium text-gray-700"
+                x-text="formatDate(selectedLlc.created_at)"
+              >
+                -
+              </div>
+            </div>
+            <div>
+              <div class="text-[10px] text-gray-400 uppercase font-semibold">
+                Last Updated
+              </div>
+              <div
+                class="mt-1 text-sm font-medium text-gray-700"
+                x-text="formatDate(selectedLlc.updated_at)"
+              >
+                -
+              </div>
+            </div>
+          </div>
+
+          <!-- Admin Notes -->
+          <div
+            x-show="selectedLlc.admin_notes"
+            class="bg-amber-50 border border-amber-200 rounded-xl p-4"
+          >
+            <h4
+              class="text-xs font-bold text-amber-800 uppercase tracking-wider mb-1"
+            >
+              Agent Comments
+            </h4>
+            <p
+              class="text-sm text-amber-950"
+              x-text="selectedLlc.admin_notes"
+            ></p>
+          </div>
+
+          <!-- Sections grids -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- General Details -->
+            <div class="space-y-3">
+              <h4 class="font-bold text-sm text-brandNavy border-b pb-1">
+                Formation Settings
+              </h4>
+              <div class="text-xs">
+                <span class="text-gray-400">Business Ending:</span>
+                <span
+                  class="font-medium text-gray-800 ml-1"
+                  x-text="selectedLlc.business_ending"
+                ></span>
+              </div>
+              <div class="text-xs">
+                <span class="text-gray-400">Partner Code Applied:</span>
+                <span
+                  class="font-medium text-gray-800 ml-1"
+                  x-text="selectedLlc.partner_code || 'None'"
+                ></span>
+              </div>
+            </div>
+
+            <!-- Contact Person -->
+            <div class="space-y-3">
+              <h4 class="font-bold text-sm text-brandNavy border-b pb-1">
+                Contact Person
+              </h4>
+              <div class="text-xs">
+                <span class="text-gray-400">Full Name:</span>
+                <span
+                  class="font-medium text-gray-800 ml-1"
+                  x-text="selectedLlc.first_name + ' ' + selectedLlc.last_name"
+                ></span>
+              </div>
+              <div class="text-xs">
+                <span class="text-gray-400">Email:</span>
+                <span
+                  class="font-medium text-gray-800 ml-1"
+                  x-text="selectedLlc.email"
+                ></span>
+              </div>
+              <div class="text-xs">
+                <span class="text-gray-400">Phone:</span>
+                <span
+                  class="font-medium text-gray-800 ml-1"
+                  x-text="selectedLlc.phone || 'Not specified'"
+                ></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Business Address -->
+          <div class="space-y-3">
+            <h4 class="font-bold text-sm text-brandNavy border-b pb-1">
+              Principal Business Address
+            </h4>
+            <div class="text-xs grid grid-cols-1 md:grid-cols-2 gap-2">
+              <div>
+                <span class="text-gray-400">Street Address:</span>
+                <span
+                  class="font-medium text-gray-800 block mt-0.5"
+                  x-text="selectedLlc.street_address"
+                ></span>
+              </div>
+              <div x-show="selectedLlc.unit_apartment">
+                <span class="text-gray-400">Unit/Apt:</span>
+                <span
+                  class="font-medium text-gray-800 block mt-0.5"
+                  x-text="selectedLlc.unit_apartment"
+                ></span>
+              </div>
+              <div>
+                <span class="text-gray-400">City, Postal Code:</span>
+                <span
+                  class="font-medium text-gray-800 block mt-0.5"
+                  x-text="selectedLlc.city + ', ' + selectedLlc.postal_code"
+                ></span>
+              </div>
+              <div>
+                <span class="text-gray-400">Country:</span>
+                <span
+                  class="font-medium text-gray-800 block mt-0.5"
+                  x-text="selectedLlc.country"
+                ></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div
+          class="bg-gray-50 px-6 py-4 flex justify-end border-t border-gray-100"
+        >
+          <button
+            @click="showModal = false"
+            class="bg-brandNavy hover:bg-brandNavyHover text-white px-4 py-2 rounded-xl text-xs font-bold transition-colors"
+          >
+            Close Details
+          </button>
+        </div>
+      </div>
     </div>
 
     <!-- Application Script -->
     <script>
-        function dashboardApp() {
-            return {
-                activeTab: 'overview',
-                showBanner: true,
-                llcs: [],
-                user: {},
-                activeLlcFilter: 'all',
-                selectedLlc: {},
-                showModal: false,
+      function dashboardApp() {
+        return {
+          activeTab: "overview",
+          showBanner: true,
+          llcs: [],
+          user: {},
+          activeLlcFilter: "all",
+          selectedLlc: {},
+          showModal: false,
 
-                async init() {
-                    try {
-                        // Fetch user session data
-                        const userRes = await fetch('../backend/user_session_check.php?action=get_user');
-                        const userData = await userRes.json();
-                        if (!userData.logged_in || !userData.user) {
-                            window.location.href = '../login.html';
-                            return;
-                        }
-                        this.user = userData.user;
+          async init() {
+            try {
+              // Fetch user session data
+              const userRes = await fetch(
+                "../backend/user_session_check.php?action=get_user",
+              );
+              const userData = await userRes.json();
+              if (!userData.logged_in || !userData.user) {
+                window.location.href = "../login.html";
+                return;
+              }
+              this.user = userData.user;
 
-                        // Fetch LLC applications
-                        const llcRes = await fetch('../backend/get_user_llcs.php');
-                        const llcData = await llcRes.json();
-                        if (llcData.success) {
-                            this.llcs = llcData.llcs;
-                        }
-                    } catch (error) {
-                        console.error('Error loading dashboard data:', error);
-                    }
-                },
+              // Fetch LLC applications
+              const llcRes = await fetch("../backend/get_user_llcs.php");
+              const llcData = await llcRes.json();
+              if (llcData.success) {
+                this.llcs = llcData.llcs;
+              }
+            } catch (error) {
+              console.error("Error loading dashboard data:", error);
+            }
+          },
 
-                getUserInitials() {
-                    if (!this.user.full_name) return 'U';
-                    const parts = this.user.full_name.trim().split(/\s+/);
-                    if (parts.length >= 2) {
-                        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-                    }
-                    return parts[0][0].toUpperCase();
-                },
+          getUserInitials() {
+            if (!this.user.full_name) return "U";
+            const parts = this.user.full_name.trim().split(/\s+/);
+            if (parts.length >= 2) {
+              return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+            }
+            return parts[0][0].toUpperCase();
+          },
 
-                getApprovedCount() {
-                    return this.llcs.filter(l => l.status === 'approved').length;
-                },
+          getApprovedCount() {
+            return this.llcs.filter((l) => l.status === "approved").length;
+          },
 
-                getPendingCount() {
-                    return this.llcs.filter(l => l.status === 'pending').length;
-                },
+          getPendingCount() {
+            return this.llcs.filter((l) => l.status === "pending").length;
+          },
 
-                getProcessingCount() {
-                    return this.llcs.filter(l => l.status === 'processing').length;
-                },
+          getProcessingCount() {
+            return this.llcs.filter((l) => l.status === "processing").length;
+          },
 
-                getRejectedCount() {
-                    return this.llcs.filter(l => l.status === 'rejected').length;
-                },
+          getRejectedCount() {
+            return this.llcs.filter((l) => l.status === "rejected").length;
+          },
 
-                getFilteredLlcs() {
-                    if (this.activeLlcFilter === 'all') return this.llcs;
-                    if (this.activeLlcFilter === 'pending') {
-                        return this.llcs.filter(l => l.status === 'pending' || l.status === 'processing');
-                    }
-                    return this.llcs.filter(l => l.status === this.activeLlcFilter);
-                },
+          getFilteredLlcs() {
+            if (this.activeLlcFilter === "all") return this.llcs;
+            if (this.activeLlcFilter === "pending") {
+              return this.llcs.filter(
+                (l) => l.status === "pending" || l.status === "processing",
+              );
+            }
+            return this.llcs.filter((l) => l.status === this.activeLlcFilter);
+          },
 
-                getStatusBadgeClass(status) {
-                    switch (status) {
-                        case 'approved':
-                            return 'bg-green-50 text-green-700 border border-green-200';
-                        case 'rejected':
-                            return 'bg-red-50 text-red-700 border border-red-200';
-                        case 'processing':
-                            return 'bg-blue-50 text-blue-700 border border-blue-200';
-                        case 'pending':
-                        default:
-                            return 'bg-amber-50 text-amber-700 border border-amber-200';
-                    }
-                },
+          getStatusBadgeClass(status) {
+            switch (status) {
+              case "approved":
+                return "bg-green-50 text-green-700 border border-green-200";
+              case "rejected":
+                return "bg-red-50 text-red-700 border border-red-200";
+              case "processing":
+                return "bg-blue-50 text-blue-700 border border-blue-200";
+              case "pending":
+              default:
+                return "bg-amber-50 text-amber-700 border border-amber-200";
+            }
+          },
 
-                getStatusTextColor(status) {
-                    switch (status) {
-                        case 'approved': return 'text-green-600';
-                        case 'rejected': return 'text-red-600';
-                        case 'processing': return 'text-blue-600';
-                        case 'pending':
-                        default: return 'text-amber-600';
-                    }
-                },
+          getStatusTextColor(status) {
+            switch (status) {
+              case "approved":
+                return "text-green-600";
+              case "rejected":
+                return "text-red-600";
+              case "processing":
+                return "text-blue-600";
+              case "pending":
+              default:
+                return "text-amber-600";
+            }
+          },
 
-                capitalize(str) {
-                    if (!str) return '';
-                    return str.charAt(0).toUpperCase() + str.slice(1);
-                },
+          capitalize(str) {
+            if (!str) return "";
+            return str.charAt(0).toUpperCase() + str.slice(1);
+          },
 
-                formatDate(dateStr) {
-                    if (!dateStr) return '-';
-                    const date = new Date(dateStr.replace(' ', 'T'));
-                    if (isNaN(date.getTime())) return dateStr;
-                    return date.toLocaleDateString('en-US', {
-                        year: 'numeric',
-                        month: 'short',
-                        day: 'numeric'
-                    });
-                },
+          formatDate(dateStr) {
+            if (!dateStr) return "-";
+            const date = new Date(dateStr.replace(" ", "T"));
+            if (isNaN(date.getTime())) return dateStr;
+            return date.toLocaleDateString("en-US", {
+              year: "numeric",
+              month: "short",
+              day: "numeric",
+            });
+          },
 
-                openDetails(llc) {
-                    this.selectedLlc = llc;
-                    this.showModal = true;
-                },
+          openDetails(llc) {
+            this.selectedLlc = llc;
+            this.showModal = true;
+          },
 
-                async logout() {
-                    try {
-                        await fetch('../backend/user_session_check.php?action=logout');
-                        window.location.href = '../login.html';
-                    } catch (error) {
-                        console.error('Logout error:', error);
-                    }
-                }
-            };
-        }
+          async logout() {
+            try {
+              await fetch("../backend/user_session_check.php?action=logout");
+              window.location.href = "../login.html";
+            } catch (error) {
+              console.error("Logout error:", error);
+            }
+          },
+        };
+      }
     </script>
-</body>
+  </body>
 </html>

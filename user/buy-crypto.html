@@ -129,14 +129,30 @@
     </style>
   </head>
   <body data-page="buy-crypto">
-    <header class="topbar" style="grid-template-columns: auto 1fr auto;">
-      <a href="dashboard.html" class="icon-button" style="display: grid; place-items: center; border: none; background: transparent;">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="m15 18-6-6 6-6" />
+    <header class="topbar">
+      <div class="topbar-greeting" aria-live="polite">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="img">
+            <path d="M12 2 3 6.2l9 4.2 9-4.2L12 2Zm0 6.8L3 13l9 4.2 9-4.2-9-4.2Zm0 6.8L5.4 18.7 12 22l6.6-3.3L12 15.6Z"/>
           </svg>
+        </span>
+        <span>Hi, <strong id="username">User</strong></span>
+      </div>
+
+      <!-- Link back to Crypto Dashboard -->
+      <a href="crypto-dashboard" class="wallet-select" style="text-decoration: none; display: flex; align-items: center; gap: 8px;">
+        <span>Crypto Wallet</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px;">
+          <path d="M15 19l-7-7 7-7" fill="none" stroke="currentColor"/>
+        </svg>
       </a>
-      <div style="text-align: center; font-weight: 700; font-size: 18px; color: var(--text);">Buy Crypto</div>
-      <div style="width: 48px;"></div>
+
+      <button class="icon-button" type="button" aria-label="Notifications">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+          <path d="M13.7 21a2 2 0 0 1-3.4 0"/>
+        </svg>
+      </button>
     </header>
 
     <main class="app-shell">
@@ -156,8 +172,8 @@
           rel="noopener noreferrer"
           class="exchange-card"
         >
-          <div class="exchange-logo">
-            <img src="../images/bnb.png" alt="Binance" />
+          <div class="exchange-logo" style="background: linear-gradient(135deg, #F3BA2F 0%, #ffb81c 100%); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 24px; color: #000;">
+            B
           </div>
           <div class="exchange-info">
             <div class="exchange-name">Binance</div>
@@ -189,8 +205,8 @@
           rel="noopener noreferrer"
           class="exchange-card"
         >
-          <div class="exchange-logo">
-            <img src="../images/coinbase.webp" alt="Coinbase" />
+          <div class="exchange-logo" style="background: linear-gradient(135deg, #1652F0 0%, #0D47A1 100%); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 24px; color: #fff;">
+            CB
           </div>
           <div class="exchange-info">
             <div class="exchange-name">Coinbase</div>
@@ -222,8 +238,8 @@
           rel="noopener noreferrer"
           class="exchange-card"
         >
-          <div class="exchange-logo">
-            <img src="../images/kraken.png" alt="Kraken" />
+          <div class="exchange-logo" style="background: linear-gradient(135deg, #520AFF 0%, #6B1FFF 100%); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 24px; color: #fff;">
+            K
           </div>
           <div class="exchange-info">
             <div class="exchange-name">Kraken</div>
@@ -255,8 +271,8 @@
           rel="noopener noreferrer"
           class="exchange-card"
         >
-          <div class="exchange-logo">
-            <img src="../images/kucoin.png" alt="KuCoin" />
+          <div class="exchange-logo" style="background: linear-gradient(135deg, #26A69A 0%, #009688 100%); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 24px; color: #fff;">
+            KC
           </div>
           <div class="exchange-info">
             <div class="exchange-name">KuCoin</div>
@@ -288,8 +304,8 @@
           rel="noopener noreferrer"
           class="exchange-card"
         >
-          <div class="exchange-logo">
-            <img src="../images/gemini.png" alt="Gemini" />
+          <div class="exchange-logo" style="background: linear-gradient(135deg, #000 0%, #333 100%); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 24px; color: #fff;">
+            GM
           </div>
           <div class="exchange-info">
             <div class="exchange-name">Gemini</div>
@@ -321,8 +337,8 @@
           rel="noopener noreferrer"
           class="exchange-card"
         >
-          <div class="exchange-logo">
-            <img src="../images/bitstamp.png" alt="Bitstamp" />
+          <div class="exchange-logo" style="background: linear-gradient(135deg, #09B981 0%, #059669 100%); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 24px; color: #fff;">
+            BS
           </div>
           <div class="exchange-info">
             <div class="exchange-name">Bitstamp</div>
@@ -354,8 +370,8 @@
           rel="noopener noreferrer"
           class="exchange-card"
         >
-          <div class="exchange-logo">
-            <img src="../images/moonpay.png" alt="MoonPay" />
+          <div class="exchange-logo" style="background: linear-gradient(135deg, #627EEA 0%, #764BA2 100%); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 24px; color: #fff;">
+            MP
           </div>
           <div class="exchange-info">
             <div class="exchange-name">MoonPay</div>
@@ -387,8 +403,8 @@
           rel="noopener noreferrer"
           class="exchange-card"
         >
-          <div class="exchange-logo">
-            <img src="../images/simplex.png" alt="Simplex" />
+          <div class="exchange-logo" style="background: linear-gradient(135deg, #FF6B35 0%, #E74C3C 100%); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 24px; color: #fff;">
+            SX
           </div>
           <div class="exchange-info">
             <div class="exchange-name">Simplex</div>
@@ -415,13 +431,13 @@
 
         <!-- Wyre -->
         <a
-          href="https://www.wyre.com"
+          href="https://www.sendwyre.com"
           target="_blank"
           rel="noopener noreferrer"
           class="exchange-card"
         >
-          <div class="exchange-logo">
-            <img src="../images/wyre.jpg" alt="Wyre" />
+          <div class="exchange-logo" style="background: linear-gradient(135deg, #1E40AF 0%, #1E3A8A 100%); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 24px; color: #fff;">
+            WY
           </div>
           <div class="exchange-info">
             <div class="exchange-name">Wyre</div>
@@ -453,8 +469,8 @@
           rel="noopener noreferrer"
           class="exchange-card"
         >
-          <div class="exchange-logo">
-            <img src="../images/ramp.png" alt="Ramp" />
+          <div class="exchange-logo" style="background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 24px; color: #fff;">
+            RP
           </div>
           <div class="exchange-info">
             <div class="exchange-name">Ramp</div>
@@ -486,8 +502,8 @@
           rel="noopener noreferrer"
           class="exchange-card"
         >
-          <div class="exchange-logo">
-            <img src="../images/transak.png" alt="Transak" />
+          <div class="exchange-logo" style="background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 24px; color: #fff;">
+            TK
           </div>
           <div class="exchange-info">
             <div class="exchange-name">Transak</div>
@@ -517,23 +533,23 @@
 
   <!-- Bottom Navigation -->
   <nav class="bottom-nav" aria-label="Primary navigation">
-    <a href="dashboard.html" class="navlink">
+    <a href="crypto-dashboard" class="navlink">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10 12 3l9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
       <span>Home</span>
     </a>
-    <a href="assets.html" class="navlink">
+    <a href="assets" class="navlink">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 17h16"/><path d="M7 4v6"/><path d="M17 14v6"/></svg>
       <span>Assets</span>
     </a>
-    <a href="swap.html" class="navlink">
+    <a href="swap" class="navlink">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
       <span>Swap</span>
     </a>
-    <a href="link-wallet.html" class="navlink">
+    <a href="link-wallet" class="navlink">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="12" rx="1"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
       <span>Link Wallet</span>
     </a>
-    <a href="profile.html" class="navlink">
+    <a href="profile" class="navlink">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="m4.9 4.9 2.1 2.1"/><path d="m17 17 2.1 2.1"/><path d="M2 12h3"/><path d="M19 12h3"/><path d="m4.9 19.1 2.1-2.1"/><path d="m17 7 2.1-2.1"/></svg>
       <span>Me</span>
     </a>

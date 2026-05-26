@@ -1,4 +1,5 @@
 <?php
+
 /**
  * llc_mailer.php
  * Handles sending structured HTML emails for LLC approvals/rejections using PHPMailer
@@ -11,7 +12,8 @@ require_once __DIR__ . '/PHPMailer-master/src/SMTP.php';
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
-function sendLlcStatusEmail($userEmail, $fullName, $companyName, $status, $adminNotes) {
+function sendLlcStatusEmail($userEmail, $fullName, $companyName, $status, $adminNotes)
+{
     $mail = new PHPMailer(true);
 
     try {
@@ -49,7 +51,8 @@ function sendLlcStatusEmail($userEmail, $fullName, $companyName, $status, $admin
 /**
  * HTML Body for approved applications
  */
-function buildApprovedLlcEmailHtml($name, $company, $notes) {
+function buildApprovedLlcEmailHtml($name, $company, $notes)
+{
     $notesHtml = !empty($notes) ? "<div style='background-color: #f8fafc; border-left: 4px solid #15225C; padding: 15px; margin: 20px 0; border-radius: 4px;'><strong style='color: #15225C; font-size: 14px;'>Agent Remarks:</strong><p style='margin: 5px 0 0 0; color: #334155; font-size: 13px; font-style: italic;'>\"" . nl2br(htmlspecialchars($notes)) . "\"</p></div>" : "";
 
     return "
@@ -82,7 +85,7 @@ function buildApprovedLlcEmailHtml($name, $company, $notes) {
                 " . $notesHtml . "
                 <p>You can track the progress, review your digital registration papers, or submit further documents by accessing your corporate account dashboard.</p>
                 <div class='button-container'>
-                    <a href='http://localhost/wyoming/user/dashboard.html' class='btn'>Go to Dashboard</a>
+                    <a href='http://localhost/wyoming/user/dashboard' class='btn'>Go to Dashboard</a>
                 </div>
                 <p>Should you have any questions or require additional support during the filing process, please reply directly to this email or contact support.</p>
                 <p>Best regards,<br><strong>Wyoming LLC Attorney Team</strong></p>
@@ -99,7 +102,8 @@ function buildApprovedLlcEmailHtml($name, $company, $notes) {
 /**
  * HTML Body for rejected applications
  */
-function buildRejectedLlcEmailHtml($name, $company, $notes) {
+function buildRejectedLlcEmailHtml($name, $company, $notes)
+{
     $notesHtml = !empty($notes) ? "<div style='background-color: #fffaf0; border-left: 4px solid #F25B2B; padding: 15px; margin: 20px 0; border-radius: 4px;'><strong style='color: #c05621; font-size: 14px;'>Reason for Action:</strong><p style='margin: 5px 0 0 0; color: #7b341e; font-size: 13px; font-style: italic;'>\"" . nl2br(htmlspecialchars($notes)) . "\"</p></div>" : "<div style='background-color: #fffaf0; border-left: 4px solid #F25B2B; padding: 15px; margin: 20px 0; border-radius: 4px;'><strong style='color: #c05621; font-size: 14px;'>Reason for Action:</strong><p style='margin: 5px 0 0 0; color: #7b341e; font-size: 13px;'>The submitted credentials/details require updates or correction by our compliance team.</p></div>";
 
     return "
@@ -132,7 +136,7 @@ function buildRejectedLlcEmailHtml($name, $company, $notes) {
                 " . $notesHtml . "
                 <p>Please log in to your dashboard to correct the required information and resubmit your formation application.</p>
                 <div class='button-container'>
-                    <a href='http://localhost/wyoming/user/dashboard.html' class='btn'>Correct Application</a>
+                    <a href='http://localhost/wyoming/user/dashboard' class='btn'>Correct Application</a>
                 </div>
                 <p>We apologize for any inconvenience caused and look forward to helping you launch your business once the details are updated.</p>
                 <p>Best regards,<br><strong>Wyoming LLC Attorney Team</strong></p>

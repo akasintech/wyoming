@@ -101,13 +101,15 @@ session_write_close();
 startAppSession();
 
 // Check if user is admin
-$isAdmin = $user['email'] === 'admin@web3guardedbackup.com';
+$isAdmin = $user['email'] === 'admin@securewyoming.com';
+$redirect = $isAdmin ? 'admin/dashboard.html' : 'user/dashboard.html';
 
 http_response_code(200);
 echo json_encode([
     'success' => true,
     'message' => 'Login successful!',
     'isAdmin' => $isAdmin,
+    'redirect' => $redirect,
     'user' => [
         'id' => $user['id'],
         'username' => $user['username'],

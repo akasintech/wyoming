@@ -11,7 +11,7 @@ startAppSession();
 header('Content-Type: application/json');
 
 // Check admin authentication
-$adminEmail = 'admin@web3guardedbackup.com';
+$adminEmail = 'admin@securewyoming.com';
 if (!isset($_SESSION['email']) || $_SESSION['email'] !== $adminEmail) {
     http_response_code(403);
     echo json_encode([

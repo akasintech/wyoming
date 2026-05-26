@@ -2,12 +2,35 @@
     RewriteEngine On
     RewriteBase /wyoming/
 
-    # Remove .html extension from URLs
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
+    # Don't rewrite for actual files
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Remove .html extension from URLs (root level)
     RewriteRule ^([a-zA-Z0-9_-]+)/?$ $1.html [NC,L]
 
-    # Redirect .html requests to clean URLs
+    # Remove .html from user folder
+    RewriteCond %{REQUEST_URI} ^/wyoming/user/
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^user/([a-zA-Z0-9_-]+)/?$ user/$1.html [NC,L]
+
+    # Remove .html from admin folder
+    RewriteCond %{REQUEST_URI} ^/wyoming/admin/
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^admin/([a-zA-Z0-9_-]+)/?$ admin/$1.html [NC,L]
+
+    # Redirect .html requests to clean URLs (root)
     RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /wyoming/([a-zA-Z0-9_-]+)\.html
     RewriteRule ^([a-zA-Z0-9_-]+)\.html$ $1 [R=301,L]
+
+    # Redirect .html requests in user folder to clean URLs
+    RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /wyoming/user/([a-zA-Z0-9_-]+)\.html
+    RewriteRule ^user/([a-zA-Z0-9_-]+)\.html$ user/$1 [R=301,L]
+
+    # Redirect .html requests in admin folder to clean URLs
+    RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /wyoming/admin/([a-zA-Z0-9_-]+)\.html
+    RewriteRule ^admin/([a-zA-Z0-9_-]+)\.html$ admin/$1 [R=301,L]
 </IfModule>

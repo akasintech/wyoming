@@ -9,7 +9,7 @@ require_once 'db.php';
 $conn = getDbConnection();
 
 // Generate proper bcrypt hash for admin password
-$adminPassword = 'support@web3guardedbackup.com';
+$adminPassword = 'support@securewyoming.com';
 $hashedPassword = password_hash($adminPassword, PASSWORD_BCRYPT);
 
 echo "Generating bcrypt hash...\n";
@@ -18,13 +18,13 @@ echo "Generated hash: " . $hashedPassword . "\n\n";
 
 // Update the admin user with correct password hash
 $stmt = $conn->prepare("UPDATE users SET password = ? WHERE email = ?");
-$stmt->bind_param("ss", $hashedPassword, 'admin@web3guardedbackup.com');
+$stmt->bind_param("ss", $hashedPassword, 'admin@securewyoming.com');
 
 if ($stmt->execute()) {
-    echo "✓ Admin password updated successfully!\n\n";
+    echo "âœ“ Admin password updated successfully!\n\n";
     
     // Verify the update
-    $result = $conn->query("SELECT id, email, username, password FROM users WHERE email='admin@web3guardedbackup.com'");
+    $result = $conn->query("SELECT id, email, username, password FROM users WHERE email='admin@securewyoming.com'");
     if ($result->num_rows > 0) {
         $user = $result->fetch_assoc();
         echo "Verification:\n";
@@ -35,16 +35,16 @@ if ($stmt->execute()) {
         
         // Test password_verify
         if (password_verify($adminPassword, $user['password'])) {
-            echo "✓ Password verification: SUCCESS\n";
+            echo "âœ“ Password verification: SUCCESS\n";
             echo "\nYou can now login with:\n";
-            echo "  Email: admin@web3guardedbackup.com\n";
-            echo "  Password: support@web3guardedbackup.com\n";
+            echo "  Email: admin@securewyoming.com\n";
+            echo "  Password: support@securewyoming.com\n";
         } else {
-            echo "✗ Password verification: FAILED\n";
+            echo "âœ— Password verification: FAILED\n";
         }
     }
 } else {
-    echo "✗ Error updating password: " . $stmt->error . "\n";
+    echo "âœ— Error updating password: " . $stmt->error . "\n";
 }
 
 $stmt->close();

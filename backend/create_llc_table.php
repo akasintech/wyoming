@@ -26,14 +26,15 @@ try {
         country VARCHAR(100) NOT NULL,
         postal_code VARCHAR(50) NOT NULL,
         partner_code VARCHAR(50) DEFAULT NULL,
-        status VARCHAR(50) DEFAULT 'pending',
+        status ENUM('pending', 'approved', 'processing', 'rejected') DEFAULT 'pending',
         admin_notes TEXT DEFAULT NULL,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
         FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
         INDEX idx_user_id (user_id),
-        INDEX idx_status (status)
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8;";
+        INDEX idx_status (status),
+        INDEX idx_created_at (created_at)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;";
 
     if ($conn->query($sql) === TRUE) {
         echo json_encode([
